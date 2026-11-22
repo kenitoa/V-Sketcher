@@ -1,0 +1,63 @@
+{
+  "fixture": "PREMIUM-003, frozen landmarks from evidence/phase14/quality.json",
+  "baseline": "86a2d51",
+  "method": "Fresh process for each build. Windows peak working set sampled immediately after generating three feature textures and their two states. Source alpha compared after shifting all neutral patches right one source pixel over the unchanged base.",
+  "before": [
+    {
+      "workerSha256": "c392d8d565e1dbe993c8d1789313d5c6e03f9910c87cb05e0799de857b1c1c5f",
+      "sourceSha256": "955e597230d4cdd15cd64c09ecf8f48686bbd5702f32e429109d581d68d6f442",
+      "peakWorkingSetBytes": 93634560,
+      "neutralChangedChannels": 0,
+      "leftEdgePixelsWithAlphaLoss": 109,
+      "maxAlphaLossWithOnePixelShift": 254,
+      "pixelsLosingOverOneEighthAlpha": 109
+    },
+    {
+      "workerSha256": "c392d8d565e1dbe993c8d1789313d5c6e03f9910c87cb05e0799de857b1c1c5f",
+      "sourceSha256": "955e597230d4cdd15cd64c09ecf8f48686bbd5702f32e429109d581d68d6f442",
+      "peakWorkingSetBytes": 93204480,
+      "neutralChangedChannels": 0,
+      "leftEdgePixelsWithAlphaLoss": 109,
+      "maxAlphaLossWithOnePixelShift": 254,
+      "pixelsLosingOverOneEighthAlpha": 109
+    },
+    {
+      "workerSha256": "c392d8d565e1dbe993c8d1789313d5c6e03f9910c87cb05e0799de857b1c1c5f",
+      "sourceSha256": "955e597230d4cdd15cd64c09ecf8f48686bbd5702f32e429109d581d68d6f442",
+      "peakWorkingSetBytes": 93159424,
+      "neutralChangedChannels": 0,
+      "leftEdgePixelsWithAlphaLoss": 109,
+      "maxAlphaLossWithOnePixelShift": 254,
+      "pixelsLosingOverOneEighthAlpha": 109
+    }
+  ],
+  "after": [
+    {
+      "workerSha256": "bde57927d0927223479b9844bef92dc1fa82a4c73019c2443755be94105a38c2",
+      "sourceSha256": "955e597230d4cdd15cd64c09ecf8f48686bbd5702f32e429109d581d68d6f442",
+      "peakWorkingSetBytes": 72933376,
+      "neutralChangedChannels": 0,
+      "leftEdgePixelsWithAlphaLoss": 0,
+      "maxAlphaLossWithOnePixelShift": 5,
+      "pixelsLosingOverOneEighthAlpha": 0
+    },
+    {
+      "workerSha256": "bde57927d0927223479b9844bef92dc1fa82a4c73019c2443755be94105a38c2",
+      "sourceSha256": "955e597230d4cdd15cd64c09ecf8f48686bbd5702f32e429109d581d68d6f442",
+      "peakWorkingSetBytes": 72994816,
+      "neutralChangedChannels": 0,
+      "leftEdgePixelsWithAlphaLoss": 0,
+      "maxAlphaLossWithOnePixelShift": 5,
+      "pixelsLosingOverOneEighthAlpha": 0
+    },
+    {
+      "workerSha256": "bde57927d0927223479b9844bef92dc1fa82a4c73019c2443755be94105a38c2",
+      "sourceSha256": "955e597230d4cdd15cd64c09ecf8f48686bbd5702f32e429109d581d68d6f442",
+      "peakWorkingSetBytes": 73453568,
+      "neutralChangedChannels": 0,
+      "leftEdgePixelsWithAlphaLoss": 0,
+      "maxAlphaLossWithOnePixelShift": 5,
+      "pixelsLosingOverOneEighthAlpha": 0
+    }
+  ]
+}

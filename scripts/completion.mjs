@@ -130,15 +130,21 @@ async function kit(out, c) {
   need(disk.bavail * disk.bsize >= statSync(zip).size * 2 + 2 * 1024 ** 3, 'E_COMPLETION_SPACE');
   await plan(out, c);
   copyFileSync(zip, join(out, 'candidate.zip'));
-  const old = resolve('out/make/zip/win32/x64/2DSketcher-win32-x64-0.22.0.zip');
-  const previous =
-    existsSync(old) && old !== zip ? { version: '0.22.0', sha256: await hash(old) } : null;
-  if (previous) {
-    need(
-      previous.sha256 === read('evidence/phase29/run-05/review.json').zip.sha256,
-      'E_COMPLETION_PREVIOUS_HASH',
-    );
+  const compare = new Intl.Collator('en', { numeric: true });
+  const versions = new Set([...readdirSync('evidence/candidates'), '0.22.0']);
+  let previous = null;
+  for (const version of [...versions].sort(compare.compare).reverse()) {
+    if (!/^\d+\.\d+\.\d+$/.test(version) || compare.compare(version, c.version) >= 0) continue;
+    const old = join(dirname(zip), '2DSketcher-win32-x64-' + version + '.zip');
+    const record =
+      version === '0.22.0'
+        ? 'evidence/phase29/run-05/review.json'
+        : join('evidence/candidates', version, 'package.json');
+    if (!existsSync(old) || !existsSync(record)) continue;
+    previous = { version, sha256: await hash(old) };
+    need(previous.sha256 === read(record).zip.sha256, 'E_COMPLETION_PREVIOUS_HASH');
     copyFileSync(old, join(out, 'previous.zip'));
+    break;
   }
   const html = readFileSync('tools/completion-console.html', 'utf8').replace(
     '__CANDIDATE__',

@@ -1,0 +1,13 @@
+{
+  "command": "tools/dev.cmd run check",
+  "passed": true,
+  "nodeTestGroups": [
+    351,
+    18
+  ],
+  "pythonTests": 73,
+  "generatedUndoRedoRecovery": true,
+  "typescript": true,
+  "staticChecks": true,
+  "testBuild": true
+}

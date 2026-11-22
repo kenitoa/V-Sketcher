@@ -5,7 +5,7 @@ import {
   type OutputView,
   type OutputSettings,
 } from '../../../packages/broadcast';
-import type { RunRuntime } from './run-runtime';
+
 const states = {
   OFF: 'OFF · 출력 꺼짐',
   PREPARING: '준비 중',
@@ -16,7 +16,7 @@ const health = {
   WAITING: '페이지 소비 대기',
   RENDERING: '페이지 렌더 응답 있음',
   STALE: '실행 프레임 끊김 · 투명 전환',
-  CLIENT_FAILED: '페이지 렌더 실패 · 투명 전환',
+  CLIENT_FAILED: '출력 페이지 렌더 실패 · 연결 상태 확인',
 };
 const problems = {
   missing: '소스가 안 보임',
@@ -33,7 +33,11 @@ const errors: Record<string, string> = {
   E_OUTPUT_CONFIRM: '대상 버전·확인 항목과 최신 출력 설정을 다시 확인하세요.',
   E_OUTPUT_BUSY: '이전 출력 변경이 끝난 뒤 다시 시도하세요.',
 };
-export function BroadcastPanel({ runtime: r }: { runtime: RunRuntime }) {
+export function BroadcastPanel({
+  runtime: r,
+}: {
+  runtime: { active: boolean; lease: { requestId: string } | null };
+}) {
   const [view, setView] = useState<OutputView | null>(null),
     [form, setForm] = useState<OutputSettings>(defaultOutputSettings),
     [busy, setBusy] = useState(false),

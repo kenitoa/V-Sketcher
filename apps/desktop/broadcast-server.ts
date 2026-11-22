@@ -1,3 +1,4 @@
+import { assertShell } from '../../packages/derived-3d/runtime';
 import { createServer, type Server, type IncomingMessage, type ServerResponse } from 'node:http';
 import { readFile, mkdir, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -8,7 +9,7 @@ import {
   defaultOutputSettings,
   type OutputSettings,
   type OutputFrame,
-  type OutputSource,
+  type ServedSource,
   type OutputView,
   type OutputConfirmation,
 } from '../../packages/broadcast';
@@ -33,8 +34,8 @@ export class BroadcastServer {
     history: [],
   };
   private server: Server | null = null;
-  private source: OutputSource | null = null;
-  private prior: OutputSource | null = null;
+  private source: ServedSource | null = null;
+  private prior: ServedSource | null = null;
   private frame: OutputFrame | null = null;
   private received = 0;
   private state: OutputView['state'] = 'OFF';
@@ -132,6 +133,11 @@ export class BroadcastServer {
       errorCode: this.errorCode,
     };
   }
+  ready(sourceId?: string): boolean {
+    return (
+      this.state === 'SOURCE_READY' && (sourceId === undefined || sourceId === this.source?.id)
+    );
+  }
   /** Deliberately separate from normal state/logs: the URL contains a read capability. */
   url(): string | null {
     return this.server ? `http://127.0.0.1:${this.profile.port}/b/${this.profile.token}/` : null;
@@ -169,7 +175,7 @@ export class BroadcastServer {
       throw new Error('E_OUTPUT_PORT');
     }
   }
-  async start(source: OutputSource): Promise<OutputView> {
+  async start(source: ServedSource): Promise<OutputView> {
     if (this.busy) throw new Error('E_OUTPUT_BUSY');
     this.busy = true;
     if (!this.heartbeat) {
@@ -184,7 +190,8 @@ export class BroadcastServer {
     this.errorCode = null;
     this.emit();
     try {
-      validateScene(source.scene);
+      if ('kind' in source.scene) assertShell(source.scene);
+      else validateScene(source.scene);
       await this.listen();
       if (generation !== this.generation) return this.view();
       this.setSource(source);
@@ -203,9 +210,10 @@ export class BroadcastServer {
       this.busy = false;
     }
   }
-  setSource(source: OutputSource): void {
+  setSource(source: ServedSource): void {
     if (this.state === 'OFF') return;
-    validateScene(source.scene);
+    if ('kind' in source.scene) assertShell(source.scene);
+    else validateScene(source.scene);
     if (this.source?.id !== source.id) {
       this.prior = this.source;
       this.source = source;
@@ -425,6 +433,9 @@ export class BroadcastServer {
     if (path === 'state') {
       json({
         protocol: 1,
+        ...(this.source && 'continuity' in this.source
+          ? { continuity: this.source.continuity }
+          : {}),
         state: this.state,
         sourceId: this.source?.id ?? null,
         settings: this.profile.settings,

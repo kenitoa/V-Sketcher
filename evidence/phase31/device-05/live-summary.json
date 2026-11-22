@@ -1,0 +1,103 @@
+{
+  "type": "summary",
+  "passed": false,
+  "code": null,
+  "frames": 540,
+  "framesWithFace": 0,
+  "microphoneBlocks": 859,
+  "maximumRMS": 0.03285563737154007,
+  "controlRanges": {
+    "yaw": [
+      0,
+      0
+    ],
+    "roll": [
+      0,
+      0
+    ],
+    "mouth": [
+      0.0033388272277079523,
+      0.7115775905549526
+    ],
+    "blinkLeft": [
+      0,
+      0
+    ],
+    "blinkRight": [
+      0,
+      0
+    ],
+    "chest": [
+      0,
+      0
+    ],
+    "leftUpperArm": [
+      0,
+      0
+    ],
+    "leftLowerArm": [
+      0,
+      0
+    ],
+    "rightUpperArm": [
+      0,
+      0
+    ],
+    "rightLowerArm": [
+      0,
+      0
+    ]
+  },
+  "bodyObservedFrames": {
+    "chest": 0,
+    "leftUpperArm": 0,
+    "leftLowerArm": 0,
+    "rightUpperArm": 0,
+    "rightLowerArm": 0
+  },
+  "bodyMotionAccepted": false,
+  "bodyJointDiagnostics": {
+    "leftShoulder": {
+      "noPose": 540,
+      "outsideFrame": 0,
+      "lowConfidence": 0,
+      "observed": 0
+    },
+    "rightShoulder": {
+      "noPose": 540,
+      "outsideFrame": 0,
+      "lowConfidence": 0,
+      "observed": 0
+    },
+    "leftElbow": {
+      "noPose": 540,
+      "outsideFrame": 0,
+      "lowConfidence": 0,
+      "observed": 0
+    },
+    "rightElbow": {
+      "noPose": 540,
+      "outsideFrame": 0,
+      "lowConfidence": 0,
+      "observed": 0
+    },
+    "leftWrist": {
+      "noPose": 540,
+      "outsideFrame": 0,
+      "lowConfidence": 0,
+      "observed": 0
+    },
+    "rightWrist": {
+      "noPose": 540,
+      "outsideFrame": 0,
+      "lowConfidence": 0,
+      "observed": 0
+    }
+  },
+  "bodyTrackingScope": "confidence-gated image-plane shoulder roll and arm angles; not 3D body reconstruction",
+  "seconds": 55.75169360009022,
+  "resourcesReleased": true,
+  "framesStored": false,
+  "pcmStored": false,
+  "sourceIdentityComparedWith2DBrowser": false
+}

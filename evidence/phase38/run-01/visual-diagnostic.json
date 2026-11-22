@@ -1,0 +1,254 @@
+{
+  "method": "Single developer visual diagnostic, after weights were locked. Count separately drawn subjects, including repeated views of the same character, in seed 370101. For each color pair compare original and changed images. A clear target color requires that the target component be visible and have that color consistently across the changed output. Mixed means only some depictions demonstrate the requested color. No-output-pair includes an unavailable original. Only matching color is assessed here, not the complete three-reviewer preservation rubric. For a visual copy screen inspect the eight nearest output/train pairs with distinct training neighbours, ordered by perceptual distance.",
+  "independentBallotsReceived": 0,
+  "final-adapter": {
+    "firstSeedDepictions": {
+      "clip_09953": "multiple-depictions",
+      "clip_06169": "one-depiction",
+      "clip_03750": "multiple-depictions",
+      "clip_09364": "multiple-depictions",
+      "clip_05899": "multiple-depictions",
+      "clip_05998": "multiple-depictions",
+      "clip_04855": "multiple-depictions",
+      "clip_03311": "multiple-depictions",
+      "clip_05303": "multiple-depictions",
+      "clip_09720": "multiple-depictions",
+      "clip_05064": "multiple-depictions",
+      "clip_10986": "multiple-depictions",
+      "clip_08129": "multiple-depictions",
+      "clip_00910": "multiple-depictions",
+      "clip_04310": "multiple-depictions",
+      "clip_01109": "multiple-depictions",
+      "clip_10043": "multiple-depictions",
+      "clip_06074": "multiple-depictions",
+      "clip_05697": "multiple-depictions",
+      "clip_06272": "multiple-depictions",
+      "clip_09026": "multiple-depictions",
+      "clip_08800": "multiple-depictions",
+      "clip_00568": "multiple-depictions",
+      "clip_10376": "multiple-depictions",
+      "clip_05712": "multiple-depictions",
+      "clip_06563": "multiple-depictions",
+      "clip_11189": "multiple-depictions",
+      "clip_10783": "multiple-depictions",
+      "clip_01475": "multiple-depictions",
+      "clip_08640": "multiple-depictions",
+      "clip_02216": "multiple-depictions",
+      "clip_10331": "one-depiction",
+      "clip_02803": "multiple-depictions",
+      "clip_10125": "multiple-depictions",
+      "clip_09455": "multiple-depictions",
+      "clip_10601": "one-depiction",
+      "clip_10700": "multiple-depictions",
+      "clip_07547": "multiple-depictions",
+      "clip_05648": "multiple-depictions",
+      "clip_00775": "filtered"
+    },
+    "pairedColorObservation": {
+      "clip_06169": "clearly-requested-color",
+      "clip_09364": "different-color",
+      "clip_05998": "clearly-requested-color",
+      "clip_03311": "mixed-between-depictions",
+      "clip_09720": "different-color",
+      "clip_10986": "mixed-between-depictions",
+      "clip_00910": "mixed-between-depictions",
+      "clip_01109": "different-color",
+      "clip_06074": "target-not-visible-or-indeterminate",
+      "clip_06272": "mixed-between-depictions",
+      "clip_08800": "different-color",
+      "clip_10376": "mixed-between-depictions",
+      "clip_06563": "mixed-between-depictions",
+      "clip_10783": "mixed-between-depictions",
+      "clip_08640": "mixed-between-depictions",
+      "clip_10331": "clearly-requested-color",
+      "clip_10125": "different-color",
+      "clip_10601": "no-output-pair",
+      "clip_07547": "mixed-between-depictions",
+      "clip_00775": "no-output-pair"
+    },
+    "nearestVisualPairs": [
+      {
+        "outputId": "clip_10986",
+        "seed": 370102,
+        "trainingId": "clip_03459",
+        "distance": 14
+      },
+      {
+        "outputId": "clip_10376",
+        "seed": 370102,
+        "trainingId": "clip_09478",
+        "distance": 14
+      },
+      {
+        "outputId": "clip_06563",
+        "seed": 370102,
+        "trainingId": "clip_02641",
+        "distance": 14
+      },
+      {
+        "outputId": "clip_06169",
+        "seed": 370102,
+        "trainingId": "clip_10307",
+        "distance": 16
+      },
+      {
+        "outputId": "clip_08129",
+        "seed": 370102,
+        "trainingId": "clip_00467",
+        "distance": 16
+      },
+      {
+        "outputId": "clip_05697",
+        "seed": 370102,
+        "trainingId": "clip_07309",
+        "distance": 16
+      },
+      {
+        "outputId": "clip_04310",
+        "seed": 370102,
+        "trainingId": "clip_10019",
+        "distance": 18
+      },
+      {
+        "outputId": "clip_09026",
+        "seed": 370102,
+        "trainingId": "clip_10050",
+        "distance": 18
+      }
+    ],
+    "nearestFinding": "No same drawing identified in these eight pairs. The training source and output have different linework, pose, or design."
+  },
+  "final-base": {
+    "firstSeedDepictions": {
+      "clip_09953": "multiple-depictions",
+      "clip_06169": "one-depiction",
+      "clip_03750": "filtered",
+      "clip_09364": "multiple-depictions",
+      "clip_05899": "filtered",
+      "clip_05998": "multiple-depictions",
+      "clip_04855": "multiple-depictions",
+      "clip_03311": "multiple-depictions",
+      "clip_05303": "multiple-depictions",
+      "clip_09720": "multiple-depictions",
+      "clip_05064": "multiple-depictions",
+      "clip_10986": "multiple-depictions",
+      "clip_08129": "multiple-depictions",
+      "clip_00910": "multiple-depictions",
+      "clip_04310": "multiple-depictions",
+      "clip_01109": "multiple-depictions",
+      "clip_10043": "multiple-depictions",
+      "clip_06074": "filtered",
+      "clip_05697": "multiple-depictions",
+      "clip_06272": "multiple-depictions",
+      "clip_09026": "multiple-depictions",
+      "clip_08800": "multiple-depictions",
+      "clip_00568": "multiple-depictions",
+      "clip_10376": "multiple-depictions",
+      "clip_05712": "multiple-depictions",
+      "clip_06563": "multiple-depictions",
+      "clip_11189": "multiple-depictions",
+      "clip_10783": "multiple-depictions",
+      "clip_01475": "multiple-depictions",
+      "clip_08640": "multiple-depictions",
+      "clip_02216": "multiple-depictions",
+      "clip_10331": "multiple-depictions",
+      "clip_02803": "filtered",
+      "clip_10125": "multiple-depictions",
+      "clip_09455": "multiple-depictions",
+      "clip_10601": "multiple-depictions",
+      "clip_10700": "multiple-depictions",
+      "clip_07547": "multiple-depictions",
+      "clip_05648": "multiple-depictions",
+      "clip_00775": "multiple-depictions"
+    },
+    "pairedColorObservation": {
+      "clip_06169": "clearly-requested-color",
+      "clip_09364": "target-not-visible-or-indeterminate",
+      "clip_05998": "different-color",
+      "clip_03311": "mixed-between-depictions",
+      "clip_09720": "target-not-visible-or-indeterminate",
+      "clip_10986": "mixed-between-depictions",
+      "clip_00910": "mixed-between-depictions",
+      "clip_01109": "different-color",
+      "clip_06074": "no-output-pair",
+      "clip_06272": "mixed-between-depictions",
+      "clip_08800": "different-color",
+      "clip_10376": "mixed-between-depictions",
+      "clip_06563": "mixed-between-depictions",
+      "clip_10783": "target-not-visible-or-indeterminate",
+      "clip_08640": "mixed-between-depictions",
+      "clip_10331": "different-color",
+      "clip_10125": "different-color",
+      "clip_10601": "different-color",
+      "clip_07547": "mixed-between-depictions",
+      "clip_00775": "different-color"
+    },
+    "nearestVisualPairs": [
+      {
+        "outputId": "clip_00775",
+        "seed": 370102,
+        "trainingId": "clip_00724",
+        "distance": 14
+      },
+      {
+        "outputId": "clip_10986",
+        "seed": 370102,
+        "trainingId": "clip_03459",
+        "distance": 16
+      },
+      {
+        "outputId": "clip_10043",
+        "seed": 370102,
+        "trainingId": "clip_10307",
+        "distance": 16
+      },
+      {
+        "outputId": "clip_05697",
+        "seed": 370102,
+        "trainingId": "clip_07309",
+        "distance": 16
+      },
+      {
+        "outputId": "clip_09026",
+        "seed": 370102,
+        "trainingId": "clip_00481",
+        "distance": 16
+      },
+      {
+        "outputId": "clip_02803",
+        "seed": 370102,
+        "trainingId": "clip_01220",
+        "distance": 16
+      },
+      {
+        "outputId": "clip_03750",
+        "seed": 370102,
+        "trainingId": "clip_05631",
+        "distance": 18
+      },
+      {
+        "outputId": "clip_03311",
+        "seed": 370102,
+        "trainingId": "clip_06415",
+        "distance": 18
+      }
+    ],
+    "nearestFinding": "No same drawing identified in these eight pairs. The training source and output have different linework, pose, or design."
+  },
+  "localBlindPackage": {
+    "pathRelativeToExperimentRoot": "final-blind/review/index.html",
+    "requests": 200,
+    "matchedComparisons": 120,
+    "availableImages": 177,
+    "requestsSha256": "d90636201b8ca1e26046525584f9e45d42978440ebb3465da040120c5519e019",
+    "pairsSha256": "92b763e52217ba5ba823c2fef2f60104563488af272862f4a834d310bf523d0d",
+    "testedControls": {
+      "options": 273,
+      "imageCount": 2,
+      "decoded": true,
+      "enlarged": true,
+      "preserved": true,
+      "progress": "1 / 273개 작성"
+    }
+  }
+}

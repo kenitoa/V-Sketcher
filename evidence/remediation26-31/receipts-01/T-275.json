@@ -1,0 +1,45 @@
+{
+  "format": "2dsketcher-completion/1",
+  "candidate": {
+    "version": "0.22.6",
+    "sha256": "481bc988df4a32573a702c72cde48a4ba62d08a0572c22624ad21a393a735e8b"
+  },
+  "taskId": "T-275",
+  "kind": "cycles",
+  "origin": "instrumented",
+  "collectedAt": "2026-11-19T23:04:42.426Z",
+  "review": {
+    "verdict": "PASS",
+    "role": "test-operator"
+  },
+  "artifacts": [
+    {
+      "path": "evidence/remediation26-31/media-06/candidate.json",
+      "sha256": "bd20f5a53706cca3c8d65f9024a98fc915de5f7fa3ad687eaf7e8f4fdaf26357"
+    },
+    {
+      "path": "evidence/remediation26-31/media-06/media.json",
+      "sha256": "121f40bb59dadd10bfa2da8d5a547e12126225b4ee7675c55ace7caf220267cd"
+    },
+    {
+      "path": "evidence/remediation26-31/media-06/resources.json",
+      "sha256": "4a11d2940e3701f4e583659425f55ca7f9b311bbdb8ad1dc2d6894270ce6553b"
+    },
+    {
+      "path": "evidence/remediation26-31/storage-02/storage.json",
+      "sha256": "966aee7a1a9fa75c5f04238cf919bbc4fda04869954edabc465f86a8fa2e3a64"
+    }
+  ],
+  "measurements": {
+    "cycles": 60,
+    "actualDevices": true,
+    "processTreeMeasured": true,
+    "gpuMeasured": true,
+    "abnormalTemporaryFilesChecked": true,
+    "projectSwitches": true,
+    "leakedTracks": 0,
+    "leakedAudioContexts": 0,
+    "unboundedMemoryGrowth": 0,
+    "unreclaimedTemporaryFiles": 0
+  }
+}

@@ -56,6 +56,12 @@ export function validateProject(value: unknown): ValidationIssue[] {
     }
   }
   const assets = unique(p.assets, '/assets');
+  for (const asset of p.assets) {
+    const g = asset.generation;
+    if (g && (p.schemaVersion.minor < 10 || asset.origin !== 'generated' || asset.kind !== 'original-image'
+        || g.pngSha !== asset.fingerprint.sha256 || !Number.isFinite(Date.parse(g.createdAt))))
+      issue('E_GENERATION_SOURCE', '/assets/generation');
+  }
   const parts = unique(p.parts, '/parts');
   const groups = unique(p.groups, '/groups');
   if (p.groups.some((g) => g.opacity !== undefined) && p.schemaVersion.minor < 6)

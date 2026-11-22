@@ -10,6 +10,7 @@ export async function installBroadcast(
   rendererRoot: string,
   trusted: (event: Electron.IpcMainInvokeEvent) => void,
   acceptFrame = () => true,
+  shellSource: (id: string) => import('../../packages/broadcast').ShellSource | null = () => null,
 ): Promise<BroadcastServer> {
   const output = new BroadcastServer(directory, rendererRoot);
   await output.init();
@@ -26,21 +27,20 @@ export async function installBroadcast(
         !acceptFrame() ||
         !value ||
         typeof value.sourceId !== 'string' ||
-        !project.activeRuntime(value.sourceId) ||
-        output.view().state !== 'SOURCE_READY'
+        !(shellSource(value.sourceId) || project.activeRuntime(value.sourceId)) ||
+        !output.ready()
       )
         return;
       latest = value;
-      if (output.view().sourceId === value.sourceId) {
+      if (output.ready(value.sourceId)) {
         output.publish(value);
         return;
       }
       if (syncing) return;
       syncing = value.sourceId;
-      void project
-        .broadcastSnapshot(value.sourceId)
+      void Promise.resolve(shellSource(value.sourceId) ?? project.broadcastSnapshot(value.sourceId))
         .then((source) => {
-          if (output.view().state === 'SOURCE_READY' && project.activeRuntime(source.id)) {
+          if (output.ready() && (shellSource(source.id) || project.activeRuntime(source.id))) {
             output.setSource(source);
             if (latest?.sourceId === source.id) output.publish(latest);
           }
@@ -83,12 +83,12 @@ export async function installBroadcast(
         if (!id) throw new Error('E_OUTPUT_RUN');
         await output.configure(output.view().settings);
         await output.close();
-        return await output.start(await project.broadcastSnapshot(id));
+        return await output.start(shellSource(id) ?? (await project.broadcastSnapshot(id)));
       }
       if (type === 'start') {
         if (typeof value !== 'string' || !/^[a-f0-9-]{36}$/.test(value))
           throw new Error('E_OUTPUT_RUN');
-        return await output.start(await project.broadcastSnapshot(value));
+        return await output.start(shellSource(value) ?? (await project.broadcastSnapshot(value)));
       }
       throw new Error('E_OUTPUT_COMMAND');
     } catch (e) {

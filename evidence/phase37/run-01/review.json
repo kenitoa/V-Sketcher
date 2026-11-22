@@ -1,0 +1,126 @@
+{
+  "phase": 37,
+  "date": "2026-11-20",
+  "decision": "ready for phase 38 local model experiments",
+  "datasetVersion": "phase37-v1",
+  "releaseSha256": "a1673e1ad16e2b024486539cc5230601282e935625f6cb68945c5ba621816c0c",
+  "sourcePermission": "ta-apache-v1",
+  "intakeDecisions": {
+    "outside-reviewed-panels": 59,
+    "not-selected-at-screening": 553,
+    "low-angle": 1,
+    "accepted": 120,
+    "face-crop": 1,
+    "near-duplicate-of-38": 1,
+    "low-face-contrast": 2,
+    "eyes-partly-closed": 1,
+    "reference-for-duplicate-110": 1,
+    "reference-for-duplicate-171": 1,
+    "3d-render": 1,
+    "recognizable-franchise-design": 1,
+    "near-duplicate-of-42": 1,
+    "same-character-as-113": 1,
+    "eyes-obscured": 1,
+    "closed-eyes": 1,
+    "embedded-black-band": 1,
+    "perceptual-duplicate": 2,
+    "cropped-head": 1
+  },
+  "selectedCharacters": 120,
+  "splitCounts": {
+    "validation": 20,
+    "train": 60,
+    "final": 40
+  },
+  "pngBytes": 25070046,
+  "originalClipRebuild": {
+    "verifiedSourceMetadata": 120,
+    "sourceVideoHashesMatched": 120,
+    "decodedRgbHashesMatched": 120,
+    "identicalPreparedPngHashes": 120,
+    "audioFilesKept": 0
+  },
+  "leakageReview": {
+    "comparedPairs": 7140,
+    "minimumMirrorAwareHammingDistance": 10,
+    "rejectAtOrBelow": 8,
+    "closestPairsViewed": 24,
+    "differentRefExamplesExcludedByImageReview": [
+      {
+        "clips": [
+          "clip_04355",
+          "clip_01126"
+        ],
+        "refs": [
+          "ref_02822",
+          "ref_02042"
+        ],
+        "hamming": 22
+      },
+      {
+        "clips": [
+          "clip_04521",
+          "clip_06837"
+        ],
+        "refs": [
+          "ref_06642",
+          "ref_00896"
+        ],
+        "hamming": 2
+      },
+      {
+        "clips": [
+          "clip_01170",
+          "clip_07125"
+        ],
+        "refs": [
+          "ref_02776",
+          "ref_06999"
+        ],
+        "hamming": 24
+      }
+    ],
+    "sharedReferenceIds": 0
+  },
+  "evaluation": {
+    "uniquePrompts": 40,
+    "seeds": [
+      370101,
+      370102
+    ],
+    "editingTasks": 20,
+    "singleColorPairs": 20,
+    "sourceFailureReferences": 16
+  },
+  "consentCase": {
+    "kind": "temporary withdrawal drill using an already licensed train image",
+    "cliGrant": true,
+    "authorizedRead": true,
+    "affectedVersions": [
+      [
+        "revocation-d1",
+        "revocation-c1",
+        "revocation-r1"
+      ]
+    ],
+    "withdrawnReleaseAvailable": false,
+    "afterStalePayloadRestoreAndPurge": 0,
+    "newReadDenied": true,
+    "sourceHashPreserved": true
+  },
+  "userSubmissions": 0,
+  "offlineVerifySample": {
+    "windowsProcessTreeRssPeakBytes": 58757120,
+    "wallSeconds": 1.874,
+    "samplePeriodMilliseconds": 40
+  },
+  "requiredGate": {
+    "command": "tools\\dev.cmd run check",
+    "nodeTests": 367,
+    "pythonTests": 69,
+    "testsPassed": 436,
+    "testBuild": "0.26.0",
+    "status": "passed"
+  },
+  "modelTrainingRuns": 0
+}

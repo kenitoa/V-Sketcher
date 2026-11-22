@@ -1,0 +1,21 @@
+{
+  "command": "tools/dev.cmd run check",
+  "passed": true,
+  "nodeTestGroups": [
+    351,
+    18
+  ],
+  "pythonTests": 73,
+  "generatedUndoRedoRecovery": true,
+  "typescript": true,
+  "staticChecks": true,
+  "testBuild": true,
+  "sourceSha256": {
+    "forge.config.cjs": "0ba34ffd5c4c7b9c2735942845acd7376fd7365f3b983bc403f523c2215823d3",
+    "apps/desktop/main.ts": "b2750d7296aaec3a83b4db8f3519666536aef4b82b64b388889230a0855edc32",
+    "apps/desktop/generation.ts": "2f854b543bf4ed7709d4c33232b4746a757dc7b789b1805f5043b157f3cb0617",
+    "apps/desktop/derived-projects.ts": "f3a058aefc8534466810dd805ba80ff4df1849d0f0a6d017a78a7cc92838283d",
+    "packages/user-guide/index.ts": "2348075d3195ff36517c3d10c58eed7a3ffa0d9a7bbfa8e48d4239e3fb7681fa",
+    "tests/image-input.test.ts": "d2f3929c3c05e4ee07bfab2d083adee0fa73752078f8d3ae903700a13297cd6f"
+  }
+}

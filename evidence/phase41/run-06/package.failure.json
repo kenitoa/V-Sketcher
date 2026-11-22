@@ -1,0 +1,12 @@
+{
+  "failures": [
+    {
+      "file": "packaged-run-1.json",
+      "passed": false,
+      "code": "E_RUNTIME_WORK_ISOLATION",
+      "stage": "runtime-changes-ui",
+      "sections": {},
+      "renderer": null
+    }
+  ]
+}

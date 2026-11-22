@@ -1,0 +1,119 @@
+{
+  "evidenceVersion": 1,
+  "mode": "0.26.0 test build through normal app",
+  "captureBackendOverride": "directshow",
+  "startedUtc": "2026-11-22T00:32:25.350Z",
+  "build": {
+    "rendererHtml": "0b73783330c2f42b58f054f79fccdca11224fd3444499381ba5d6c6def28c0e7",
+    "cameraRuntime": "5da51e83526fb0efbe854a7e8f41b4f24688d1c902bcaebb0f905f220e3618ca",
+    "cameraTracker": "07b4a15c899d486f031da238203696b98e99e4007bae1bd82cd65dcbd5b48f14"
+  },
+  "sourceFileType": "supported premium inputs",
+  "webcamFramesStored": false,
+  "microphonePCMStored": false,
+  "publicBroadcastStarted": false,
+  "samplesUseSoftwareClock": true,
+  "runs": [
+    {
+      "route": "parts",
+      "project": {
+        "route": "parts",
+        "parts": 8,
+        "revision": 3
+      },
+      "requestedMs": 15000,
+      "pixelSamples": 1,
+      "pixelFailures": 0,
+      "recordingInactive": 0,
+      "unavailableSource": 0,
+      "cameraTrackMissing": 0,
+      "microphoneTrackMissing": 0,
+      "simulatedRecoveryEvents": [],
+      "resourceSamples": 16,
+      "processTreeSamples": 1,
+      "elapsedMs": 15018.87,
+      "error": "E_PROBE_UNKNOWN",
+      "substage": "artifact-cleanup",
+      "errorClass": null,
+      "systemCode": "EBUSY",
+      "deviceFrames": {
+        "frames": 396,
+        "faceFrames": 0,
+        "multiFaceFrames": 0,
+        "maxFaces": 0,
+        "captureMeanBrightness": 65.47,
+        "meanWorkerInferenceMs": 16.13,
+        "rollRangeDegrees": null,
+        "yawRangeDegrees": null
+      }
+    }
+  ],
+  "controlledLatency": null,
+  "errors": [],
+  "obs": {
+    "version": "33.0.1",
+    "videoSettings": {
+      "baseHeight": 1080,
+      "baseWidth": 1920,
+      "fpsDenominator": 1,
+      "fpsNumerator": 30,
+      "outputHeight": 720,
+      "outputWidth": 1280
+    },
+    "simpleRecordEncoder": "x264",
+    "globalAudioInputs": 0,
+    "streaming": false,
+    "browserMuted": true
+  },
+  "physical": {
+    "device": {
+      "state": "limited",
+      "faces": 0,
+      "video": 1,
+      "audio": 1,
+      "micBlocks": 676,
+      "videoStarts": 1,
+      "audioStarts": 1,
+      "audioPackets": 676,
+      "videoSize": [
+        640,
+        480,
+        20
+      ],
+      "hdWebcam": true,
+      "deviceError": null
+    },
+    "tracking": {
+      "frames": 229,
+      "faceFrames": 0,
+      "multiFaceFrames": 0,
+      "maxFaces": 0,
+      "captureMeanBrightness": 65.39,
+      "meanWorkerInferenceMs": 21.15,
+      "rollRangeDegrees": null,
+      "yawRangeDegrees": null
+    },
+    "probeMs": 3000,
+    "framesDuringProbe": 32,
+    "faceAttestation": false,
+    "participantsAskedToMove": false
+  },
+  "finalDeviceTracks": {
+    "state": "idle",
+    "faces": 0,
+    "video": 0,
+    "audio": 0,
+    "micBlocks": 0,
+    "videoStarts": 1,
+    "audioStarts": 1,
+    "audioPackets": 974,
+    "videoSize": [
+      640,
+      480,
+      20
+    ],
+    "hdWebcam": true,
+    "deviceError": null
+  },
+  "endedUtc": "2026-11-22T00:33:25.183Z"
+}

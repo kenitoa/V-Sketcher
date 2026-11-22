@@ -1,0 +1,177 @@
+{
+  "models": [
+    {
+      "model": "sd14-portrait-r4-v1",
+      "candidates": [
+        {
+          "id": "0a89795b-87a9-4f91-9a14-5438794ec6a9",
+          "seed": 38011,
+          "sha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2"
+        },
+        {
+          "id": "5a40c254-d38d-4def-a1fb-59eec8ae5693",
+          "seed": 38012,
+          "sha": "e3eff5ac8dd0c38c05f6954e648dd1876338e2600ad9ec0d7c73b27de98d38a8"
+        }
+      ],
+      "filtered": 0,
+      "seconds": 51.77060000002384
+    },
+    {
+      "model": "sd14-portrait-r8-v1",
+      "candidates": [
+        {
+          "id": "d3fb2aed-4893-4e47-927f-a0e10e793e72",
+          "seed": 38011,
+          "sha": "58294d1743952e450a2ca71cc73246095f4f8b219c29b47ad94c4efeccf6f97e"
+        },
+        {
+          "id": "d2ae743e-3652-4248-adef-224a9a442cb7",
+          "seed": 38012,
+          "sha": "53438d83570c0ef8ac8ce8102e03d212e5896a8584d3a5bdc8767adac398c4b3"
+        }
+      ],
+      "filtered": 0,
+      "seconds": 41.441799999952316
+    },
+    {
+      "model": "sd14-portrait-r4-v1",
+      "candidates": [
+        {
+          "id": "a2dea7fe-768d-4b9e-bd1d-4ab62aca580f",
+          "seed": 38011,
+          "sha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2"
+        },
+        {
+          "id": "a5885b0a-a44a-498f-b564-611944879681",
+          "seed": 38012,
+          "sha": "e3eff5ac8dd0c38c05f6954e648dd1876338e2600ad9ec0d7c73b27de98d38a8"
+        }
+      ],
+      "filtered": 0,
+      "seconds": 55.117
+    }
+  ],
+  "pngSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2",
+  "exports": [
+    {
+      "sourceSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2",
+      "revision": 2,
+      "sha256": "76c95d427ab6e233ee75cfcab02cb69956f83a099fd395ead4d331773ed6e418",
+      "bytes": 27471249,
+      "target": "0.8.7"
+    },
+    {
+      "sourceSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2",
+      "revision": 6,
+      "sha256": "a771548f7a700f67ee9a62ac20322650603968de9a0e0720b26896504f2726f5",
+      "bytes": 27476501,
+      "target": "0.8.7"
+    }
+  ],
+  "editedRevision": 6,
+  "reopened": {
+    "revision": 6,
+    "model": "sd14-portrait-r4-v1",
+    "sourceSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2",
+    "opacity": 0.85,
+    "edits": 5,
+    "expressions": 3
+  },
+  "execution": {
+    "revision": 6,
+    "sourceSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2",
+    "generationBusyCode": "E_GEN_RUNNING"
+  },
+  "obs": {
+    "version": "33.0.1",
+    "characterOnlyPage": true,
+    "hiddenFullyTransparent": true,
+    "states": {
+      "neutral": {
+        "hash": "abf93ecaa8b4994e117234319ad44b816445a2d5a3117ee68bde66e1a51f427d",
+        "visible": 22143,
+        "clear": 35266,
+        "partial": 21584,
+        "boxFill": 0.6989583333333333
+      },
+      "head": {
+        "hash": "92bbf1f531f2b4a3eb37a48a07c373bbd5c3a0c1e1862b93b6b8ceeb4a478881",
+        "visible": 21867,
+        "clear": 35509,
+        "partial": 21331,
+        "boxFill": 0.6863465160075329,
+        "changedFromNeutral": 6072,
+        "neutralRestored": true
+      },
+      "face": {
+        "hash": "56b3048a444b9e0ffb7aa47a261911b154d8919e2bad54a71313dc130270693a",
+        "visible": 22143,
+        "clear": 35266,
+        "partial": 21584,
+        "boxFill": 0.6989583333333333,
+        "changedFromNeutral": 547,
+        "neutralRestored": true
+      }
+    }
+  },
+  "tracking": {
+    "physicalCamera": {
+      "opened": true,
+      "detectedFace": false
+    },
+    "controlledVideo": {
+      "detected": true,
+      "selected": true,
+      "blankLost": true,
+      "faceRecovered": true,
+      "reconnected": true
+    },
+    "projectRevision": 6
+  },
+  "native": {
+    "version": "0.8.7",
+    "exeSha": "5c905b9d9b38118b5699ed414fc1bc2848b87ad0e24858e45ad5759d4c64c17e",
+    "rows": [
+      {
+        "id": "revision-1",
+        "matchedInliers": 96,
+        "opened": true,
+        "windowPixelsSha": "b5cdbeffc930799670b723ab5eb74a9794408f8a8b31a87a0e260d3a57b8ad1c"
+      },
+      {
+        "id": "revision-2",
+        "matchedInliers": 89,
+        "opened": true,
+        "windowPixelsSha": "1136a7d53b70cb9055b263cb0c089ab052e6be8468da1832e87b4858ffbb3d2c"
+      }
+    ]
+  },
+  "packaged": {
+    "scope": "local unsigned portable candidate; existing Windows installation",
+    "oldVersion": "0.25.0",
+    "candidateVersion": "0.26.0",
+    "asarSha": "caece34946bed810602a32aead1aa67245e76c9e4b9dcd47e04f7172c5c445ee",
+    "freshProfile": true,
+    "priorProjectUpdate": true,
+    "previousBinaryRollback": true,
+    "adoptedProjectSchema": "1.10",
+    "adoptedProjectPreserved": true,
+    "generatedCopyReopened": true,
+    "savedProvenance": {
+      "model": "sd14-portrait-r4-v1",
+      "pngSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2",
+      "initialRevision": 6,
+      "savedRevision": 7,
+      "previousEdits": 5,
+      "savedEdits": 6
+    },
+    "generationAvailable": false,
+    "researchWeightsInPackage": false,
+    "guideThreeRoutes": true,
+    "glbCheckedInBlender": true,
+    "bundledWorker": true,
+    "releaseApproved": false,
+    "cleanWindows": false
+  }
+}

@@ -4,7 +4,7 @@ import type { Workflow } from '../workflow';
 import type { ResourceCache } from '../project-storage/cache';
 import type { InputProcessor } from '../image-input/types';
 import type { StructureReport } from './types';
-import { proposal, rebuildCorrected } from './corrections';
+import { proposal, rebuildCorrected, usesLegacyPatchAlpha } from './corrections';
 import {
   assertRequest,
   featureKeys,
@@ -137,7 +137,12 @@ export class CorrectionSession {
             const result = await this.processor.structure!(
               'build',
               source!,
-              { report: proposed.report, completion: 'estimated', keys: this.keys },
+              {
+                report: proposed.report,
+                completion: 'estimated',
+                keys: this.keys,
+                legacyPatchAlpha: usesLegacyPatchAlpha(input),
+              },
               ctx.signal,
             );
             ctx.checkpoint();
@@ -239,7 +244,12 @@ export class CorrectionSession {
       const base = await this.processor.structure!(
         'build',
         bytes,
-        { report, completion: 'estimated', keys: [] },
+        {
+          report,
+          completion: 'estimated',
+          keys: [],
+          legacyPatchAlpha: usesLegacyPatchAlpha(input),
+        },
         this.applying!.signal,
       );
       if (!valid()) throw new Error('E_INPUT_STALE');

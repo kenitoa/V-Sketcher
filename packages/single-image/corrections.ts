@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { assertProject, type Project, type Asset, type CharacterPart } from '../project-model';
 import { authorRig } from '../motion';
 import { sha256 } from '../project-storage/archive';
-import { assertReport, type StructureReport } from './types';
+import { assertReport, FEATHERED_PATCH_VERSION, type StructureReport } from './types';
 import {
   assertCorrection,
   withCorrection,
@@ -96,6 +96,13 @@ export function proposal(
   assertReport(report);
   return { report, entries, keys, changes };
 }
+export function usesLegacyPatchAlpha(input: Project): boolean {
+  const baseTexture = input.parts.find((part) => part.role === 'base')?.textures[0]?.assetId;
+  return (
+    input.assets.find((asset) => asset.id === baseTexture)?.producer.version !==
+    FEATHERED_PATCH_VERSION
+  );
+}
 export function rebuildCorrected(
   input: Project,
   report: StructureReport,
@@ -109,6 +116,7 @@ export function rebuildCorrected(
   p.schemaVersion.minor = Math.max(5, p.schemaVersion.minor);
   const source = p.assets.find((a) => a.id === p.inputPreparation!.selectedAssetId)!;
   const bytes = new Map<string, Buffer>();
+  const legacy = usesLegacyPatchAlpha(input);
   const asset = (name: string, w: number, h: number, estimated: boolean): Asset => {
     const b = files.get(name);
     if (!b) throw new Error('E_CORRECTION_FILES');
@@ -124,7 +132,10 @@ export function rebuildCorrected(
       dimensions: { width: w, height: h },
       sourceRegion: { x: 0, y: 0, width: w, height: h },
       sourceToEdited: [1, 0, 0, 1, 0, 0],
-      producer: { name: 'single-image-structure', version: '1.1.0' },
+      producer: {
+        name: 'single-image-structure',
+        version: legacy ? '1.1.0' : FEATHERED_PATCH_VERSION,
+      },
     };
     p.assets.push(a);
     bytes.set(a.id, b);

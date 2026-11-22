@@ -1,0 +1,26 @@
+[
+  {
+    "stage": "tracking",
+    "exit": 0,
+    "passed": true,
+    "detail": null
+  },
+  {
+    "stage": "expression",
+    "exit": 0,
+    "passed": true,
+    "detail": null
+  },
+  {
+    "stage": "detail",
+    "exit": 0,
+    "passed": true,
+    "detail": null
+  },
+  {
+    "stage": "split",
+    "exit": 0,
+    "passed": true,
+    "detail": null
+  }
+]

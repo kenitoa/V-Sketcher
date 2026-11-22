@@ -311,7 +311,12 @@ def execute(request):
         if request['operation'] == 'structure-analyze':
             return analyze(image, model, settings['occluded'])
         return build(
-            image, settings['report'], target, settings['completion'], settings.get('keys')
+            image,
+            settings['report'],
+            target,
+            settings['completion'],
+            settings.get('keys'),
+            legacy_patch_alpha=settings.get('legacyPatchAlpha', False),
         )
     if request['operation'] == 'probe':
         data = Path(request['source']).read_bytes()

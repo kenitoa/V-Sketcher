@@ -4,6 +4,7 @@ const { resolve, join } = require('node:path');
 const { atomicBundle } = require(resolve('.local/test-js/packages/project-storage/atomic'));
 const { readBundle, sha256 } = require(resolve('.local/test-js/packages/project-storage/archive'));
 const { writeINP } = require(resolve('.local/test-js/packages/avatar-export/atomic'));
+const { writePNG } = require(resolve('.local/test-js/packages/image-export/atomic'));
 const { ProjectSession } = require(resolve('.local/test-js/packages/project-session'));
 const hold = async (phase) => {
   setInterval(() => {}, 1000);
@@ -26,7 +27,18 @@ const hold = async (phase) => {
       new AbortController().signal,
       (p) => (p === job.phase ? hold(p) : undefined),
     );
-  else if (job.kind === 'edit') {
+  else if (job.kind === 'png') {
+    const bytes = await readFile(job.next);
+    await writePNG(
+      job.target,
+      bytes,
+      bytes.readUInt32BE(16),
+      bytes.readUInt32BE(20),
+      sha256(await readFile(job.target)),
+      undefined,
+      (phase) => (phase === job.phase ? hold(phase) : undefined),
+    );
+  } else if (job.kind === 'edit') {
     const bundle = await readBundle(job.target, false),
       project = bundle.project;
     const bytes = new Map(project.assets.map((a) => [a.id, bundle.resources.get(a.storage.path)]));

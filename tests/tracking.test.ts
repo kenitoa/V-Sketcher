@@ -318,3 +318,19 @@ test('T182/183: actual private tracking process starts without opening hardware,
   await tracker.stop();
   await assert.rejects(tracker.frame(2, new Uint8Array([1, 2, 3, 4])));
 });
+
+test('a superseded tracking startup does not stop the replacement worker', async (t) => {
+  const worker = [
+    "process.stdin.resume()",
+    "process.stdin.once('data', () => process.exit())",
+    "setTimeout(() => console.log(JSON.stringify({ ready: true })), 100)",
+  ].join('\n');
+  const tracker = new CameraTracker(process.execPath, ['-e', worker, '--'], process.env);
+  t.after(() => tracker.stop());
+  const first = tracker.begin();
+  // Let the first call spawn its worker and wait for readiness before replacing it.
+  await new Promise<void>((resolve) => setImmediate(resolve));
+  const replacement = tracker.begin();
+  assert.equal(await first, false);
+  assert.equal(await replacement, true);
+});

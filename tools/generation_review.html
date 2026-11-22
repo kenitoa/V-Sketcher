@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>캐릭터 생성 독립 평가</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #182126;
+      background: #f3f4f1;
+      font:
+        16px/1.5 'Malgun Gothic',
+        sans-serif;
+    }
+    main {
+      max-width: 1160px;
+      margin: auto;
+      padding: 24px;
+    }
+    h1 {
+      font-size: 24px;
+      margin: 0 0 15px;
+    }
+    header,
+    nav,
+    .images,
+    .record {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav {
+      margin: 20px 0;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      border: 1px solid #929e98;
+      background: white;
+      color: inherit;
+      border-radius: 4px;
+      padding: 4px 8px;
+    }
+    button {
+      cursor: pointer;
+    }
+    .images {
+      align-items: flex-start;
+    }
+    .images figure {
+      flex: 1;
+      min-width: 200px;
+      margin: 0;
+    }
+    .images img {
+      background: #fff;
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    .images a {
+      display: block;
+      margin-bottom: 8px;
+    }
+    label {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+    fieldset {
+      margin: 12px 0;
+      border: 1px solid #a4b0aa;
+      border-radius: 5px;
+      padding: 12px;
+    }
+    fieldset div {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    #status {
+      min-height: 24px;
+    }
+    output {
+      font-weight: 600;
+    }
+    a {
+      color: #145343;
+    }
+  </style>
+  <main>
+    <h1>캐릭터 생성 독립 평가</h1>
+    <header>
+      <label>평가자 가명 <input id="who" autocomplete="off" /></label
+      ><button id="save">평가표 저장</button
+      ><label>이어서 작성 <input type="file" id="restore" accept=".json" /></label>
+    </header>
+    <nav>
+      <button id="back">이전</button
+      ><label
+        >항목
+        <select id="jump"></select></label
+      ><button id="forward">다음</button><output id="status"></output>
+    </nav>
+    <section class="images" id="images"></section>
+    <div id="questions"></div>
+  </main>
+  <script id="payload" type="application/json">
+    __REVIEW_DATA__
+  </script>
+  <script>
+    const { requests, pairs, template } = JSON.parse(
+      document.querySelector('#payload').textContent,
+    );
+    const byKey = new Map(requests.map((x) => [x.key, x]));
+    const entries = [
+      ...requests.filter((x) => x.hasImage),
+      ...pairs.filter((x) => byKey.get(x.first).hasImage && byKey.get(x.second).hasImage),
+    ];
+    const labels = {
+      requestedChange: '요청한 색 변경 성공',
+      othersPreserved: '다른 지정 특징 보존',
+      distinctAndOnBrief: '두 결과가 지정 특징을 지키고 헤어 실루엣 또는 의상 세부가 다름',
+    };
+    const groups = [
+      [
+        'attributes',
+        '요청과의 일치',
+        ['머리색', '머리 길이', '눈 색', '의상 종류', '의상 색', '액세서리'],
+      ],
+      ['style', '원본 및 1080p 품질', ['얼굴 인상', '선', '머리카락', '의상 세부']],
+    ];
+    let ballot = structuredClone(template),
+      pos = 0;
+    const el = (id) => document.getElementById(id);
+    function node(tag, text) {
+      const n = document.createElement(tag);
+      if (text) n.textContent = text;
+      return n;
+    }
+    function image(key) {
+      const r = byKey.get(key),
+        f = node('figure'),
+        img = node('img');
+      img.src = key + '.png';
+      img.alt = r.caption;
+      f.append(img);
+      const anchor = node('a', '1080p로 보기');
+      anchor.href = key + '.png';
+      anchor.onclick = (e) => {
+        e.preventDefault();
+        const dialog = node('dialog');
+        const large = node('img');
+        large.src = img.src;
+        large.style.cssText = 'width:1080px;max-width:none;display:block';
+        const close = node('button', '닫기');
+        close.onclick = () => dialog.close();
+        dialog.append(close, large);
+        dialog.onclose = () => dialog.remove();
+        document.body.append(dialog);
+        dialog.showModal();
+      };
+      f.append(anchor, node('figcaption', r.caption));
+      return f;
+    }
+    function fields(title, names, values, set, scale) {
+      const fs = node('fieldset'),
+        wrap = node('div');
+      fs.append(node('legend', title), wrap);
+      names.forEach((name, i) => {
+        const label = node('label', name),
+          s = node('select');
+        s.append(new Option('선택', ''));
+        const options = scale ? [1, 2, 3, 4, 5] : [true, false];
+        for (const v of options)
+          s.append(new Option(scale ? String(v) : v ? '예' : '아니요', String(v)));
+        s.value = values[i] === null ? '' : String(values[i]);
+        s.onchange = () => {
+          set(i, s.value === '' ? null : scale ? Number(s.value) : s.value === 'true');
+          progress();
+        };
+        label.append(s);
+        wrap.append(label);
+      });
+      el('questions').append(fs);
+    }
+    function progress() {
+      const ok = (x) =>
+        Object.values(x)
+          .flat()
+          .every((v) => v !== null);
+      const done = [...Object.values(ballot.scores), ...Object.values(ballot.pairScores)].filter(
+        ok,
+      ).length;
+      el('status').textContent = done + ' / ' + entries.length + '개 작성';
+    }
+    function show() {
+      el('images').replaceChildren();
+      el('questions').replaceChildren();
+      const r = entries[pos];
+      el('jump').value = String(pos);
+      el('back').disabled = pos === 0;
+      el('forward').disabled = pos === entries.length - 1;
+      if (r.kind) {
+        el('images').append(image(r.first), image(r.second));
+        const obj = ballot.pairScores[r.key],
+          keys = Object.keys(obj);
+        fields(
+          r.kind === 'change' ? '한 가지 색 변경' : '시드 간 다양성',
+          keys.map((k) => labels[k]),
+          Object.values(obj),
+          (i, v) => (obj[keys[i]] = v),
+          false,
+        );
+      } else {
+        el('images').append(image(r.key));
+        for (const [key, title, names] of groups) {
+          const score = ballot.scores[r.key][key];
+          fields(title, names, score, (i, v) => (score[i] = v), key === 'style');
+        }
+      }
+      progress();
+    }
+    entries.forEach((_, i) => el('jump').append(new Option(String(i + 1), String(i))));
+    el('back').onclick = () => {
+      pos--;
+      show();
+    };
+    el('forward').onclick = () => {
+      pos++;
+      show();
+    };
+    el('jump').onchange = (e) => {
+      pos = Number(e.target.value);
+      show();
+    };
+    el('save').onclick = () => {
+      ballot.rater = el('who').value.trim();
+      const a = node('a');
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify(ballot, null, 2)], { type: 'application/json' }),
+      );
+      a.download = 'generation-ballot.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    el('restore').onchange = async (e) => {
+      try {
+        const b = JSON.parse(await e.target.files[0].text());
+        if (b.requestsSha !== template.requestsSha || b.pairsSha !== template.pairsSha)
+          throw Error();
+        for (const group of ['scores', 'pairScores']) {
+          if (Object.keys(b[group]).length !== Object.keys(template[group]).length) throw Error();
+          for (const [k, v] of Object.entries(template[group]))
+            for (const [field, defaults] of Object.entries(v)) {
+              const val = b[group][k][field];
+              const allowed = (x) =>
+                x === null ||
+                (field === 'style'
+                  ? Number.isInteger(x) && x >= 1 && x <= 5
+                  : typeof x === 'boolean');
+              if (
+                Array.isArray(defaults)
+                  ? !Array.isArray(val) || val.length !== defaults.length || !val.every(allowed)
+                  : !allowed(val)
+              )
+                throw Error();
+            }
+        }
+        ballot = b;
+        el('who').value = b.rater;
+        show();
+      } catch {
+        el('status').textContent = '이 검토 묶음의 평가표를 선택하세요.';
+      }
+    };
+    if (entries.length) show();
+    else el('status').textContent = '검토할 출력이 없습니다.';
+  </script>
+</html>

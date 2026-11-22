@@ -1,0 +1,211 @@
+{
+  "split": "validation",
+  "method": "Post hoc editor input preprocessing diagnostic, default edge-connected color removal tolerance 20, no custom masks. Area removed does not establish a clean silhouette.",
+  "rows": [
+    {
+      "id": "clip_00167",
+      "status": "generated",
+      "removedFraction": 0.31582,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_00881",
+      "status": "generated",
+      "removedFraction": 0.32134,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_01145",
+      "status": "generated",
+      "removedFraction": 0.4828,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_01170",
+      "status": "generated",
+      "removedFraction": 0.24662,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_01664",
+      "status": "generated",
+      "removedFraction": 0.41977,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_01827",
+      "status": "generated",
+      "removedFraction": 0.33793,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_02091",
+      "status": "generated",
+      "removedFraction": 0.56981,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_02325",
+      "status": "generated",
+      "removedFraction": 0.32095,
+      "facesAfter": 0,
+      "warningCodes": [
+        "FACE_UNCONFIRMED",
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_03323",
+      "status": "generated",
+      "removedFraction": 0.39676,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_04497",
+      "status": "generated",
+      "removedFraction": 0.33093,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_05729",
+      "status": "generated",
+      "removedFraction": 0.30992,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_05895",
+      "status": "generated",
+      "removedFraction": 0.17015,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_06267",
+      "status": "generated",
+      "removedFraction": 0.10649,
+      "facesAfter": 0,
+      "warningCodes": [
+        "FACE_UNCONFIRMED",
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_06793",
+      "status": "generated",
+      "removedFraction": 0.31986,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_06917",
+      "status": "generated",
+      "removedFraction": 0.2253,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_07548",
+      "status": "generated",
+      "removedFraction": 0.29268,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_07962",
+      "status": "generated",
+      "removedFraction": 0.44918,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_09974",
+      "status": "generated",
+      "removedFraction": 0.31534,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    },
+    {
+      "id": "clip_10848",
+      "status": "safety-filtered"
+    },
+    {
+      "id": "clip_11169",
+      "status": "generated",
+      "removedFraction": 0.41698,
+      "facesAfter": 1,
+      "warningCodes": [
+        "EDGE_CROPPED_POSSIBLE"
+      ]
+    }
+  ],
+  "originalPilot": {
+    "id": "clip_00167",
+    "structure": "ready",
+    "prepActions": 5,
+    "prepSeconds": 10.277100000023841,
+    "obs": {
+      "version": "33.0.1",
+      "visible": 32400,
+      "clear": 25200,
+      "hash": "a0b99421352ac5b75422e2f6284fe30d45320c62fef8f369f48aaf4500279292"
+    }
+  },
+  "source": "worker/image_input.py select; apps/renderer/src/input-editor.tsx",
+  "edgeRemovalPilot": {
+    "id": "clip_00167",
+    "backgroundTolerance": 20,
+    "structure": "ready",
+    "prepActions": 6,
+    "prepSeconds": 13.4065,
+    "obs": {
+      "version": "33.0.1",
+      "visible": 22161,
+      "clear": 35266,
+      "hash": "6db1c9b53b53bee1d0c72b79d53a5d3420ab0ceb7fdfd462060bd795b05825c5",
+      "visibleBoxFill": 0.6995265151515152,
+      "opaqueRectangle": false
+    }
+  }
+}

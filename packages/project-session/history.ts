@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import { createHash } from 'node:crypto';
 import { assertProject, type Project } from '../project-model';
 import { Workflow, freeze } from '../workflow';
@@ -65,7 +66,19 @@ export class EditHistory {
   change(label: string, mutate: (draft: Project) => void, groupId: string | null = null): void {
     if ((this.group?.id ?? null) !== groupId) throw new Error('E_EDIT_GROUP_ACTIVE');
     const before = this.flow.project();
-    this.flow.edit(label, mutate);
+    this.flow.edit(label, draft => {
+      mutate(draft);
+      const source = draft.assets.find(a => a.id === draft.inputAssetIds[0])?.generation;
+      if (!source || source.adoptedRevision > before.revision || isDeepStrictEqual(before, draft)) return;
+      const change = {revision: before.revision + 1, action: label.slice(0,120)};
+      const last = source.edits.at(-1);
+      if (this.group && last && last.revision > this.group.before.revision && last.action === change.action)
+        source.edits[source.edits.length - 1] = change;
+      else {
+        if (source.edits.length === 64) source.edits.shift();
+        source.edits.push(change);
+      }
+    });
     const after = this.flow.project();
     if (contentKey(before) === contentKey(after)) return;
     if (!this.group) {

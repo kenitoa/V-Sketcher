@@ -1,0 +1,108 @@
+{
+  "editorHashSameInput": [
+    {
+      "mode": "one",
+      "fileBytes": 26137457,
+      "sha256": "2cff118d48738045e894fac722fd8b5ff4a297d8ed1909f66c3256a4a58201ea",
+      "peakRssKiB": 61776
+    },
+    {
+      "mode": "chunk",
+      "fileBytes": 26137457,
+      "sha256": "2cff118d48738045e894fac722fd8b5ff4a297d8ed1909f66c3256a4a58201ea",
+      "peakRssKiB": 36484
+    }
+  ],
+  "coldDefinition": "Five new processes, installed local cache. Wall from invoking Python to exit, including base integrity scan, interpreter, inference and PNG. OS cache not flushed.",
+  "validationColdTrials": [
+    {
+      "wallSeconds": 33.242,
+      "pngSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2",
+      "firstIncludingModelLoadSeconds": 11.999
+    },
+    {
+      "wallSeconds": 29.671,
+      "pngSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2",
+      "firstIncludingModelLoadSeconds": 12.555
+    },
+    {
+      "wallSeconds": 43.113,
+      "pngSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2",
+      "firstIncludingModelLoadSeconds": 12.255
+    },
+    {
+      "wallSeconds": 35.272,
+      "pngSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2",
+      "firstIncludingModelLoadSeconds": 12.176
+    },
+    {
+      "wallSeconds": 37.208,
+      "pngSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2",
+      "firstIncludingModelLoadSeconds": 13.875
+    }
+  ],
+  "coldP95Seconds": 43.1132682,
+  "warm": {
+    "final-base": {
+      "warmPairCount": 39,
+      "twoSerialRequestsP95Seconds": 9.474900000000002,
+      "main": {
+        "generated": 70,
+        "safety-filtered": 10
+      },
+      "bothSeedsGenerated": 30,
+      "colorPairsGenerated": 19
+    },
+    "final-adapter": {
+      "warmPairCount": 39,
+      "twoSerialRequestsP95Seconds": 14.1632,
+      "main": {
+        "generated": 68,
+        "safety-filtered": 12
+      },
+      "bothSeedsGenerated": 29,
+      "colorPairsGenerated": 18
+    }
+  },
+  "persistentComponentBytes": {
+    "base": 2742234526,
+    "pythonEnvironment": 6311250477,
+    "encodedCache": 12097376,
+    "rank4CheckpointsAndState": 19643684,
+    "rank8CheckpointsAndState": 38776250
+  },
+  "persistentTotalBytes": 9124002313,
+  "measuredValidationAndFinalDenoisingWallSeconds": 1312.352,
+  "measuredTrainingIncludingSmokeFinalSegmentsSeconds": 344.86,
+  "partialGpuTelemetry": {
+    "scope": "Partial final inference/editor/verification window only; mixed device load, rejected power outside 0..90 W, missing intervals excluded. No mains meter or tariff.",
+    "secondsElapsed": 484.41,
+    "secondsCovered": 484.33,
+    "samples": 226,
+    "rejected": 0,
+    "peakAcceptedWatts": 49.95,
+    "partialEstimatedGpuWh": 3.9134
+  },
+  "paidServicesKRW": 0,
+  "utilityBillKRW": null,
+  "requiredGate": {
+    "node": 349,
+    "additionalNode": 18,
+    "python": 70,
+    "exit": 0
+  },
+  "filesSha256": {
+    "tools/generation_train.py": "07938c396c6e3849f5d31ee9a1e52c01e082787d86055c8b5026d4550aa61403",
+    "tools/generation_base.py": "46119968fb66326f8230b3cafd2ed6ea95856d230ef7377889a97ae2d73bfc44",
+    "tools/generation_compare.py": "d182664f392dd934c595678f31adacaf32b57670b0cd627c036dd3aed87494dd",
+    "tools/generation_dataset.py": "7f6b9672ea097831dc3c2aface6565ede003b1076fe3db6729fb917a7c8cad11",
+    "tools/generation_authoring_check.py": "ea6246d0b58c14d4924c1f1bb6649919a74a5a1c424153cf7b334d6dbb430d3f",
+    "tools/generation_project_check.cjs": "0c52bb4ec1537eb47ec59ede9f5665e1cca9c949d31eb957f421083cefcdbe45",
+    "tools/generation_native_check.py": "4054728ca88ec7fc769901870d654bcfa42338ab2317aaf79f2f6ea2876de703",
+    "tools/generation_review.html": "eecbaab839c1104b9a63b8e88f481aa7231d8733b3f9201294a6d5c8f1925b5c",
+    "tools/generation_blind_review.py": "a7703323425d0db3e908e96e01249b671322d5473ac2fdaf7762c23275bf5f19",
+    "experiments/phase38/rank4/adapter_config.json": "758ce564f50b4f5b16314ab38691ef3141585434ced3801cbe102d7ee54d7bbb",
+    "experiments/phase38/rank4/step-00180/adapter.safetensors": "d1b3253c419b929890c10fa656d7ee521cfe60e2d2cc37730e1d5e5ad22f2a25",
+    "experiments/phase38/requirements-win-py312.txt": "db0bce728078362028e10789428f585e8042edb43775b9999fc4129c174e09b4"
+  }
+}

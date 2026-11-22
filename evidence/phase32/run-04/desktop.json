@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "appVersion": "0.23.1",
+  "seed": {
+    "source2DPreserved": true,
+    "sourceRevision": 1,
+    "linkedArtAssets": 14,
+    "linkedParts": 8,
+    "cancelBeforeCommit": true,
+    "material": {
+      "samples": 49743,
+      "frontMeanRgbError": 2.976773951443754,
+      "frontRearMeanRgbDifference": 54.595943147779586,
+      "obliquePixels": 31033
+    },
+    "portableWritten": true,
+    "staleSelectionBlockedAfterCorrection": true
+  },
+  "interrupt": {
+    "rendererTerminatedDuringRegeneration": true
+  },
+  "recover": {
+    "autosaveAfterFreshLaunch": true,
+    "interruptedCandidateStored": false,
+    "portableMovedAndReopened": true,
+    "original2DRequiredToReopen": false,
+    "standalonePngCreated": true,
+    "opaqueImageRejected": true,
+    "retryWithCorrectedReference": true
+  }
+}

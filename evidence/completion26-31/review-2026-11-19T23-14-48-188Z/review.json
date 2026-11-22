@@ -1,0 +1,291 @@
+{
+  "candidate": {
+    "version": "0.22.6",
+    "sha256": "481bc988df4a32573a702c72cde48a4ba62d08a0572c22624ad21a393a735e8b"
+  },
+  "tasks": [
+    {
+      "id": "T-260",
+      "kind": "physical2d",
+      "dependsOn": [
+        "T-267",
+        "T-270"
+      ],
+      "status": "NOT_RUN",
+      "blockers": [
+        "T-267",
+        "T-270"
+      ]
+    },
+    {
+      "id": "T-267",
+      "kind": "physical2d",
+      "dependsOn": [],
+      "status": "NOT_RUN",
+      "blockers": []
+    },
+    {
+      "id": "T-270",
+      "kind": "integration",
+      "dependsOn": [
+        "T-267"
+      ],
+      "status": "NOT_RUN",
+      "blockers": [
+        "T-267"
+      ]
+    },
+    {
+      "id": "T-274",
+      "kind": "endurance",
+      "dependsOn": [
+        "T-267"
+      ],
+      "status": "NOT_RUN",
+      "blockers": [
+        "T-267"
+      ]
+    },
+    {
+      "id": "T-275",
+      "kind": "cycles",
+      "dependsOn": [],
+      "status": "PASS",
+      "blockers": []
+    },
+    {
+      "id": "T-276",
+      "kind": "latency",
+      "dependsOn": [
+        "T-267"
+      ],
+      "status": "NOT_RUN",
+      "blockers": [
+        "T-267"
+      ]
+    },
+    {
+      "id": "T-277",
+      "kind": "load",
+      "dependsOn": [
+        "T-267"
+      ],
+      "status": "NOT_RUN",
+      "blockers": [
+        "T-267"
+      ]
+    },
+    {
+      "id": "T-280",
+      "kind": "risk",
+      "dependsOn": [
+        "T-270",
+        "T-274",
+        "T-275",
+        "T-276",
+        "T-277"
+      ],
+      "status": "NOT_RUN",
+      "blockers": [
+        "T-270",
+        "T-274",
+        "T-276",
+        "T-277"
+      ]
+    },
+    {
+      "id": "T-282",
+      "kind": "usability",
+      "dependsOn": [],
+      "status": "NOT_RUN",
+      "blockers": []
+    },
+    {
+      "id": "T-283",
+      "kind": "usability",
+      "dependsOn": [
+        "T-282"
+      ],
+      "status": "NOT_RUN",
+      "blockers": [
+        "T-282"
+      ]
+    },
+    {
+      "id": "T-284",
+      "kind": "guidance",
+      "dependsOn": [
+        "T-282",
+        "T-283"
+      ],
+      "status": "NOT_RUN",
+      "blockers": [
+        "T-282",
+        "T-283"
+      ]
+    },
+    {
+      "id": "T-288",
+      "kind": "cleanWindows",
+      "dependsOn": [],
+      "status": "NOT_RUN",
+      "blockers": []
+    },
+    {
+      "id": "T-290",
+      "kind": "trial",
+      "dependsOn": [
+        "T-288"
+      ],
+      "status": "NOT_RUN",
+      "blockers": [
+        "T-288"
+      ]
+    },
+    {
+      "id": "T-291",
+      "kind": "fixes",
+      "dependsOn": [
+        "T-290"
+      ],
+      "status": "NOT_RUN",
+      "blockers": [
+        "T-290"
+      ]
+    },
+    {
+      "id": "T-295",
+      "kind": "release",
+      "dependsOn": [
+        "T-260",
+        "T-280",
+        "T-284",
+        "T-288",
+        "T-291"
+      ],
+      "status": "NOT_RUN",
+      "blockers": [
+        "T-260",
+        "T-280",
+        "T-284",
+        "T-288",
+        "T-291"
+      ]
+    },
+    {
+      "id": "T-296",
+      "kind": "candidate",
+      "dependsOn": [
+        "T-295"
+      ],
+      "status": "NOT_RUN",
+      "blockers": [
+        "T-295"
+      ]
+    },
+    {
+      "id": "T-297",
+      "kind": "distribution",
+      "dependsOn": [
+        "T-296"
+      ],
+      "status": "NOT_RUN",
+      "blockers": [
+        "T-296"
+      ]
+    },
+    {
+      "id": "T-298",
+      "kind": "feedback",
+      "dependsOn": [
+        "T-297"
+      ],
+      "status": "NOT_RUN",
+      "blockers": [
+        "T-297"
+      ]
+    },
+    {
+      "id": "T-299",
+      "kind": "update",
+      "dependsOn": [
+        "T-298"
+      ],
+      "status": "NOT_RUN",
+      "blockers": [
+        "T-298"
+      ]
+    },
+    {
+      "id": "T-307",
+      "kind": "threeD",
+      "dependsOn": [],
+      "status": "NOT_RUN",
+      "blockers": []
+    }
+  ],
+  "study": {
+    "passed": false,
+    "participants": 0,
+    "routes": [
+      {
+        "route": "parts",
+        "participants": 0,
+        "closedFirstWindow": 0,
+        "unassisted": 0,
+        "firstMotion": 0,
+        "firstMotionMedianMs": null,
+        "obs": 0,
+        "obsMedianMs": null,
+        "external": 0,
+        "correctionMedian": null,
+        "correctionP90": null,
+        "closedRepeatWindow": 0,
+        "reused": 0
+      },
+      {
+        "route": "single-image",
+        "participants": 0,
+        "closedFirstWindow": 0,
+        "unassisted": 0,
+        "firstMotion": 0,
+        "firstMotionMedianMs": null,
+        "obs": 0,
+        "obsMedianMs": null,
+        "external": 0,
+        "correctionMedian": null,
+        "correctionP90": null,
+        "closedRepeatWindow": 0,
+        "reused": 0
+      },
+      {
+        "route": "split-image",
+        "participants": 0,
+        "closedFirstWindow": 0,
+        "unassisted": 0,
+        "firstMotion": 0,
+        "firstMotionMedianMs": null,
+        "obs": 0,
+        "obsMedianMs": null,
+        "external": 0,
+        "correctionMedian": null,
+        "correctionP90": null,
+        "closedRepeatWindow": 0,
+        "reused": 0
+      }
+    ],
+    "identityIndependentlyCertified": false,
+    "source": "operator-attested direct observation; no video or voice collected"
+  },
+  "invalid": [],
+  "sources": [
+    {
+      "id": "record-001",
+      "sha256": "b15ec1bc3b3669ede4a20bfed262096826658b82a1edef66814588b332039a3b"
+    }
+  ],
+  "allTwentyPassed": false,
+  "operatorAttestationsRequireRealObservation": true,
+  "automaticTodoChanges": false,
+  "published": false
+}

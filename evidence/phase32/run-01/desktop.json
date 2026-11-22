@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "seed": {
+    "source2DPreserved": true,
+    "sourceRevision": 1,
+    "linkedArtAssets": 14,
+    "linkedParts": 8,
+    "cancelBeforeCommit": true,
+    "visibleVolumePixels": 31033,
+    "portableWritten": true
+  },
+  "interrupt": {
+    "rendererTerminatedDuringRegeneration": true
+  },
+  "recover": {
+    "autosaveAfterFreshLaunch": true,
+    "interruptedCandidateStored": false,
+    "portableMovedAndReopened": true,
+    "original2DRequiredToReopen": false
+  }
+}

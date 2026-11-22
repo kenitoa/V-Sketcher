@@ -55,9 +55,11 @@ declare global {
     workflowLabCheck?: (options?: { holdForCapture: boolean }) => Promise<Record<string, unknown>>;
     environmentLiveState?: Record<string, unknown>;
     environmentLiveCheck?: () => Promise<Record<string, unknown>>;
-    guideSelfCheck?: (openExisting?: boolean) => Promise<Record<string, unknown>>;
+    guideSelfCheck?: (openExisting?: boolean,externalGlb?:boolean) => Promise<Record<string, unknown>>;
     environmentSelfCheck?: () => Promise<Record<string, unknown>>;
     studio: {
+      generation: import('../../../packages/generation').GenerationBridge;
+      derived: import('../../../packages/derived-3d/bridge').DerivedBridge;
       settings: import('../../../packages/settings').SettingsAPI;
       avatar: import('../../../packages/avatar-export/types').AvatarAPI;
       image: import('../../../packages/image-export/types').ImageAPI;

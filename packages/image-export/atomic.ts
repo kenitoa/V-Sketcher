@@ -1,7 +1,7 @@
 import { open, readFile, lstat, realpath, rename, unlink } from 'node:fs/promises';
-import { resolve, dirname, join } from 'node:path';
-import { randomUUID, createHash } from 'node:crypto';
-import { lock as fileLock } from '../project-storage/atomic';
+import { resolve, dirname } from 'node:path';
+import { createHash } from 'node:crypto';
+import { lockForStaging } from '../project-storage/atomic';
 export const imageHash = (b: Buffer) => createHash('sha256').update(b).digest('hex');
 export function assertPNG(bytes: Buffer, width: number, height: number): void {
   if (
@@ -49,12 +49,13 @@ export async function writePNG(
   };
   try {
     boundary();
-    release = await fileLock(target);
+    const staging = await lockForStaging(target);
+    release = staging.release;
     if ((await targetImageHash(target)) !== expected) throw new Error('E_IMAGE_CONFLICT');
     await fault?.('before-write');
     boundary();
-    temp = join(parent, '.2dsketch-image-' + randomUUID() + '.tmp');
-    const h = await open(temp, 'wx');
+    const h = await open(staging.path, 'wx');
+    temp = staging.path;
     try {
       await h.writeFile(bytes);
       await h.sync();

@@ -159,6 +159,20 @@ export class ProjectSession {
       }
     }
   }
+  generationForConsent(projectId:unknown, candidateId:unknown) {
+    const p=this.editable().flow.project();
+    const source=p.assets.find(a=>a.id===p.inputAssetIds[0]);
+    if (p.projectId!==projectId || !source?.generation || source.generation.candidateId!==candidateId) throw Error('E_GEN_STALE');
+    return {source:this.cache.path(source), sha:source.fingerprint.sha256, caption:source.generation.prompt};
+  }
+  importGenerated(projectId: unknown, revision: unknown, bytes: Buffer, receipt: import('../generation').GenerationReceipt): void {
+    const d = this.editable();
+    const p = d.flow.project();
+    if (this.runtimeRoot || p.projectId !== projectId || p.revision !== revision || p.sourceType !== 'single-image' || !d.input)
+      throw Error('E_GEN_STALE');
+    if (this.saving || d.history.groupId || d.structure?.view().busy || d.correction?.view().busy) throw Error('E_GEN_BUSY');
+    d.input.generated(bytes, receipt);
+  }
   private editable(): Document {
     if (!this.document || this.readOnly || this.transitioning || this.stopped)
       throw new Error('E_SESSION_READ_ONLY');

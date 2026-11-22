@@ -2,10 +2,16 @@ import { CameraRuntime } from '../apps/renderer/src/camera-runtime';
 import { MicrophoneRuntime } from '../apps/renderer/src/microphone-runtime';
 import { MotionPlayer } from '../packages/motion';
 import { readProject } from '../packages/project-model';
+import { projectToPreview } from '../packages/project-model/preview';
+import { AvatarRenderer } from '../packages/avatar-renderer';
 declare global {
   interface Window {
     remediationMedia: Promise<unknown>;
-    deviceCheck: { backend: (value: string) => Promise<void>; sample: () => Promise<unknown> };
+    deviceCheck: {
+      backend: (value: string) => Promise<void>;
+      sample: () => Promise<unknown>;
+      tree: () => Promise<unknown>;
+    };
   }
 }
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -22,6 +28,21 @@ window.remediationMedia = (async () => {
     microphone = new MicrophoneRuntime(player),
     real = navigator.mediaDevices.getUserMedia;
   const goal = Number(new URLSearchParams(location.search).get('cycles') ?? 60);
+  const measureTree = new URLSearchParams(location.search).get('tree') === 'true';
+  const projects = measureTree
+    ? await Promise.all(
+        ['parts', 'single-image', 'split-image'].map(async (route) => {
+          const result = readProject(await (await fetch('/' + route + '.json')).json());
+          require(result.mode === 'read-write' &&
+            result.project.sourceType === route, 'E_MEDIA_PROJECT');
+          return result.project;
+        }),
+      )
+    : [project];
+  const avatar = document.createElement('canvas');
+  avatar.width = 1280;
+  avatar.height = 720;
+  let renderer: AvatarRenderer | undefined;
   require([6, 60].includes(goal), 'E_MEDIA_CYCLES');
   const until = async (fn: () => unknown, ms = 15000) => {
     const end = performance.now() + ms;
@@ -104,18 +125,30 @@ window.remediationMedia = (async () => {
       configurable: true,
       value: real,
     });
+    const started = performance.now();
     for (let i = 0; i < goal; i++) {
       stage = 'physical-' + (i + 1);
-      const backend = i < goal / 2 ? 'development' : 'packaged';
-      if (i === 0 || i === goal / 2) await window.deviceCheck.backend(backend);
+      const backend = !measureTree && i < goal / 2 ? 'development' : 'packaged';
+      if (i === 0 || (!measureTree && i === goal / 2)) await window.deviceCheck.backend(backend);
       const session = 'physical-' + i;
-      player.setProject(project, new Set(), session);
+      const project = projects[i % projects.length]!;
+      player.setProject(project, new Set(project.parts.map((p) => p.id)), session);
       camera.setProject(project, session);
       microphone.setProject(project, session);
       await camera.start('');
       await microphone.start('');
       require(camera.state === 'open' && microphone.state === 'open', 'E_MEDIA_DEVICE_OPEN');
       await until(() => camera.frames >= 2 && microphone.blocks >= 3, 12000);
+      let textureMiB, visiblePixels;
+      if (measureTree) {
+        renderer = new AvatarRenderer(avatar, projectToPreview(project));
+        await renderer.load(document.baseURI);
+        renderer.draw(player.frame(performance.now()).parameters);
+        const gpu = renderer.report();
+        visiblePixels = Number(gpu.visiblePixels);
+        textureMiB = renderer.textureEstimateMiB();
+        require(visiblePixels > 0 && textureMiB > 0 && gpu.glError === 0, 'E_MEDIA_RENDER');
+      }
       const sourceClass = /OBS|virtual|가상|NDI|DroidCam|Camo|Snap Camera/i.test(camera.sourceLabel)
         ? 'known-virtual'
         : /HD.*Webcam|Integrated.*Camera|USB.*(Camera|Webcam)|FaceTime/i.test(camera.sourceLabel)
@@ -125,11 +158,20 @@ window.remediationMedia = (async () => {
         cycle: i + 1,
         backend,
         cameraFrames: camera.frames,
-        framesWithDetectedFace: camera.result?.faces.length ?? 0,
+        facesInLastFrame: camera.result?.faces.length ?? 0,
+        projectRoute: project.sourceType,
         microphoneBlocks: microphone.blocks,
         sourceClass,
         sourceLabelStored: false,
+        visiblePixels,
+        textureMiB,
       };
+      const sampleTree = measureTree && (i === 0 || (i + 1) % 5 === 0);
+      const activeTree = sampleTree ? await window.deviceCheck.tree() : undefined;
+      renderer?.dispose();
+      const releasedTextureMiB = renderer?.textureEstimateMiB();
+      require(!measureTree || releasedTextureMiB === 0, 'E_MEDIA_GPU_RELEASE');
+      renderer = undefined;
       // Project-switch cancellation invokes the product teardown path, followed by explicit microphone stop.
       camera.setProject(null, session + '-closed');
       await Promise.all([camera.stopped(), microphone.stop()]);
@@ -143,7 +185,11 @@ window.remediationMedia = (async () => {
         passed: true,
         liveTracksAfterStop: 0,
         audioContextAfterStop: false,
+        releasedTextureMiB,
         resourceSample: await window.deviceCheck.sample(),
+        activeTree,
+        stoppedTree: sampleTree ? await window.deviceCheck.tree() : undefined,
+        elapsedMs: Math.round(performance.now() - started),
       });
     }
     return {
@@ -161,6 +207,7 @@ window.remediationMedia = (async () => {
         'Actual product camera/microphone classes, real repeated open/close and worker positive controls; not human motion, noise classification or USB removal acceptance',
     };
   } finally {
+    renderer?.dispose();
     clearInterval(timer);
     camera.stop();
     await Promise.all([camera.stopped(), microphone.stop()]);

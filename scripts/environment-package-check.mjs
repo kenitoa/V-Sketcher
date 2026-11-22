@@ -22,6 +22,9 @@ const archive = join(bundle, 'resources/app.asar'),
   file = (p) => extractFile(archive, join(...p.split('/')));
 assert.equal(JSON.parse(file('package.json')).version, currentVersion);
 assert.equal(JSON.parse(file('dist/runtime-config.json')).channel, 'release');
+const guide = readFileSync(join(bundle, 'resources/release/USER-GUIDE.md'), 'utf8');
+const releaseNotes = readFileSync(join(bundle, 'resources/release/RELEASE-NOTES.md'), 'utf8');
+assert.ok(guide.includes('.sketch3d') && releaseNotes.includes('3D 제작 실험'));
 assert.ok(existsSync(join(bundle, 'resources/notices/dependency-inventory.json')));
 assert.ok(existsSync(join(bundle, 'resources/notices/model-source.json')));
 assert.equal(JSON.parse(file('dist/renderer/assets/preview-project.json')).schemaVersion.minor, 9);

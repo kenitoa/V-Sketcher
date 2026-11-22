@@ -1,0 +1,1063 @@
+{
+  "passed": true,
+  "controls": [
+    {
+      "backend": "development",
+      "passed": true,
+      "source": "NASA public-domain image via canvas MediaStream; not a live participant",
+      "singleFaces": 1,
+      "multipleFaces": 2,
+      "blankFaces": 0,
+      "actualCameraRuntime": true,
+      "actualWorkerProtocol": true,
+      "resourcesReleased": true
+    },
+    {
+      "backend": "packaged",
+      "passed": true,
+      "source": "NASA public-domain image via canvas MediaStream; not a live participant",
+      "singleFaces": 1,
+      "multipleFaces": 2,
+      "blankFaces": 0,
+      "actualCameraRuntime": true,
+      "actualWorkerProtocol": true,
+      "resourcesReleased": true
+    }
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "backend": "development",
+      "cameraFrames": 7,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 724096,
+        "cpuNormalizedPercent": 0
+      }
+    },
+    {
+      "cycle": 2,
+      "backend": "development",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 737656,
+        "cpuNormalizedPercent": 0.6006816022249144
+      }
+    },
+    {
+      "cycle": 3,
+      "backend": "development",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 737484,
+        "cpuNormalizedPercent": 0.746120821795115
+      }
+    },
+    {
+      "cycle": 4,
+      "backend": "development",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 726952,
+        "cpuNormalizedPercent": 0.5088755273598691
+      }
+    },
+    {
+      "cycle": 5,
+      "backend": "development",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 735992,
+        "cpuNormalizedPercent": 0.6402988768046738
+      }
+    },
+    {
+      "cycle": 6,
+      "backend": "development",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 737012,
+        "cpuNormalizedPercent": 0.46989236214399577
+      }
+    },
+    {
+      "cycle": 7,
+      "backend": "development",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 725904,
+        "cpuNormalizedPercent": 0.4975113515114571
+      }
+    },
+    {
+      "cycle": 8,
+      "backend": "development",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 737332,
+        "cpuNormalizedPercent": 0.4520094748256841
+      }
+    },
+    {
+      "cycle": 9,
+      "backend": "development",
+      "cameraFrames": 4,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 737964,
+        "cpuNormalizedPercent": 0.5453337559957092
+      }
+    },
+    {
+      "cycle": 10,
+      "backend": "development",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 734512,
+        "cpuNormalizedPercent": 0.5505415272560041
+      }
+    },
+    {
+      "cycle": 11,
+      "backend": "development",
+      "cameraFrames": 4,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 735496,
+        "cpuNormalizedPercent": 0.5376721913882111
+      }
+    },
+    {
+      "cycle": 12,
+      "backend": "development",
+      "cameraFrames": 4,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 736244,
+        "cpuNormalizedPercent": 0.510308166656588
+      }
+    },
+    {
+      "cycle": 13,
+      "backend": "development",
+      "cameraFrames": 4,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 733692,
+        "cpuNormalizedPercent": 0.5367971604038941
+      }
+    },
+    {
+      "cycle": 14,
+      "backend": "development",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 734796,
+        "cpuNormalizedPercent": 0.5151604580075362
+      }
+    },
+    {
+      "cycle": 15,
+      "backend": "development",
+      "cameraFrames": 4,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 721360,
+        "cpuNormalizedPercent": 0.304088540663159
+      }
+    },
+    {
+      "cycle": 16,
+      "backend": "development",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 732972,
+        "cpuNormalizedPercent": 0.4994052646261566
+      }
+    },
+    {
+      "cycle": 17,
+      "backend": "development",
+      "cameraFrames": 4,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 734728,
+        "cpuNormalizedPercent": 0.5562460502795658
+      }
+    },
+    {
+      "cycle": 18,
+      "backend": "development",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 734580,
+        "cpuNormalizedPercent": 0.4904800948189254
+      }
+    },
+    {
+      "cycle": 19,
+      "backend": "development",
+      "cameraFrames": 4,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 735964,
+        "cpuNormalizedPercent": 0.4988913290170039
+      }
+    },
+    {
+      "cycle": 20,
+      "backend": "development",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 736320,
+        "cpuNormalizedPercent": 0.609770107171268
+      }
+    },
+    {
+      "cycle": 21,
+      "backend": "development",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 737484,
+        "cpuNormalizedPercent": 0.4801227882527027
+      }
+    },
+    {
+      "cycle": 22,
+      "backend": "development",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 726136,
+        "cpuNormalizedPercent": 0.4822688835217917
+      }
+    },
+    {
+      "cycle": 23,
+      "backend": "development",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 719228,
+        "cpuNormalizedPercent": 0.5276224595318837
+      }
+    },
+    {
+      "cycle": 24,
+      "backend": "development",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 727752,
+        "cpuNormalizedPercent": 0.4714510253570669
+      }
+    },
+    {
+      "cycle": 25,
+      "backend": "development",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 738500,
+        "cpuNormalizedPercent": 0.45659639390249107
+      }
+    },
+    {
+      "cycle": 26,
+      "backend": "development",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 737888,
+        "cpuNormalizedPercent": 0.6474602431514666
+      }
+    },
+    {
+      "cycle": 27,
+      "backend": "development",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 736564,
+        "cpuNormalizedPercent": 0.46750602723968127
+      }
+    },
+    {
+      "cycle": 28,
+      "backend": "development",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 737840,
+        "cpuNormalizedPercent": 0.49764448754830204
+      }
+    },
+    {
+      "cycle": 29,
+      "backend": "development",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 738616,
+        "cpuNormalizedPercent": 0.5416232021272811
+      }
+    },
+    {
+      "cycle": 30,
+      "backend": "development",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 740220,
+        "cpuNormalizedPercent": 0.7149715097672866
+      }
+    },
+    {
+      "cycle": 31,
+      "backend": "packaged",
+      "cameraFrames": 4,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 740148,
+        "cpuNormalizedPercent": 0.9587887612687132
+      }
+    },
+    {
+      "cycle": 32,
+      "backend": "packaged",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 740372,
+        "cpuNormalizedPercent": 0.9544761340892529
+      }
+    },
+    {
+      "cycle": 33,
+      "backend": "packaged",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 743152,
+        "cpuNormalizedPercent": 0.6953463220717476
+      }
+    },
+    {
+      "cycle": 34,
+      "backend": "packaged",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 744272,
+        "cpuNormalizedPercent": 0.5296725263323804
+      }
+    },
+    {
+      "cycle": 35,
+      "backend": "packaged",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 743320,
+        "cpuNormalizedPercent": 0.6948590427823776
+      }
+    },
+    {
+      "cycle": 36,
+      "backend": "packaged",
+      "cameraFrames": 4,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 745804,
+        "cpuNormalizedPercent": 0.9494443301473157
+      }
+    },
+    {
+      "cycle": 37,
+      "backend": "packaged",
+      "cameraFrames": 4,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 745172,
+        "cpuNormalizedPercent": 0.7927997573890012
+      }
+    },
+    {
+      "cycle": 38,
+      "backend": "packaged",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 747124,
+        "cpuNormalizedPercent": 0.47659551759855623
+      }
+    },
+    {
+      "cycle": 39,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 746340,
+        "cpuNormalizedPercent": 0.8263161775135972
+      }
+    },
+    {
+      "cycle": 40,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 745584,
+        "cpuNormalizedPercent": 0.8273575741979462
+      }
+    },
+    {
+      "cycle": 41,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 747700,
+        "cpuNormalizedPercent": 0.6681109903026361
+      }
+    },
+    {
+      "cycle": 42,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 745668,
+        "cpuNormalizedPercent": 0.7657142545408712
+      }
+    },
+    {
+      "cycle": 43,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 0,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 747304,
+        "cpuNormalizedPercent": 0.7721267791851121
+      }
+    },
+    {
+      "cycle": 44,
+      "backend": "packaged",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 748280,
+        "cpuNormalizedPercent": 0.5520112922372572
+      }
+    },
+    {
+      "cycle": 45,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 740576,
+        "cpuNormalizedPercent": 1.0852600166119728
+      }
+    },
+    {
+      "cycle": 46,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 747792,
+        "cpuNormalizedPercent": 0.9141278284478677
+      }
+    },
+    {
+      "cycle": 47,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 749404,
+        "cpuNormalizedPercent": 0.5750167418382889
+      }
+    },
+    {
+      "cycle": 48,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 750792,
+        "cpuNormalizedPercent": 0.6565650213543742
+      }
+    },
+    {
+      "cycle": 49,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 752060,
+        "cpuNormalizedPercent": 0.6026002066694043
+      }
+    },
+    {
+      "cycle": 50,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 750028,
+        "cpuNormalizedPercent": 0.7647031215570961
+      }
+    },
+    {
+      "cycle": 51,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 750884,
+        "cpuNormalizedPercent": 0.6499077435191696
+      }
+    },
+    {
+      "cycle": 52,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 751580,
+        "cpuNormalizedPercent": 0.8028097087136158
+      }
+    },
+    {
+      "cycle": 53,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 752512,
+        "cpuNormalizedPercent": 0.721132508751949
+      }
+    },
+    {
+      "cycle": 54,
+      "backend": "packaged",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 753344,
+        "cpuNormalizedPercent": 0.5471747553386138
+      }
+    },
+    {
+      "cycle": 55,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 754176,
+        "cpuNormalizedPercent": 0.6275466346421508
+      }
+    },
+    {
+      "cycle": 56,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 755336,
+        "cpuNormalizedPercent": 0.6358970430210257
+      }
+    },
+    {
+      "cycle": 57,
+      "backend": "packaged",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 756140,
+        "cpuNormalizedPercent": 0.7583386377709375
+      }
+    },
+    {
+      "cycle": 58,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 755044,
+        "cpuNormalizedPercent": 0.5961061741720558
+      }
+    },
+    {
+      "cycle": 59,
+      "backend": "packaged",
+      "cameraFrames": 2,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 755408,
+        "cpuNormalizedPercent": 0.7782934357367335
+      }
+    },
+    {
+      "cycle": 60,
+      "backend": "packaged",
+      "cameraFrames": 3,
+      "framesWithDetectedFace": 1,
+      "microphoneBlocks": 3,
+      "sourceClass": "hardware-like",
+      "sourceLabelStored": false,
+      "passed": true,
+      "liveTracksAfterStop": 0,
+      "audioContextAfterStop": false,
+      "resourceSample": {
+        "processes": 6,
+        "workingSetKiB": 754820,
+        "cpuNormalizedPercent": 0.5794534700024622
+      }
+    }
+  ],
+  "physicalDeviceCycles": 60,
+  "projectGenerationChanges": 60,
+  "physicalCameraFramesStored": false,
+  "microphonePCMStored": false,
+  "liveParticipantMotionValidated": false,
+  "physicalUSBUnplugPerformed": false,
+  "cleanWindowsOS": false,
+  "scope": "Actual product camera/microphone classes, real repeated open/close and worker positive controls; not human motion, noise classification or USB removal acceptance",
+  "protections": {
+    "sandbox": true,
+    "contextIsolation": true,
+    "nodeIntegration": false,
+    "externalNetworkBlocked": true
+  }
+}

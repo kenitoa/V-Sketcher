@@ -1,0 +1,17 @@
+{
+  "format": "2dsketcher-cache-archive/1",
+  "group": "phase32-preview",
+  "verified": true,
+  "files": 1,
+  "logicalBytes": 308895739,
+  "everyArchiveFileReconstructedAndHashMatched": true,
+  "originalSourceHashesRecordedAtPack": true,
+  "sourceSizeAndModificationTimeUnchanged": true,
+  "sourceHashRecheckedDuringVerify": false,
+  "sourceHashRequiredAgainBeforeEviction": true,
+  "indexSha256": "a6bae9f2b9ca0d0fd80ec618e78beda484581e83170a517e96e37128421ce3cc",
+  "sourceRemoved": false,
+  "maxObjectMiB": 4.0,
+  "readCacheMiBLimit": 32,
+  "historicalEvidenceModified": false
+}

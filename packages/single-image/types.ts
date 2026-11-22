@@ -1,4 +1,5 @@
 import type { Rect } from '../coordinates';
+export const FEATHERED_PATCH_VERSION = '1.2.0';
 export interface Region {
   key: 'eye_left' | 'eye_right' | 'mouth';
   rect: Rect;
@@ -36,6 +37,7 @@ export type StructureOptions =
       report: StructureReport;
       completion: 'estimated' | 'restrict';
       keys?: import('./correction-types').FeatureKey[];
+      legacyPatchAlpha?: boolean;
     };
 export function assertReport(value: unknown): asserts value is StructureReport {
   const r = value as StructureReport;

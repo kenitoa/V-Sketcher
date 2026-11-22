@@ -1,0 +1,39 @@
+{
+  "model": "sd14-portrait-r4-v1",
+  "local": true,
+  "trainingCollection": false,
+  "firstCandidates": 2,
+  "firstFiltered": 0,
+  "originalPreviewBytes": 481607,
+  "regeneration": {
+    "phase": "cancelled",
+    "completedBeforeStop": 1,
+    "previousSelectionPreserved": true
+  },
+  "recipe": {
+    "promptVersion": "ko-appearance-v1",
+    "sampler": "DDIM",
+    "steps": 20,
+    "guidance": 7.5,
+    "resolution": 512
+  },
+  "disposableConsentTest": {
+    "defaultSamples": 0,
+    "explicitGrant": true,
+    "withdrawn": true,
+    "projectPreserved": true
+  },
+  "schema": {
+    "major": 1,
+    "minor": 10
+  },
+  "seed": 38011,
+  "pngSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2",
+  "savedRevision": 4,
+  "adoptedRevision": 1,
+  "editEvents": 3,
+  "reopened": true,
+  "partOpacity": 0.85,
+  "motionStrength": 0.75,
+  "uninstalledRuntimeRecovered": true
+}

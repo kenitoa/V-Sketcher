@@ -1,6 +1,6 @@
 # 2DSketcher
 
-Windows용 버추얼 캐릭터 제작 도구입니다. **0.20.0 미리보기**는 고급 원화의 PNG 저장과 **Inochi Session 0.8.7용 자급 INP 생성·독립 동작/표정·재내보내기**를 제공합니다. 세 제작 경로·모델 1.9·로컬 실행/OBS 33.0.1 투명 출력·실행 중 편집을 유지합니다. **T-190 실제 카메라·T-209 실제 전역 키 확인은 미완료**이며 [M0는 HOLD](docs/planning/05-m0-review.md)입니다.
+Windows용 버추얼 캐릭터 제작 도구입니다. 로컬 후보 0.26.0에서 파츠·한 장 그림·분리 그림을 편집하고 OBS 33.0.1로 출력할 수 있습니다. 2D 독립 파일은 Inochi Session 0.8.7용 INP, 3D 작업실의 외부 파일은 Blender 4.5.3용 GLB입니다. 설명으로 새 원화를 만드는 기능은 연구용 개발·시험 앱에 있습니다. 포터블 후보에서는 채택한 원화와 생성 이력이 있는 1.10 프로젝트를 열어 편집할 수 있습니다. M0와 공개 출시는 보류 중입니다. [통합 검증·지원 범위](docs/planning/41-product-closeout.md)
 
 개발 환경은 Windows x64, Python **3.14.10 x64**, Git입니다. 최초 준비에는 인터넷이 필요하며 Node와 Python 패키지는 프로젝트 안에 설치됩니다. PowerShell 실행 정책 변경과 전역 npm 설치는 필요하지 않습니다.
 
@@ -13,7 +13,7 @@ tools/dev.cmd run dev
 
 이미 다른 Python 버전이 기본값이면 Python 3.14.10 실행 파일로 첫 명령을 실행하세요. Node 24.22.3/npm 11.19.1, Electron 45.3.3 및 전체 의존성은 잠금 파일을 사용합니다. `bootstrap.py`는 기존 환경의 Python 버전도 검사합니다. API 키와 `.env` 파일은 필요하지 않습니다.
 
-Windows 패키지와 격리 실행 검증:
+새 버전의 Windows 패키지를 만들고 외부 내보내기를 확인하는 명령입니다. 같은 버전의 동결 ZIP이 있으면 기존 파일을 보존합니다. 0.26.0을 새 시험 폴더에 조립해 확인하는 명령은 [41단계 재현 절차](docs/planning/41-product-closeout.md)에 있습니다.
 
 ```powershell
 tools/dev.cmd run make
@@ -22,7 +22,7 @@ tools/dev.cmd run make
 
 EXE는 `out/2DSketcher-win32-x64/2DSketcher.exe`, ZIP은 `out/make/zip/win32/x64/`에 생성됩니다. ZIP을 풀 때 폴더 전체를 유지해야 합니다. Electron과 Python·라이브러리·얼굴 모델이 포함되어 사용자의 Node/Python 설치를 요구하지 않습니다. 서명·설치 프로그램·공개 배포 승인을 완료한 제품은 아닙니다.
 
-패키지 검증은 새 프로필·한글/공백 경로·Windows 시스템만 남긴 PATH에서 기본/1080×720 두 번 실행합니다. 세 실제 제작 경로의 최초/수정 INP 6개와 원본/변환 42상태, 설정 재사용·검토/경고·취소·재내보내기·파일 이동 재연결을 확인합니다. 공식 Session의 실제 독립 사용은 제품 앱/worker 종료 후 별도 대상 창 캡처로 검증합니다. **현재 PC의 OS/DLL/드라이버는 유지되므로 새 Windows 시험을 대신하지 않습니다.** 현재 결과는 `evidence/phase25/`, 이전 06~24 근거는 동결 보존합니다. 재실행은 새 폴더를 사용하세요. 파일 선택은 self-check adapter를 사용하며 개인 경로가 포함될 수 있는 개발 로그·임시 실행본은 `.local/`에 보관합니다.
+25단계 패키지 검증은 새 프로필·한글/공백 경로·Windows 시스템만 남긴 PATH에서 기본/1080×720 두 번 실행합니다. 세 실제 제작 경로의 최초/수정 INP 6개와 원본/변환 42상태, 설정 재사용·검토/경고·취소·재내보내기·파일 이동 재연결을 확인합니다. 공식 Session의 실제 독립 사용은 제품 앱/worker 종료 후 별도 대상 창 캡처로 검증합니다. **현재 PC의 OS/DLL/드라이버는 유지되므로 새 Windows 시험을 대신하지 않습니다.** 당시 결과는 `evidence/phase25/`에 보존하며, 최신 통합 검증 결과는 `evidence/phase41/`에 있습니다. 재실행은 새 폴더를 사용하세요. 파일 선택은 self-check adapter를 사용하며 개인 경로가 포함될 수 있는 개발 로그·임시 실행본은 `.local/`에 보관합니다.
 
 **이미지 저장·외부 검사**에서 작업본 또는 실행본을 선택하세요. PNG 크기·투명/단색 배경·표정·배치/잘림을 정한 뒤 미리보기를 준비하면 같은 바이트로 저장합니다. 카메라·마이크·움직임이 없는 그림도 저장할 수 있습니다. 외부 대상은 **Inochi Session 0.8.7 / INP 사전검사**를 지원하며 프로젝트에 대상 설정을 기억합니다. 부위/참조/제어/표정·텍스처/이름 제한, 통과/경고/차단/오래된 결과와 원본을 보존한 변환 검토 사본을 제공합니다. 핵심 변형 손실은 차단하며, 경고 확인은 해당 검사 범위에만 유효합니다. 실제 INP 변환과 독립 사용 흐름은 아래 25단계 기능으로 연결됩니다. [24단계 사용법·검증 범위](docs/planning/24-file-output.md), [저장·호환 검사 계약](docs/architecture/file-output.md).
 
@@ -46,7 +46,7 @@ EXE는 `out/2DSketcher-win32-x64/2DSketcher.exe`, ZIP은 `out/make/zip/win32/x64
 
 **움직임 시험**에서는 준비된 다섯 제어의 슬라이더·예제 재생·반복·중지를 사용할 수 있습니다. 시험 입력은 이력/파일을 바꾸지 않고, 명시적으로 저장한 세기·부드러움·기본 자세만 편집에 포함됩니다. 이전 1.0~1.8도 읽으며 모델을 업그레이드한 변환본은 다른 파일로 저장합니다.
 
-`.local/toolchain/node-v24.22.3-win-x64/node.exe scripts/verify-avatar-export.mjs`는 Node 315 + Python 36 = **351개 검사 그룹**, 기존 편집/입력/실행/방송 전체 개발 앱 회귀와 PNG·호환 검사와 실제 INP 변환/재내보내기 UI를 실행합니다. self-check 창을 표시하며 배포 검사는 기본 창과 1080×720 창을 확인합니다. `run dev`의 “작업 상태 시험”은 고정 입력 모의 작업이고 release에는 시험 버튼이 없습니다. 독립 ART-01 평가·실제 장치/전역 키·M0 성능·물리적 디스크 고갈/전원 차단 검증은 후속입니다.
+`.local/toolchain/node-v24.22.3-win-x64/node.exe scripts/verify-avatar-export.mjs`는 25단계 당시 351개 검사와 편집·입력·실행·방송 회귀, PNG·INP 재내보내기 UI를 확인한 도구입니다. 41단계의 `tools/dev.cmd run check` 결과는 Node 369개와 Python 73개로 총 442개입니다. self-check 창을 표시하며 배포 검사는 기본 창과 1080×720 창을 확인합니다. `run dev`의 “작업 상태 시험”은 고정 입력 모의 작업이고 release에는 시험 버튼이 없습니다. 독립 ART-01 평가·실제 장치/전역 키·M0 성능·전원 차단 검증은 후속입니다. 실제 공간 부족 복구 시험은 [26~31단계 보완 기록](docs/planning/26-31-remediation.md)에 있습니다.
 
 [개발 규칙](CONTRIBUTING.md) · [공통 모델](docs/architecture/project-model.md) · [작업/트랜잭션](docs/architecture/workflow.md) · [프로젝트 저장/복구](docs/architecture/project-session.md) · [공통 편집 화면](docs/architecture/common-editor.md) · [움직임 평가](docs/architecture/motion.md) · [자산 정책](docs/architecture/assets.md) · [11 완료 근거](docs/planning/11-common-motion.md)
 

@@ -1,0 +1,660 @@
+{
+  "baseGitRevision": "86a2d515881a107f12180733b4021fce43d6b687",
+  "training": {
+    "r4": {
+      "settings": {
+        "baseManifest": "f87060eecc0aa68346b22273d005b4a5c7646e41c2127b8361eb353d062dfeef",
+        "batch": 1,
+        "cacheSha": "8e6475d82720bac2ac01c3677f58b222d8543a8b9d8f4889add952a19294226d",
+        "dataset": "a1673e1ad16e2b024486539cc5230601282e935625f6cb68945c5ba621816c0c",
+        "limit": 60,
+        "lock": "db0bce728078362028e10789428f585e8042edb43775b9999fc4129c174e09b4",
+        "lr": 0.0001,
+        "optimizer": "AdamW",
+        "precision": "bf16/fp32-adapter",
+        "python": "3.12.16",
+        "rank": 4,
+        "readerCode": "7f6b9672ea097831dc3c2aface6565ede003b1076fe3db6729fb917a7c8cad11",
+        "resolution": 512,
+        "revision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+        "seed": 3801,
+        "steps": 180,
+        "torch": "2.7.1+cu128",
+        "trainingCode": "07938c396c6e3849f5d31ee9a1e52c01e082787d86055c8b5026d4550aa61403"
+      },
+      "result": {
+        "adapterSha": "d1b3253c419b929890c10fa656d7ee521cfe60e2d2cc37730e1d5e5ad22f2a25",
+        "baselineValidationMse": 0.08207614840939641,
+        "checkpoint": "step-00180",
+        "cuda": "12.8",
+        "driver": "610.78",
+        "end": 180,
+        "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "peakAllocatedBytes": 2090292224,
+        "peakReservedBytes": 2195718144,
+        "recoveredFrom": [],
+        "secondsTrainingAndValidation": 135.723,
+        "start": 0,
+        "trainable": 797184,
+        "uniqueTrainImages": 60,
+        "validationMse": 0.0807618502061814
+      }
+    },
+    "r8": {
+      "settings": {
+        "baseManifest": "f87060eecc0aa68346b22273d005b4a5c7646e41c2127b8361eb353d062dfeef",
+        "batch": 1,
+        "cacheSha": "8e6475d82720bac2ac01c3677f58b222d8543a8b9d8f4889add952a19294226d",
+        "dataset": "a1673e1ad16e2b024486539cc5230601282e935625f6cb68945c5ba621816c0c",
+        "limit": 60,
+        "lock": "db0bce728078362028e10789428f585e8042edb43775b9999fc4129c174e09b4",
+        "lr": 0.0001,
+        "optimizer": "AdamW",
+        "precision": "bf16/fp32-adapter",
+        "python": "3.12.16",
+        "rank": 8,
+        "readerCode": "7f6b9672ea097831dc3c2aface6565ede003b1076fe3db6729fb917a7c8cad11",
+        "resolution": 512,
+        "revision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+        "seed": 3801,
+        "steps": 180,
+        "torch": "2.7.1+cu128",
+        "trainingCode": "07938c396c6e3849f5d31ee9a1e52c01e082787d86055c8b5026d4550aa61403"
+      },
+      "result": {
+        "adapterSha": "9974292a83fdfa3ba0df7c56fe67c512e62af071a69c7ee72e83100de0b14e4e",
+        "baselineValidationMse": 0.08207614840939641,
+        "checkpoint": "step-00180",
+        "cuda": "12.8",
+        "driver": "610.78",
+        "end": 180,
+        "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "peakAllocatedBytes": 2100091904,
+        "peakReservedBytes": 2206203904,
+        "recoveredFrom": [],
+        "secondsTrainingAndValidation": 186.262,
+        "start": 0,
+        "trainable": 1594368,
+        "uniqueTrainImages": 60,
+        "validationMse": 0.08071595102082937
+      }
+    }
+  },
+  "smoke": {
+    "control": {
+      "adapterSha": "40056600a4aaf5799d501744ea7a692e57573cb5b6a7d19711d2d1c738deeabf",
+      "baselineValidationMse": 0.08207614840939641,
+      "checkpoint": "step-00004",
+      "cuda": "12.8",
+      "driver": "610.78",
+      "end": 4,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "peakAllocatedBytes": 2090292224,
+      "peakReservedBytes": 2195718144,
+      "recoveredFrom": [],
+      "secondsTrainingAndValidation": 9.216,
+      "start": 0,
+      "trainable": 797184,
+      "uniqueTrainImages": 4,
+      "validationMse": 0.08195846979506313,
+      "losses": [
+        0.01047128,
+        0.00451162,
+        0.09471033,
+        0.18611518
+      ],
+      "weightsVerified": true
+    },
+    "resume": {
+      "adapterSha": "40056600a4aaf5799d501744ea7a692e57573cb5b6a7d19711d2d1c738deeabf",
+      "baselineValidationMse": null,
+      "checkpoint": "step-00004",
+      "cuda": "12.8",
+      "driver": "610.78",
+      "end": 4,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "peakAllocatedBytes": 2091013120,
+      "peakReservedBytes": 2193620992,
+      "recoveredFrom": [],
+      "secondsTrainingAndValidation": 6.697,
+      "start": 2,
+      "trainable": 797184,
+      "uniqueTrainImages": 4,
+      "validationMse": 0.08195846979506313,
+      "losses": [
+        0.01047128,
+        0.00451162,
+        0.09471033,
+        0.18611518
+      ],
+      "weightsVerified": true
+    },
+    "damage": {
+      "adapterSha": "40056600a4aaf5799d501744ea7a692e57573cb5b6a7d19711d2d1c738deeabf",
+      "baselineValidationMse": null,
+      "checkpoint": "step-00004",
+      "cuda": "12.8",
+      "driver": "610.78",
+      "end": 4,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "peakAllocatedBytes": 2091013120,
+      "peakReservedBytes": 2193620992,
+      "recoveredFrom": [
+        "step-00002"
+      ],
+      "secondsTrainingAndValidation": 6.962,
+      "start": 1,
+      "trainable": 797184,
+      "uniqueTrainImages": 4,
+      "validationMse": 0.08195846979506313,
+      "losses": [
+        0.01047128,
+        0.00451162,
+        0.09471033,
+        0.18611518
+      ],
+      "weightsVerified": true
+    }
+  },
+  "freshProcessReplay": {
+    "id": "clip_00167",
+    "seed": 38011,
+    "rgbSha": "6450222b1ae00fb5a9da08fba815a0a8a11cb83827adc7b70a7139f64e28db09",
+    "pngSha": "18e330a8e8988f826e7d7a5c242b24930b36ec97e4cf37d09654036c1a7d1e04"
+  },
+  "validationRawSource": {
+    "ready": 17,
+    "failed": 2,
+    "partial": 1
+  },
+  "validationDevelopmentReview": {
+    "method": "single blinded development inspection of 180px contact sheets; dominant visible upper-garment color, unclear/blocked counted as misses; not formal ballots",
+    "rows": [
+      {
+        "model": "validation-r4",
+        "id": "clip_01664",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_06267",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_05895",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_02325",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_09974",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "baseline",
+        "id": "clip_11169",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_00881",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "baseline",
+        "id": "clip_01664",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_01145",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_07962",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "baseline",
+        "id": "clip_00881",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "baseline",
+        "id": "clip_06793",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "baseline",
+        "id": "clip_05729",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_07548",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_06917",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_01170",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_03323",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "baseline",
+        "id": "clip_09974",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "baseline",
+        "id": "clip_01827",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "baseline",
+        "id": "clip_05895",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "baseline",
+        "id": "clip_02091",
+        "status": "safety-filtered",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_06793",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "baseline",
+        "id": "clip_07548",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "baseline",
+        "id": "clip_06917",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_01827",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "baseline",
+        "id": "clip_03323",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "baseline",
+        "id": "clip_01170",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "baseline",
+        "id": "clip_00167",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_02091",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "baseline",
+        "id": "clip_04497",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_00167",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "baseline",
+        "id": "clip_02325",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_04497",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_11169",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "baseline",
+        "id": "clip_06267",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "baseline",
+        "id": "clip_10848",
+        "status": "safety-filtered",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "baseline",
+        "id": "clip_01145",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_10848",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "baseline",
+        "id": "clip_07962",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_05729",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      }
+    ]
+  },
+  "retryDevelopmentReview": {
+    "method": "same dominant-color screen; prior scores carried forward for identical output hashes",
+    "rows": [
+      {
+        "model": "validation-r4",
+        "id": "clip_00881",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_01664",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_09974",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_00167",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_01145",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_01664",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_11169",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_04497",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_07548",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_01170",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_10848",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_02091",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_10848",
+        "status": "safety-filtered",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_01145",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_01170",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_05895",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_04497",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_05729",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_06917",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_11169",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_03323",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_03323",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_07548",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_05895",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_06267",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_06793",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_07962",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_00881",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_02325",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_02325",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_06793",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_00167",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_06917",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_01827",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "validation-r4",
+        "id": "clip_06267",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_05729",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_07962",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_01827",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_02091",
+        "status": "generated",
+        "visibleDominantTopColorMatch": true
+      },
+      {
+        "model": "portrait-r4",
+        "id": "clip_09974",
+        "status": "generated",
+        "visibleDominantTopColorMatch": false
+      }
+    ]
+  }
+}

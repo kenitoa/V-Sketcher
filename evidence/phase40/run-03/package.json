@@ -1,0 +1,27 @@
+{
+  "scope": "local unsigned portable candidate; existing Windows installation",
+  "oldVersion": "0.25.0",
+  "candidateVersion": "0.26.0",
+  "asarSha": "a8b69a6b49b79a01253f2dd949add29b22394977d99aa898d0447189372503ea",
+  "freshProfile": true,
+  "priorProjectUpdate": true,
+  "previousBinaryRollback": true,
+  "adoptedProjectSchema": "1.10",
+  "adoptedProjectPreserved": true,
+  "generatedCopyReopened": true,
+  "savedProvenance": {
+    "model": "sd14-portrait-r4-v1",
+    "pngSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2",
+    "initialRevision": 6,
+    "savedRevision": 7,
+    "previousEdits": 5,
+    "savedEdits": 6
+  },
+  "generationAvailable": false,
+  "researchWeightsInPackage": false,
+  "guideThreeRoutes": true,
+  "glbCheckedInBlender": true,
+  "bundledWorker": true,
+  "releaseApproved": false,
+  "cleanWindows": false
+}

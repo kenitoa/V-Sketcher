@@ -50,6 +50,7 @@ ALLOWED = {
     'user-guide-tests',
 }
 PACKAGE_VERSIONS = {
+    'phase32-preview': {(0, 23, 0)},
     'intermediate-packages': {(0, 22, 1), (0, 22, 2), (0, 22, 3)},
     'previous-candidates': {(0, 22, 0), (0, 22, 4)},
 }

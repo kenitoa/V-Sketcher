@@ -1,3 +1,10 @@
+import { ShellSurface } from './shell-surface';
+import { assertShell, shellTexture, type ShellScene } from '../../../packages/derived-3d/runtime';
+interface OutputRenderer {
+  gl: WebGL2RenderingContext;
+  draw: (pose: typeof NEUTRAL, settings: OutputSettings) => void;
+  dispose: () => void;
+}
 import { AvatarRenderer } from '../../../packages/avatar-renderer';
 import { NEUTRAL, type PreviewScene } from '../../../packages/scene-core';
 import {
@@ -9,13 +16,14 @@ import './output.css';
 const host = document.body,
   clientId = crypto.randomUUID();
 let current: {
-  renderer: AvatarRenderer;
+  renderer: OutputRenderer;
   canvas: HTMLCanvasElement;
   sourceId: string;
+  continuity: string | null;
   version: number;
   settings: OutputSettings;
 } | null = null;
-let candidate: AvatarRenderer | null = null,
+let candidate: OutputRenderer | null = null,
   generation = 0,
   lastFrame = 0,
   lastSeq = -1,
@@ -24,6 +32,8 @@ let candidate: AvatarRenderer | null = null,
   failed = '',
   pendingAck = false;
 let frame: OutputFrame | null = null;
+let continuity: string | null = null;
+const continuing = () => continuity !== null && continuity === current?.continuity;
 function clear(): void {
   if (current) {
     const gl = current.renderer.gl;
@@ -33,7 +43,7 @@ function clear(): void {
   }
   document.documentElement.dataset.output = 'transparent';
 }
-function dispose(renderer: AvatarRenderer): void {
+function dispose(renderer: OutputRenderer): void {
   renderer.dispose();
   renderer.gl.getExtension('WEBGL_lose_context')?.loseContext();
 }
@@ -64,7 +74,12 @@ async function ack(
     pendingAck = false;
   }
 }
-async function prepare(sourceId: string, version: number, settings: OutputSettings): Promise<void> {
+async function prepare(
+  sourceId: string,
+  version: number,
+  settings: OutputSettings,
+  group: string | null,
+): Promise<void> {
   const key = sourceId + ':' + version;
   if (building === key || failed === key) return;
   building = key;
@@ -77,17 +92,35 @@ async function prepare(sourceId: string, version: number, settings: OutputSettin
   canvas.width = settings.width;
   canvas.height = settings.height;
   canvas.id = 'avatar-output';
-  let renderer: AvatarRenderer | null = null,
+  let renderer: OutputRenderer | null = null,
     timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const response = await fetch(`scene/${sourceId}.json`, { signal: AbortSignal.timeout(2000) });
     if (!response.ok) throw new Error();
-    const scene = (await response.json()) as PreviewScene;
+    const scene = (await response.json()) as PreviewScene | ShellScene;
     if (epoch !== generation) return;
-    renderer = new AvatarRenderer(canvas, scene);
+    let load: Promise<void>;
+    if ('kind' in scene) {
+      assertShell(scene);
+      const surface = new ShellSurface(canvas);
+      renderer = {
+        gl: surface.gl,
+        dispose: () => surface.dispose(),
+        draw: (pose, placement) => surface.draw({ ...scene, angle: 0, pose }, placement),
+      };
+      load = (async () => {
+        const res = await fetch(shellTexture(scene), { signal: AbortSignal.timeout(10000) });
+        if (!res.ok) throw Error('E_3D_RESOURCE');
+        await surface.load(await res.blob(), scene.width, scene.height);
+      })();
+    } else {
+      const avatar = new AvatarRenderer(canvas, scene);
+      renderer = avatar;
+      load = avatar.load(document.baseURI);
+    }
     candidate = renderer;
     await Promise.race([
-      renderer.load(document.baseURI),
+      load,
       new Promise<never>((_, reject) => {
         timer = setTimeout(() => reject(new Error()), 15000);
       }),
@@ -99,7 +132,7 @@ async function prepare(sourceId: string, version: number, settings: OutputSettin
     renderer.draw(NEUTRAL, settings);
     if (renderer.gl.getError() !== 0) throw new Error();
     const prior = current;
-    current = { renderer, canvas, sourceId, version, settings };
+    current = { renderer, canvas, sourceId, version, settings, continuity: group };
     candidate = null;
     host.replaceChildren(canvas);
     if (prior) dispose(prior.renderer);
@@ -110,7 +143,7 @@ async function prepare(sourceId: string, version: number, settings: OutputSettin
     if (renderer) dispose(renderer);
     if (epoch === generation) {
       candidate = null;
-      clear();
+      if (!continuing()) clear();
       failed = key;
       await ack(false, sourceId, version);
     }
@@ -128,16 +161,23 @@ async function poll(): Promise<void> {
       protocol: number;
       state: string;
       sourceId: string | null;
+      continuity?: string;
       settings: OutputSettings;
       settingsVersion: number;
       frame: OutputFrame | null;
     };
     if (data.protocol !== 1) throw new Error();
     assertOutputSettings(data.settings);
+    continuity = typeof data.continuity === 'string' ? data.continuity : null;
     delay = 1000 / data.settings.fps;
     if (data.state !== 'SOURCE_READY' || !data.sourceId) {
       frame = null;
       clear();
+      if (current) {
+        dispose(current.renderer);
+        current.canvas.remove();
+        current = null;
+      }
       if (building) {
         ++generation;
         if (candidate) dispose(candidate);
@@ -147,7 +187,7 @@ async function poll(): Promise<void> {
       failed = '';
     } else {
       if (current?.sourceId !== data.sourceId || current.version !== data.settingsVersion)
-        void prepare(data.sourceId, data.settingsVersion, data.settings);
+        void prepare(data.sourceId, data.settingsVersion, data.settings, continuity);
       frame = data.frame;
       if (frame && frame.seq !== lastSeq) {
         lastFrame = performance.now();
@@ -165,7 +205,12 @@ function paint(now: number): void {
   if (current && now - lastPaint >= 1000 / current.settings.fps - 1) {
     lastPaint = now;
     try {
-      if (!frame || frame.sourceId !== current.sourceId || now - lastFrame > 1000 || frame.hidden)
+      if (
+        !frame ||
+        (frame.sourceId !== current.sourceId && !continuing()) ||
+        now - lastFrame > 1000 ||
+        frame.hidden
+      )
         clear();
       else {
         current.renderer.draw(frame.parameters, current.settings);

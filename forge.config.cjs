@@ -5,9 +5,10 @@ module.exports = {
     prune: true,
     extraResource: ['.local/build/worker', 'dist/notices', 'dist/release'],
     ignore: (path) =>
-      path !== '' &&
-      !/^\/(dist|node_modules)(\/|$)/.test(path) &&
-      !/^\/(package\.json|LICENSE|NOTICE\.md)$/.test(path),
+      /(?:^|\/)node_modules\/\.bin(?:\/|$)/.test(path) ||
+      (path !== '' &&
+        !/^\/(dist|node_modules)(\/|$)/.test(path) &&
+        !/^\/(package\.json|LICENSE|NOTICE\.md)$/.test(path)),
   },
   makers: [{ name: '@electron-forge/maker-zip', platforms: ['win32'] }],
   hooks: {

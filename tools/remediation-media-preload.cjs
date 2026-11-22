@@ -17,4 +17,5 @@ contextBridge.exposeInMainWorld('studio', {
 contextBridge.exposeInMainWorld('deviceCheck', {
   backend: (value) => ipcRenderer.invoke('media:backend', value),
   sample: () => ipcRenderer.invoke('media:sample'),
+  tree: () => ipcRenderer.invoke('media:tree'),
 });

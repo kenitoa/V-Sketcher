@@ -1,0 +1,51 @@
+{
+  "format": "2dsketcher-completion-kit/1",
+  "candidate": {
+    "version": "0.22.6",
+    "sha256": "481bc988df4a32573a702c72cde48a4ba62d08a0572c22624ad21a393a735e8b"
+  },
+  "previous": {
+    "version": "0.22.5",
+    "sha256": "a3de5d5ef307854e5def1ab5a7d7779779127537a7720b3f819345f0d651b308"
+  },
+  "files": [
+    {
+      "name": "05-release-gates.md",
+      "sha256": "f442c5fbd586a26bf76624b3bca642dcf0acf1937826af63158b3fc48189591a"
+    },
+    {
+      "name": "29-observation-protocol.md",
+      "sha256": "77fa27b323d7984285211550cdab5d7520501cc96be8e3657906f70a7a6a1a00"
+    },
+    {
+      "name": "candidate.zip",
+      "sha256": "481bc988df4a32573a702c72cde48a4ba62d08a0572c22624ad21a393a735e8b"
+    },
+    {
+      "name": "Observation.html",
+      "sha256": "8c925cc0f50704f8e2695b0cc2eba51e03744b8f58287ce6fb3bd659c4c506ce"
+    },
+    {
+      "name": "plan.json",
+      "sha256": "0c23aa6e2dd9d4d0aafe924128fd3ba0e37575632536f66950349c58fc074c85"
+    },
+    {
+      "name": "previous.zip",
+      "sha256": "a3de5d5ef307854e5def1ab5a7d7779779127537a7720b3f819345f0d651b308"
+    },
+    {
+      "name": "README.md",
+      "sha256": "571eb920812c4774e7f8047364a9d79b9a938006b75bb05d2c83adb5a4222a8c"
+    },
+    {
+      "name": "Run-CleanWindows.cmd",
+      "sha256": "1b33de71c7698adf09e1102696bfeebba1aa8169471775847c8aa4a6062781d3"
+    },
+    {
+      "name": "Run-CleanWindows.exe",
+      "sha256": "156614508e2bc01084062bfb9b1144216477f6ac1a7f8e144eb09650f782d17c"
+    }
+  ],
+  "published": false,
+  "signed": false
+}

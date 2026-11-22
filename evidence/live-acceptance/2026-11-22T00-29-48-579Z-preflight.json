@@ -1,0 +1,270 @@
+{
+  "evidenceVersion": 1,
+  "mode": "0.26.0 test build through normal app",
+  "startedUtc": "2026-11-22T00:26:46.255Z",
+  "build": {
+    "rendererHtml": "0b73783330c2f42b58f054f79fccdca11224fd3444499381ba5d6c6def28c0e7",
+    "cameraRuntime": "5da51e83526fb0efbe854a7e8f41b4f24688d1c902bcaebb0f905f220e3618ca",
+    "cameraTracker": "07b4a15c899d486f031da238203696b98e99e4007bae1bd82cd65dcbd5b48f14"
+  },
+  "sourceFileType": "supported premium inputs",
+  "webcamFramesStored": false,
+  "microphonePCMStored": false,
+  "publicBroadcastStarted": false,
+  "samplesUseSoftwareClock": true,
+  "runs": [
+    {
+      "route": "parts",
+      "project": {
+        "route": "parts",
+        "parts": 8,
+        "revision": 3
+      },
+      "requestedMs": 75000,
+      "pixelSamples": 5,
+      "pixelFailures": 0,
+      "recordingInactive": 0,
+      "unavailableSource": 0,
+      "cameraTrackMissing": 0,
+      "microphoneTrackMissing": 0,
+      "simulatedRecoveryEvents": [],
+      "resourceSamples": 76,
+      "processTreeSamples": 2,
+      "elapsedMs": 75030.24,
+      "error": "E_PROBE_UNKNOWN",
+      "deviceFrames": {
+        "frames": 1382,
+        "faceFrames": 0,
+        "multiFaceFrames": 0,
+        "maxFaces": 0,
+        "captureMeanBrightness": 81.92,
+        "meanWorkerInferenceMs": 8.96,
+        "rollRangeDegrees": null,
+        "yawRangeDegrees": null
+      }
+    }
+  ],
+  "controlledLatency": {
+    "scope": "controlled canvas MediaStream through actual camera inference and OBS Browser Source; screenshot RPC included",
+    "trials": [
+      {
+        "direction": -1,
+        "softwareMs": 319.62,
+        "obsScreenshotMs": 415.08
+      },
+      {
+        "direction": 1,
+        "softwareMs": 241.1,
+        "obsScreenshotMs": 333.57
+      },
+      {
+        "direction": -1,
+        "softwareMs": 266.43,
+        "obsScreenshotMs": 381.34
+      },
+      {
+        "direction": 1,
+        "softwareMs": 208.82,
+        "obsScreenshotMs": 305.37
+      },
+      {
+        "direction": -1,
+        "softwareMs": 260.96,
+        "obsScreenshotMs": 379.1
+      },
+      {
+        "direction": 1,
+        "softwareMs": 190.77,
+        "obsScreenshotMs": 265.37
+      },
+      {
+        "direction": -1,
+        "softwareMs": 203.83,
+        "obsScreenshotMs": 291.46
+      },
+      {
+        "direction": 1,
+        "softwareMs": 273.62,
+        "obsScreenshotMs": 340.13
+      },
+      {
+        "direction": -1,
+        "softwareMs": 189.16,
+        "obsScreenshotMs": 287.91
+      },
+      {
+        "direction": 1,
+        "softwareMs": 332.6,
+        "obsScreenshotMs": 425.2
+      },
+      {
+        "direction": -1,
+        "softwareMs": 177.2,
+        "obsScreenshotMs": 266.92
+      },
+      {
+        "direction": 1,
+        "softwareMs": 243.88,
+        "obsScreenshotMs": 315.14
+      },
+      {
+        "direction": -1,
+        "softwareMs": 183.03,
+        "obsScreenshotMs": 277.21
+      },
+      {
+        "direction": 1,
+        "softwareMs": 188.21,
+        "obsScreenshotMs": 259.71
+      },
+      {
+        "direction": -1,
+        "softwareMs": 192.53,
+        "obsScreenshotMs": 232.39
+      },
+      {
+        "direction": 1,
+        "softwareMs": 1088.07,
+        "obsScreenshotMs": 1152.71
+      },
+      {
+        "direction": -1,
+        "softwareMs": 224.14,
+        "obsScreenshotMs": 321.71
+      },
+      {
+        "direction": 1,
+        "softwareMs": 200.24,
+        "obsScreenshotMs": 274.23
+      },
+      {
+        "direction": -1,
+        "softwareMs": 311.18,
+        "obsScreenshotMs": 421.47
+      },
+      {
+        "direction": 1,
+        "softwareMs": 295.21,
+        "obsScreenshotMs": 392.58
+      },
+      {
+        "direction": -1,
+        "softwareMs": 218.15,
+        "obsScreenshotMs": 293.09
+      },
+      {
+        "direction": 1,
+        "softwareMs": 256.75,
+        "obsScreenshotMs": 334.73
+      },
+      {
+        "direction": -1,
+        "softwareMs": 219.42,
+        "obsScreenshotMs": 292.92
+      },
+      {
+        "direction": 1,
+        "softwareMs": 261.91,
+        "obsScreenshotMs": 336.52
+      },
+      {
+        "direction": -1,
+        "softwareMs": 226.33,
+        "obsScreenshotMs": 317.72
+      },
+      {
+        "direction": 1,
+        "softwareMs": 235.36,
+        "obsScreenshotMs": 311.35
+      },
+      {
+        "direction": -1,
+        "softwareMs": 617.37,
+        "obsScreenshotMs": 729.11
+      },
+      {
+        "direction": 1,
+        "softwareMs": 191.15,
+        "obsScreenshotMs": 319.8
+      },
+      {
+        "direction": -1,
+        "softwareMs": 240.38,
+        "obsScreenshotMs": 363.82
+      },
+      {
+        "direction": 1,
+        "softwareMs": 279.07,
+        "obsScreenshotMs": 353.96
+      }
+    ],
+    "controlFaceFrames": 175,
+    "obsScreenshotP50Ms": 319.8,
+    "obsScreenshotP95Ms": 729.11,
+    "statePollingP95Ms": 617.37,
+    "obsMissed": 0
+  },
+  "errors": [],
+  "obs": {
+    "version": "33.0.1",
+    "videoSettings": {
+      "baseHeight": 1080,
+      "baseWidth": 1920,
+      "fpsDenominator": 1,
+      "fpsNumerator": 30,
+      "outputHeight": 720,
+      "outputWidth": 1280
+    },
+    "simpleRecordEncoder": "x264",
+    "globalAudioInputs": 0,
+    "streaming": false,
+    "browserMuted": true
+  },
+  "physical": {
+    "device": {
+      "state": "limited",
+      "faces": 0,
+      "video": 1,
+      "audio": 1,
+      "micBlocks": 1346,
+      "videoStarts": 1,
+      "audioStarts": 1,
+      "videoSize": [
+        640,
+        480,
+        20
+      ],
+      "deviceError": null
+    },
+    "tracking": {
+      "frames": 606,
+      "faceFrames": 0,
+      "multiFaceFrames": 0,
+      "maxFaces": 0,
+      "captureMeanBrightness": 80.2,
+      "meanWorkerInferenceMs": 8.28,
+      "rollRangeDegrees": null,
+      "yawRangeDegrees": null
+    },
+    "probeMs": 30000,
+    "framesDuringProbe": 309,
+    "faceAttestation": false,
+    "participantsAskedToMove": false
+  },
+  "finalDeviceTracks": {
+    "state": "idle",
+    "faces": 0,
+    "video": 0,
+    "audio": 0,
+    "micBlocks": 0,
+    "videoStarts": 1,
+    "audioStarts": 0,
+    "videoSize": [
+      640,
+      480,
+      0
+    ],
+    "deviceError": null
+  },
+  "endedUtc": "2026-11-22T00:29:47.717Z"
+}

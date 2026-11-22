@@ -1,0 +1,16 @@
+{
+  "version": "0.23.0",
+  "zipBytes": 308895739,
+  "sha256": "1b796cdf3444432feeb1e9138b7b833e657c5f53c71a8b93226b6f5d02505723",
+  "previousFrozenZipVerified": "0.22.6",
+  "archiveMatchesLocalPackage": true,
+  "derivedRendererAndHostMatchVerifiedBuild": true,
+  "requiredTests": {
+    "node": 345,
+    "tooling": 18,
+    "python": 64,
+    "passed": 427
+  },
+  "m0": "HOLD",
+  "publicDistribution": false
+}

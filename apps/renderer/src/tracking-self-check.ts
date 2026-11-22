@@ -98,6 +98,7 @@ export async function checkTrackingUI(host: {
   let animation = 0,
     dark = false,
     tick = 0;
+  let sourcePaused = false;
   const captureTracks: CanvasCaptureMediaStreamTrack[] = [];
   const draw = () => {
     ctx.fillStyle = '#777';
@@ -112,7 +113,9 @@ export async function checkTrackingUI(host: {
     for (const track of captureTracks) if (track.readyState === 'live') track.requestFrame();
   };
   draw();
-  const drawTimer = setInterval(draw, 50);
+  const drawTimer = setInterval(() => {
+    if (!sourcePaused) draw();
+  }, 50);
   Object.defineProperty(media, 'enumerateDevices', {
     configurable: true,
     value: async () => [
@@ -243,6 +246,46 @@ export async function checkTrackingUI(host: {
       await host.command({ type: 'redo' });
       verify(!!current().tracking, 'E_TRACKING_UI_REDO');
       await click('[data-camera-preview]');
+      if (route === 'parts') {
+        stage = 'camera-reconnect-and-stall';
+        const canvas = r.previewCanvas;
+        const toBlob = canvas.toBlob;
+        const pendingEncodes: BlobCallback[] = [];
+        canvas.toBlob = (callback) => {
+          pendingEncodes.push(callback);
+        };
+        try {
+          await until(() => pendingEncodes.length === 1);
+          await r.start('tracking-fixture');
+          await until(() => pendingEncodes.length === 2 || r.state === 'failed');
+          verify(r.state === 'open', 'E_TRACKING_UI_REPLACEMENT_OPEN');
+          let obsoleteRead = false;
+          const obsolete = new Blob();
+          obsolete.arrayBuffer = async () => {
+            obsoleteRead = true;
+            return new ArrayBuffer(0);
+          };
+          pendingEncodes.shift()!(obsolete);
+          await pause();
+          verify(!obsoleteRead, 'E_TRACKING_UI_OBSOLETE_ENCODING');
+          toBlob.call(canvas, pendingEncodes.shift()!, 'image/jpeg', 0.65);
+        } finally {
+          canvas.toBlob = toBlob;
+          for (const complete of pendingEncodes) complete(null);
+        }
+        await until(() => r.state === 'failed' || !!r.result?.faces.length);
+        verify(r.state === 'open' && r.resources().liveTracks === 1, 'E_TRACKING_UI_REPLACEMENT_FRAME');
+        const framesBeforeStall = r.frames;
+        sourcePaused = true;
+        await until(() => r.state === 'failed');
+        verify(
+          r.errorCode === 'E_CAMERA_READ' &&
+            r.frames - framesBeforeStall <= 1 &&
+            r.resources().liveTracks === 0,
+          'E_TRACKING_UI_NO_FRESH_FRAME',
+        );
+        sourcePaused = false;
+      }
       r.stop();
       verify(r.video.srcObject === null && !r.player.cameraLive, 'E_TRACKING_UI_STOP');
       await click('[data-camera-close]');
@@ -289,6 +332,8 @@ export async function checkTrackingUI(host: {
       devicesOpened: false,
       syntheticCanvasMedia: true,
       actualLocalInference: true,
+      obsoleteEncodingDiscardedOnReconnect: true,
+      stalledVideoReleased: true,
       realEnvironment: 'NOT_RUN',
       m0: 'HOLD',
     };

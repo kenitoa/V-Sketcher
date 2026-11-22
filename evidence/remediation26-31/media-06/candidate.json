@@ -1,0 +1,10 @@
+{
+  "version": "0.22.6",
+  "sha256": "481bc988df4a32573a702c72cde48a4ba62d08a0572c22624ad21a393a735e8b",
+  "archiveMatchesLocal": {
+    "2DSketcher.exe": "adac3c08f98dc761e8ab4fa43a289b2ff99055c374fba6cacfe849b2f3bbd53f",
+    "resources/app.asar": "8d3638a3b411c601ac5c636e5a51d358cf58c79035e98de7c334ade05bd848ba",
+    "resources/worker/worker.exe": "9745cb829980aeb211c65d8d89487ab8c7d752a4ff8b35fbaaea62c4347f12e9"
+  },
+  "priorFrozenArchiveVerified": true
+}

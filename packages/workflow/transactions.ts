@@ -1,4 +1,4 @@
-import { assertProject, editProject, type Project } from '../project-model';
+import { SCHEMA_VERSION, assertProject, editProject, type Project } from '../project-model';
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 export type Collection =
   | 'assets'
@@ -143,7 +143,7 @@ export function transaction(before: Project, after: Project, label: string): Tra
       before.schemaVersion.major === 1 &&
       after.schemaVersion.major === 1 &&
       before.schemaVersion.minor <= after.schemaVersion.minor &&
-      after.schemaVersion.minor <= 9
+      after.schemaVersion.minor <= SCHEMA_VERSION.minor
     )
   )
     throw new Error('E_TRANSACTION_IDENTITY');

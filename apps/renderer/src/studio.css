@@ -857,3 +857,12 @@ button:disabled {
   position: sticky;
   top: 0;
 }
+.generation-panel { margin: .7rem 0; padding: .8rem; border: 1px solid currentColor; border-radius: .5rem; }
+.generation-panel summary { cursor: pointer; font-weight: 600; }
+.generation-panel label, .generation-candidates span { display: block; }
+.generation-panel textarea { display: block; width: 100%; min-height: 4em; }
+.generation-candidates { display: flex; flex-wrap: wrap; gap: .5rem; }
+.generation-candidates button { max-width: 12rem; }
+.generation-candidates img { display: block; margin: auto; }
+.generation-candidates [aria-pressed=true] { outline: 2px solid currentColor; }
+.generation-original { display:block; max-width:100%; height:auto; }

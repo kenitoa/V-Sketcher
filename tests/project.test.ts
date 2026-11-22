@@ -451,7 +451,7 @@ test('T069: future minor preserves unknown fields read-only; new major, malforme
   const p = load();
   const future = {
     ...p,
-    schemaVersion: { major: 1, minor: 10 },
+    schemaVersion: { major: 1, minor: 11 },
     future: { originalData: [1, 2, 3] },
   };
   const original = JSON.stringify(future);

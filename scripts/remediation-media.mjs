@@ -4,10 +4,13 @@ import { resolve, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { electronPath } from './common.mjs';
+import { createTempArea } from '../tools/temp-area.cjs';
 const out = resolve(process.argv[2]);
 assert.ok(!existsSync(out), 'E_REMEDIATION_EXISTS');
 mkdirSync(out, { recursive: true });
-const work = resolve('.local/remediation-media-' + Date.now()),
+const area = createTempArea('media-cycles');
+process.on('exit', () => area.dispose());
+const work = area.path(),
   content = join(work, 'content');
 mkdirSync(content, { recursive: true });
 await build({
@@ -24,6 +27,32 @@ await build({
 });
 copyFileSync(join(content, 'tools/remediation-media.html'), join(content, 'index.html'));
 copyFileSync('assets/product/preview-project.json', join(content, 'project.json'));
+if (process.argv.includes('--resource-probe')) {
+  const directory = process.argv.find((v) => v.startsWith('--projects-dir='))?.slice(15);
+  assert.ok(directory, 'E_MEDIA_PROJECTS_DIRECTORY');
+  const { readBundle } = await import('../.local/test-js/packages/project-storage/archive.js');
+  const textures = join(content, 'assets/preview');
+  mkdirSync(textures, { recursive: true });
+  for (const [route, name] of [
+    ['parts', 'parts'],
+    ['single-image', 'single'],
+    ['split-image', 'split'],
+  ]) {
+    const bundle = await readBundle(join(directory, 'broadcast-' + name + '.2dsketch'), false);
+    assert.ok(
+      !bundle.issues.length && bundle.project.sourceType === route && bundle.project.parts.length,
+    );
+    writeFileSync(join(content, route + '.json'), JSON.stringify(bundle.project));
+    for (const asset of bundle.project.assets) {
+      const file = join(
+        textures,
+        asset.fingerprint.sha256 + (asset.mediaType === 'image/png' ? '.png' : '.jpg'),
+      );
+      if (!existsSync(file))
+        writeFileSync(file, bundle.resources.get(asset.storage.path), { flag: 'wx' });
+    }
+  }
+}
 copyFileSync('tools/fixtures/camera/astronaut.png', join(content, 'fixture.png'));
 mkdirSync(join(content, 'assets'), { recursive: true });
 copyFileSync(
@@ -41,6 +70,7 @@ const result = spawnSync(
     '--profile=' + join(work, 'profile'),
     '--report=' + join(out, 'media.json'),
     '--cycles=' + cycles,
+    '--tree=' + process.argv.includes('--resource-probe'),
   ],
   { env, windowsHide: true, stdio: 'ignore', timeout: 900000 },
 );

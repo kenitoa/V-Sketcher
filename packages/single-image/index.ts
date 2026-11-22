@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { assertProject, type Project, type Asset, type CharacterPart } from '../project-model';
 import { authorRig, KEYS } from '../motion';
 import { sha256 } from '../project-storage/archive';
-import { assertReport, type StructureReport } from './types';
+import { assertReport, FEATHERED_PATCH_VERSION, type StructureReport } from './types';
 export * from './types';
 export function structuredProject(
   input: Project,
@@ -52,7 +52,7 @@ export function structuredProject(
       dimensions,
       sourceRegion: { x: 0, y: 0, ...dimensions },
       sourceToEdited: [1, 0, 0, 1, 0, 0],
-      producer: { name: 'single-image-structure', version: '1.0.0' },
+      producer: { name: 'single-image-structure', version: FEATHERED_PATCH_VERSION },
     };
     p.assets.push(a);
     bytes.set(a.id, data);

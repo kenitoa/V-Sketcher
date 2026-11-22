@@ -1,0 +1,650 @@
+{
+  "app": "0.26.0",
+  "candidateAsarSha256": "a029a41328b9748c9147db19287fbcaf71dae2b7412e89f8408c12c7cba260a8",
+  "candidateZipSha256": "73bf31a02e0aa0935ed5d7ff598b22d36976d7b44c76eee5fa7e56bf11b8b6ef",
+  "fullPackagedRegression": "PASS",
+  "m0": "HOLD",
+  "publicRelease": false,
+  "totalTasks": 410,
+  "completed": 374,
+  "open": [
+    "T-190",
+    "T-209",
+    "T-260",
+    "T-267",
+    "T-270",
+    "T-274",
+    "T-276",
+    "T-277",
+    "T-280",
+    "T-282",
+    "T-283",
+    "T-284",
+    "T-288",
+    "T-290",
+    "T-291",
+    "T-295",
+    "T-296",
+    "T-297",
+    "T-298",
+    "T-299",
+    "T-307",
+    "T-330",
+    "T-347",
+    "T-349",
+    "T-350",
+    "T-376",
+    "T-379",
+    "T-380",
+    "T-391",
+    "T-395",
+    "T-399",
+    "T-401",
+    "T-403",
+    "T-404",
+    "T-407",
+    "T-408"
+  ],
+  "principles": {
+    "PD-01": [
+      "FT-21"
+    ],
+    "PD-02": [
+      "FT-01",
+      "FT-06",
+      "FT-11",
+      "FT-15"
+    ],
+    "PD-03": [
+      "FT-01"
+    ],
+    "PD-04": [
+      "FT-02",
+      "FT-03",
+      "FT-04"
+    ],
+    "PD-05": [
+      "FT-05"
+    ],
+    "PD-06": [
+      "FT-23"
+    ],
+    "PD-07": [
+      "FT-23"
+    ],
+    "PD-08": [
+      "FT-01",
+      "FT-02",
+      "FT-05"
+    ],
+    "PD-09": [
+      "FT-22"
+    ],
+    "PD-10": [
+      "FT-11",
+      "FT-12",
+      "FT-19"
+    ],
+    "PD-11": [
+      "FT-13",
+      "FT-14",
+      "FT-20"
+    ],
+    "PD-12": [
+      "FT-11",
+      "FT-13",
+      "FT-21",
+      "FT-22",
+      "FT-23"
+    ]
+  },
+  "functions": {
+    "FR-PROJ-01": "F-PRJ-001, F-PRJ-002, F-PRJ-003, F-PRJ-004",
+    "FR-PROJ-02": "F-PRJ-003, F-PRJ-005, F-PRJ-006",
+    "FR-INPUT-01": "F-INP-001, F-INP-002, F-LYR-001",
+    "FR-INPUT-02": "F-INP-003, F-IMG-004",
+    "FR-PART-01": "F-PAR-001, F-PAR-002, F-SET-003",
+    "FR-PART-02": "F-PAR-003, F-PAR-004",
+    "FR-IMG-01": "F-IMG-001, F-IMG-004",
+    "FR-IMG-02": "F-IMG-002",
+    "FR-IMG-03": "F-IMG-003, F-MOT-002",
+    "FR-LAYER-01": "F-LYR-001, F-LYR-002, F-LYR-003",
+    "FR-EDIT-01": "F-EDT-001, F-EDT-002, F-LYR-003",
+    "FR-MOTION-01": "F-MOT-001, F-MOT-002, F-TRK-003",
+    "FR-MOTION-02": "F-MOT-003, F-MOT-004, F-RUN-004",
+    "FR-MOTION-03": "F-MOT-004, F-MOT-005",
+    "FR-TRACK-01": "F-TRK-001, F-TRK-002, F-TRK-003",
+    "FR-TRACK-02": "F-TRK-003, F-TRK-004",
+    "FR-RUN-01": "F-RUN-001, F-RUN-002, F-RUN-003",
+    "FR-BROAD-01": "F-BRD-001",
+    "FR-BROAD-02": "F-BRD-002",
+    "FR-BROAD-03": "F-BRD-003, F-RUN-004, F-SET-002",
+    "FR-EXPORT-01": "F-EXP-001",
+    "FR-EXPORT-02": "F-EXP-002, F-EXP-004, F-EXP-005",
+    "FR-EXPORT-03": "F-EXP-003, F-EXP-004, F-EXP-005",
+    "FR-3D-01": "F-3D-001",
+    "FR-3D-02": "F-3D-001, F-3D-002",
+    "FR-3D-03": "F-3D-002",
+    "FR-3D-04": "F-3D-002",
+    "FR-3D-05": "F-3D-003",
+    "FR-3D-06": "F-3D-003",
+    "FR-3D-07": "F-3D-001, F-3D-003",
+    "FR-3D-08": "F-3D-001, F-3D-002",
+    "FR-GEN-01": "F-GEN-001",
+    "FR-GEN-02": "F-GEN-001, F-GEN-003",
+    "FR-GEN-03": "F-GEN-003",
+    "FR-GEN-04": "F-GEN-001, F-GEN-002",
+    "FR-GEN-05": "F-GEN-003",
+    "FR-GEN-06": "F-GEN-002, F-SET-001",
+    "FR-GEN-07": "F-GEN-002",
+    "FR-GEN-08": "F-GEN-002"
+  },
+  "features": {
+    "F-PRJ-001": {
+      "tasks": "T-061, T-081",
+      "open": [],
+      "module": "packages/project-session"
+    },
+    "F-PRJ-002": {
+      "tasks": "T-082, T-083, T-204",
+      "open": [],
+      "module": "packages/project-session"
+    },
+    "F-PRJ-003": {
+      "tasks": "T-084, T-085, T-271",
+      "open": [],
+      "module": "packages/project-session"
+    },
+    "F-PRJ-004": {
+      "tasks": "T-085, T-086, T-273",
+      "open": [],
+      "module": "packages/project-session"
+    },
+    "F-PRJ-005": {
+      "tasks": "T-087, T-088, T-272",
+      "open": [],
+      "module": "packages/project-session"
+    },
+    "F-PRJ-006": {
+      "tasks": "T-089, T-090",
+      "open": [],
+      "module": "packages/project-session"
+    },
+    "F-INP-001": {
+      "tasks": "T-111~114, T-120",
+      "open": [],
+      "module": "packages/image-input"
+    },
+    "F-INP-002": {
+      "tasks": "T-115~117, T-119",
+      "open": [],
+      "module": "packages/image-input"
+    },
+    "F-INP-003": {
+      "tasks": "T-071~080, T-118, T-120",
+      "open": [],
+      "module": "packages/image-input"
+    },
+    "F-PAR-001": {
+      "tasks": "T-121~124",
+      "open": [],
+      "module": "packages/parts-library"
+    },
+    "F-PAR-002": {
+      "tasks": "T-125, T-127, T-129",
+      "open": [],
+      "module": "packages/parts-library"
+    },
+    "F-PAR-003": {
+      "tasks": "T-126, T-129",
+      "open": [],
+      "module": "packages/parts-library"
+    },
+    "F-PAR-004": {
+      "tasks": "T-128, T-130",
+      "open": [],
+      "module": "packages/parts-library"
+    },
+    "F-IMG-001": {
+      "tasks": "T-131~136, T-139, T-140",
+      "open": [],
+      "module": "packages/single-image"
+    },
+    "F-IMG-002": {
+      "tasks": "T-137, T-138, T-144",
+      "open": [],
+      "module": "packages/single-image"
+    },
+    "F-IMG-003": {
+      "tasks": "T-141~146, T-150",
+      "open": [],
+      "module": "packages/single-image"
+    },
+    "F-IMG-004": {
+      "tasks": "T-147~149, T-268",
+      "open": [],
+      "module": "packages/single-image"
+    },
+    "F-LYR-001": {
+      "tasks": "T-151~154",
+      "open": [],
+      "module": "packages/split-image"
+    },
+    "F-LYR-002": {
+      "tasks": "T-155~157, T-159",
+      "open": [],
+      "module": "packages/split-image"
+    },
+    "F-LYR-003": {
+      "tasks": "T-158, T-165, T-166",
+      "open": [],
+      "module": "packages/split-image"
+    },
+    "F-EDT-001": {
+      "tasks": "T-093~095, T-098, T-161",
+      "open": [],
+      "module": "packages/detail-editor"
+    },
+    "F-EDT-002": {
+      "tasks": "T-162~170",
+      "open": [],
+      "module": "packages/detail-editor"
+    },
+    "F-MOT-001": {
+      "tasks": "T-101~105, T-108~110",
+      "open": [],
+      "module": "packages/motion"
+    },
+    "F-MOT-002": {
+      "tasks": "T-106, T-107, T-145",
+      "open": [],
+      "module": "packages/motion"
+    },
+    "F-MOT-003": {
+      "tasks": "T-171~173, T-178, T-179",
+      "open": [],
+      "module": "packages/motion"
+    },
+    "F-MOT-004": {
+      "tasks": "T-174~177, T-193, T-200",
+      "open": [],
+      "module": "packages/motion"
+    },
+    "F-MOT-005": {
+      "tasks": "T-191~194, T-200",
+      "open": [],
+      "module": "packages/motion"
+    },
+    "F-TRK-001": {
+      "tasks": "T-181~184, T-189, T-190",
+      "open": [
+        "T-190"
+      ],
+      "module": "packages/tracking"
+    },
+    "F-TRK-002": {
+      "tasks": "T-185~187, T-190",
+      "open": [
+        "T-190"
+      ],
+      "module": "packages/tracking"
+    },
+    "F-TRK-003": {
+      "tasks": "T-187~190",
+      "open": [
+        "T-190"
+      ],
+      "module": "packages/tracking"
+    },
+    "F-TRK-004": {
+      "tasks": "T-195~200",
+      "open": [],
+      "module": "packages/tracking"
+    },
+    "F-RUN-001": {
+      "tasks": "T-201, T-202, T-204",
+      "open": [],
+      "module": "packages/execution"
+    },
+    "F-RUN-002": {
+      "tasks": "T-203~207, T-210",
+      "open": [],
+      "module": "packages/execution"
+    },
+    "F-RUN-003": {
+      "tasks": "T-211~220, T-230",
+      "open": [],
+      "module": "packages/execution"
+    },
+    "F-RUN-004": {
+      "tasks": "T-208, T-209, T-228",
+      "open": [
+        "T-209"
+      ],
+      "module": "packages/execution"
+    },
+    "F-BRD-001": {
+      "tasks": "T-221~224, T-229",
+      "open": [],
+      "module": "packages/broadcast"
+    },
+    "F-BRD-002": {
+      "tasks": "T-225, T-226, T-229",
+      "open": [],
+      "module": "packages/broadcast"
+    },
+    "F-BRD-003": {
+      "tasks": "T-227, T-228, T-230, T-256",
+      "open": [],
+      "module": "packages/broadcast"
+    },
+    "F-EXP-001": {
+      "tasks": "T-231, T-232, T-240",
+      "open": [],
+      "module": "packages/export-check"
+    },
+    "F-EXP-002": {
+      "tasks": "T-233, T-234",
+      "open": [],
+      "module": "packages/export-check"
+    },
+    "F-EXP-003": {
+      "tasks": "T-235~240, T-241",
+      "open": [],
+      "module": "packages/export-check"
+    },
+    "F-EXP-004": {
+      "tasks": "T-241~246, T-250",
+      "open": [],
+      "module": "packages/export-check"
+    },
+    "F-EXP-005": {
+      "tasks": "T-247~250",
+      "open": [],
+      "module": "packages/export-check"
+    },
+    "F-SET-001": {
+      "tasks": "T-251~254",
+      "open": [],
+      "module": "packages/settings"
+    },
+    "F-SET-002": {
+      "tasks": "T-255~258, T-274~278",
+      "open": [
+        "T-274",
+        "T-276",
+        "T-277"
+      ],
+      "module": "packages/settings"
+    },
+    "F-SET-003": {
+      "tasks": "T-259, T-279, T-289",
+      "open": [],
+      "module": "packages/settings"
+    },
+    "F-3D-001": {
+      "tasks": "T-301~320",
+      "open": [
+        "T-307"
+      ],
+      "module": "packages/derived-3d"
+    },
+    "F-3D-002": {
+      "tasks": "T-321~330",
+      "open": [
+        "T-330"
+      ],
+      "module": "packages/derived-3d"
+    },
+    "F-3D-003": {
+      "tasks": "T-331~350",
+      "open": [
+        "T-347",
+        "T-349",
+        "T-350"
+      ],
+      "module": "packages/derived-3d"
+    },
+    "F-GEN-001": {
+      "tasks": "T-351, T-354, T-384~386, T-395",
+      "open": [
+        "T-395"
+      ],
+      "module": "packages/generation"
+    },
+    "F-GEN-002": {
+      "tasks": "T-352~380, T-381~383, T-389, T-396~398",
+      "open": [
+        "T-376",
+        "T-379",
+        "T-380"
+      ],
+      "module": "packages/generation"
+    },
+    "F-GEN-003": {
+      "tasks": "T-387, T-388, T-390~394",
+      "open": [
+        "T-391"
+      ],
+      "module": "packages/generation"
+    }
+  },
+  "nonfunctional": {
+    "NFR-UX-01": "2절, F-IMG-003, F-LYR-002",
+    "NFR-UX-02": "3.3절, 21절",
+    "NFR-UX-03": "F-PRJ-005, F-PRJ-006, F-IMG-004",
+    "NFR-UX-04": "F-EDT-001, F-SET-001",
+    "NFR-UX-05": "1절, 2절, F-SET-003",
+    "NFR-DATA-01": "F-PRJ-003, F-PRJ-005, 20.3절",
+    "NFR-DATA-02": "F-PRJ-002, 19.1절",
+    "NFR-DATA-03": "F-PRJ-002, F-PRJ-004",
+    "NFR-DATA-04": "F-IMG-004, 19.2절, 19.3절",
+    "NFR-COMPAT-01": "F-EXP-002, F-SET-003",
+    "NFR-COMPAT-02": "F-SET-003, 22절",
+    "NFR-ART-01": "F-PAR-001~003, F-IMG-001~003, F-EDT-002, F-EXP-001/004"
+  },
+  "otherCriteria": [
+    "PRD 18.2",
+    "PRD 18.4"
+  ],
+  "acceptance": {
+    "AC-01": {
+      "tasks": "T-130, T-262",
+      "open": []
+    },
+    "AC-02": {
+      "tasks": "T-140, T-150, T-263",
+      "open": []
+    },
+    "AC-03": {
+      "tasks": "T-141~150, T-263",
+      "open": []
+    },
+    "AC-04": {
+      "tasks": "T-160, T-264",
+      "open": []
+    },
+    "AC-05": {
+      "tasks": "T-171~200, T-262~267",
+      "open": [
+        "T-190",
+        "T-267"
+      ]
+    },
+    "AC-06": {
+      "tasks": "T-185~190, T-267",
+      "open": [
+        "T-190",
+        "T-267"
+      ]
+    },
+    "AC-07": {
+      "tasks": "T-195~200, T-267",
+      "open": [
+        "T-267"
+      ]
+    },
+    "AC-08": {
+      "tasks": "T-090, T-262~265, T-273",
+      "open": []
+    },
+    "AC-09": {
+      "tasks": "T-229, T-230, T-262~264, T-269",
+      "open": []
+    },
+    "AC-10": {
+      "tasks": "T-274~277",
+      "open": [
+        "T-274",
+        "T-276",
+        "T-277"
+      ]
+    },
+    "AC-11": {
+      "tasks": "T-248~250, T-262~265, T-269",
+      "open": []
+    },
+    "AC-12": {
+      "tasks": "T-235~240, T-249, T-266",
+      "open": []
+    },
+    "AC-13": {
+      "tasks": "T-232, T-240, T-265",
+      "open": []
+    },
+    "AC-14": {
+      "tasks": "T-268, T-271~273",
+      "open": []
+    },
+    "AC-15": {
+      "tasks": "T-281~284, T-290",
+      "open": [
+        "T-282",
+        "T-283",
+        "T-284",
+        "T-290"
+      ]
+    }
+  },
+  "scenarios": {
+    "FT-01": [
+      "AC-01"
+    ],
+    "FT-02": [
+      "AC-02"
+    ],
+    "FT-03": [
+      "AC-03"
+    ],
+    "FT-04": [
+      "AC-02",
+      "AC-03"
+    ],
+    "FT-05": [
+      "AC-04"
+    ],
+    "FT-06": [
+      "AC-05"
+    ],
+    "FT-07": [
+      "AC-06"
+    ],
+    "FT-08": [
+      "AC-07"
+    ],
+    "FT-09": [
+      "AC-08"
+    ],
+    "FT-10": [
+      "AC-08"
+    ],
+    "FT-11": [
+      "AC-09"
+    ],
+    "FT-12": [
+      "AC-10"
+    ],
+    "FT-13": [
+      "AC-11"
+    ],
+    "FT-14": [
+      "AC-12"
+    ],
+    "FT-15": [
+      "AC-13"
+    ],
+    "FT-16": [
+      "AC-14"
+    ],
+    "FT-17": [
+      "AC-14"
+    ],
+    "FT-18": [
+      "AC-14"
+    ],
+    "FT-19": [
+      "AC-09",
+      "AC-10"
+    ],
+    "FT-20": [
+      "AC-11",
+      "AC-12"
+    ],
+    "FT-21": [
+      "AC-08",
+      "AC-09",
+      "AC-11",
+      "AC-15"
+    ],
+    "FT-22": [
+      "FR-3D-01",
+      "FR-3D-02",
+      "FR-3D-03",
+      "FR-3D-04",
+      "FR-3D-05",
+      "FR-3D-06",
+      "FR-3D-07",
+      "FR-3D-08"
+    ],
+    "FT-23": [
+      "FR-GEN-01",
+      "FR-GEN-02",
+      "FR-GEN-03",
+      "FR-GEN-04",
+      "FR-GEN-05",
+      "FR-GEN-06",
+      "FR-GEN-07",
+      "FR-GEN-08"
+    ]
+  },
+  "receipts": {
+    "previousCoverage": {
+      "file": "evidence/phase27/run-1794981764746/coverage.json",
+      "sha256": "80bd1e5c0da0911c4f4aa0cda2b4200e92d1c38f063648fe3aa3613fa3b7bedd"
+    },
+    "threeRoutes": {
+      "file": "evidence/phase41/run-02/routes.json",
+      "sha256": "91cf5c9559c49bd4743866ce936262c5ecff8ee869ad0690ed50adccff378684"
+    },
+    "runtime": {
+      "file": "evidence/phase41/run-02/runtime/desktop.json",
+      "sha256": "0d8f57c10cc410918fb7d3c52ced04655056d496f6e6d2abcca47e2aafa034c8"
+    },
+    "derived": {
+      "file": "evidence/phase41/run-02/compatibility.json",
+      "sha256": "f1c6ccf29bd0e9159a8d2c8b47b2326220cae21fb66248ba6b0682cca0ba4a6c"
+    },
+    "generation": {
+      "file": "evidence/phase41/run-02/generated.json",
+      "sha256": "8cd01fcf5eaa2a7bcdf6dc3916535f3161519067dc06e6d44e4d391db1785559"
+    },
+    "requiredLocalCheck": {
+      "file": "evidence/phase41/run-07/gate.json",
+      "sha256": "d5125791bb68020f897ddcdfffe1132fd7d04bdedffbb199d5f0f24d902b7f6b"
+    },
+    "packageRetest": {
+      "file": "evidence/phase41/run-07/package.json",
+      "sha256": "a9791be458573c9f520b4f11d8917662bbcfb028ce6961ed27436cab51760450"
+    }
+  }
+}

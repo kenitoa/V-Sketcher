@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "scope": "two portable settings checks; full regression pending",
+  "appVersion": "0.25.0",
+  "zip": {
+    "file": "out/make/zip/win32/x64/2DSketcher-win32-x64-0.25.0.zip",
+    "sha256": "ee3981c0e270005e2ad78ea0bb1feced5d09da90b90fbb67fad5c4d5811f8ea4"
+  },
+  "m0": "HOLD",
+  "signed": false,
+  "published": false,
+  "settingsAudit": "evidence/candidates/0.25.0/settings-1795139216100/package-audit.json"
+}

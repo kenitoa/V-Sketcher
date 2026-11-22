@@ -334,6 +334,25 @@ export class TrackingMapper {
     this.previous = null;
   }
   map(p: Project, raw: Signals, calibration: Calibration | null, now: number): Map<string, number> {
+    return this.mapChannels(raw, calibration, now, p.tracking ?? defaultTracking(), (key) => {
+      const param = p.parameters.find((v) => v.previewKey === key);
+      if (!param || !targets(p, param.id).length) return null;
+      return {
+        id: param.id,
+        min: param.min,
+        max: param.max,
+        baseline:
+          p.motion?.settings.pose.find((v) => v.parameterId === param.id)?.value ?? param.neutral,
+      };
+    });
+  }
+  mapChannels(
+    raw: Signals,
+    calibration: Calibration | null,
+    now: number,
+    config: TrackingSettings,
+    range: (key: PreviewKey) => { id: string; min: number; max: number; baseline: number } | null,
+  ) {
     const result = new Map<string, number>();
     if (
       !validSignals(raw) ||
@@ -344,11 +363,10 @@ export class TrackingMapper {
       return result;
     const dt = this.previous === null ? 1 / 30 : Math.min(0.1, (now - this.previous) / 1000);
     this.previous = now;
-    const config = p.tracking ?? defaultTracking();
     assertTracking(config);
     for (const c of config.channels) {
-      const parameter = p.parameters.find((v) => v.previewKey === c.key);
-      if (!c.enabled || !parameter || !targets(p, parameter.id).length) {
+      const parameter = range(c.key);
+      if (!c.enabled || !parameter) {
         this.last.delete(c.key);
         continue;
       }
@@ -380,9 +398,7 @@ export class TrackingMapper {
       const step = (c.key.startsWith('head') ? 4 : 20) * dt;
       const filtered = previous + Math.max(-step, Math.min(step, smoothed - previous));
       this.last.set(c.key, filtered);
-      const baseline =
-        p.motion?.settings.pose.find((v) => v.parameterId === parameter.id)?.value ??
-        parameter.neutral;
+      const baseline = parameter.baseline;
       result.set(
         parameter.id,
         Math.max(

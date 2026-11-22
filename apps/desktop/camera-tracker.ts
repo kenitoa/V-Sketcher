@@ -97,6 +97,7 @@ export class CameraTracker {
     }, 20000);
     const ready = await result;
     clearTimeout(timer);
+    if (generation !== this.generation) return false;
     if (!ready) await this.stop();
     return ready;
   }
@@ -144,9 +145,8 @@ export class CameraTracker {
     });
     const timer = setTimeout(() => this.failed(child), 5000);
     try {
-      child.stdin.write(
-        JSON.stringify({ seq, jpeg: Buffer.from(bytes).toString('base64') }) + '\n',
-      );
+      const jpeg = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString('base64');
+      child.stdin.write(JSON.stringify({ seq, jpeg }) + '\n');
       const value = await result;
       return value;
     } finally {

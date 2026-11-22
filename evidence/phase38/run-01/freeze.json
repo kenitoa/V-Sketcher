@@ -1,0 +1,9 @@
+{
+  "baseRevision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+  "dataset": "a1673e1ad16e2b024486539cc5230601282e935625f6cb68945c5ba621816c0c",
+  "adapterSha": "d1b3253c419b929890c10fa656d7ee521cfe60e2d2cc37730e1d5e5ad22f2a25",
+  "comparisonCode": "d182664f392dd934c595678f31adacaf32b57670b0cd627c036dd3aed87494dd",
+  "promptProfile": "portrait",
+  "reason": "Single validation retry raised fully observed automatic face regions from 2 to 17 / 20. Freeze before final access.",
+  "frozenEvaluationSha": "47ba3b8bdb87e7d4434b85f7937c028cf05d5229499b8a23110ea18e7eba961c"
+}

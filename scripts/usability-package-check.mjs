@@ -21,10 +21,13 @@ mkdirSync(out, { recursive: true });
 assert.ok(!existsSync(join(out, 'package-review.json')));
 const version = JSON.parse(readFileSync('package.json')).version,
   target = packageTestPath();
+const previousVersion =
+  process.argv.find((v) => v.startsWith('--previous-version='))?.slice(19) ?? '0.21.0';
+assert.ok(/^\d+\.\d+\.\d+$/.test(previousVersion) && previousVersion !== version);
 mkdirSync(target, { recursive: true });
-const oldZip = resolve('out/make/zip/win32/x64/2DSketcher-win32-x64-0.21.0.zip'),
+const oldZip = resolve('out/make/zip/win32/x64/2DSketcher-win32-x64-' + previousVersion + '.zip'),
   newZip = resolve('out/make/zip/win32/x64/2DSketcher-win32-x64-' + version + '.zip');
-const old = await extractNew(oldZip, target, 'app-0.21.0'),
+const old = await extractNew(oldZip, target, 'app-' + previousVersion),
   fresh = await extractNew(newZip, target, 'app-' + version);
 const userAssets = join(target, 'user-assets');
 mkdirSync(userAssets);
@@ -88,6 +91,7 @@ const profile = join(target, 'profile'),
 mkdirSync(profile);
 let baseline;
 const reports = [];
+let packagedGlb = null;
 for (const [label, bundle, flags] of [
   [
     'before',
@@ -104,6 +108,7 @@ for (const [label, bundle, flags] of [
     [
       '--guide-only=true',
       '--guide-reopen-existing=true',
+      ...(process.argv.includes('--verify-external-glb') ? ['--verify-external-glb=true'] : []),
       '--self-check-report=' + join(target, 'after.json'),
       '--guide-evidence=' + join(out, 'packaged-ui'),
     ],
@@ -133,14 +138,48 @@ for (const [label, bundle, flags] of [
   assert.equal(r.status, 0);
   assert.equal(report.passed, true);
   assert.equal(report.packaged, true);
-  assert.equal(report.appVersion, label === 'before' ? '0.21.0' : version);
+  assert.equal(report.appVersion, label === 'before' ? previousVersion : version);
   assert.equal(report.channel, 'release');
   assert.equal(report.worker.frozen, true);
   assert.equal(report.worker.dependencyFilesInsideBundle, true);
   assert.equal(report.workerStopped, true);
+  if (label === 'after' && process.argv.includes('--verify-external-glb')) {
+    assert(report.guide.external?.exported && report.guide.external?.sourceReady);
+    const files = readdirSync(profile).filter((name) => /^glb-check-[a-f0-9-]+\.glb$/.test(name));
+    assert.equal(files.length, 1);
+    const path = join(profile, files[0]),
+      bytes = readFileSync(path);
+    const metadata = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12))).asset
+      .extras;
+    assert.equal(metadata.revision, report.guide.external.sourceRevision);
+    const result = join(target, 'external-blender.json');
+    const b = spawnSync(
+      resolve('.local/research31/blender-4.5.3-windows-x64/blender.exe'),
+      [
+        '--background',
+        '--factory-startup',
+        '--threads',
+        '2',
+        '--python-exit-code',
+        '1',
+        '--python',
+        resolve('tools/derived-glb-blender.py'),
+        '--',
+        path,
+        result,
+      ],
+      { encoding: 'utf8', windowsHide: true, timeout: 180000 },
+    );
+    if (b.status !== 0) throw Error('E_TRIAL_EXTERNAL_BLENDER');
+    packagedGlb = JSON.parse(readFileSync(result, 'utf8'));
+    assert(
+      packagedGlb.passed && packagedGlb.sha256 === createHash('sha256').update(bytes).digest('hex'),
+    );
+  }
   if (label !== 'before') {
     assert.equal(report.guide.deviceRequests, 0);
     assert.equal(report.guide.existingProjectOpened, true);
+    assert.equal(report.guide.existingProjectEditedSavedAndReopened, true);
     assert.equal(report.m0, 'HOLD');
   }
   writeFileSync(join(out, label + '.json'), JSON.stringify(report, null, 2) + '\n');
@@ -172,13 +211,15 @@ assert.deepEqual(readFileSync(userAsset), userAssetBytes);
 const summary = {
   passed: true,
   appVersion: version,
-  oldVersion: '0.21.0',
+  oldVersion: previousVersion,
   realZipExtraction: true,
   sideBySideUpdate: true,
+  ...(packagedGlb ? { packagedGlb } : {}),
   oldBundleUnchanged: true,
   userProjectPreserved: true,
   userAssetPreserved: true,
   oldReleaseProjectOpenedByNewRelease: true,
+  editedCopySavedAndReopened: true,
   removalRefusesAddedAsset: true,
   bothAppFoldersRemovedWithoutRecursiveDelete: true,
   sharedProfilePreserved: true,

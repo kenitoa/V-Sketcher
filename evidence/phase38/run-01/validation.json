@@ -1,0 +1,209 @@
+{
+  "baseline": {
+    "inference": {
+      "adapterSha": null,
+      "baseRevision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+      "codeSha": "bb75229b265eb5ef445f0c790d6f35d21ed8038a553723f06efb393c45ac0d96",
+      "dataset": "a1673e1ad16e2b024486539cc5230601282e935625f6cb68945c5ba621816c0c",
+      "firstIncludingLoadSeconds": 11.309,
+      "guidance": 7.5,
+      "loadSeconds": 6.496,
+      "peakCudaAllocatedBytes": 3439692800,
+      "peakCudaReservedBytes": 4037017600,
+      "peakProcessRssBytes": 2534674432,
+      "requests": 20,
+      "rowsSha": "39ed9334024bcce501947bfc69bf814a038b59260f6851f1adfde7f33d68791e",
+      "scheduler": "DDIM",
+      "split": "validation",
+      "steps": 20,
+      "warmP95Seconds": 4.1011
+    },
+    "status": {
+      "generated": 18,
+      "safety-filtered": 2
+    },
+    "exactTrainCopies": 0,
+    "minTrainingDistance": 16,
+    "rawAnalysis": {
+      "ready": 5,
+      "failed": 11,
+      "partial": 2,
+      "safety-filtered": 2
+    },
+    "editor": {
+      "cases": 20,
+      "reopened": 7,
+      "allFiveControlsTenCyclesWithinLimits": 5,
+      "prepMedianSecondsAmongCompleted": 8.900399999976159,
+      "prepActionsAmongCompleted": [
+        5
+      ],
+      "savedInp": 0,
+      "obsSourceVisibleWithClearMargin": 0,
+      "obsOpaqueRectangles": 0,
+      "nativeMatched": null,
+      "errors": {
+        "E_INPUT_STRUCTURE_FACE": 11
+      },
+      "obsErrors": {}
+    }
+  },
+  "validation-r4": {
+    "inference": {
+      "adapterSha": "d1b3253c419b929890c10fa656d7ee521cfe60e2d2cc37730e1d5e5ad22f2a25",
+      "baseRevision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+      "codeSha": "bb75229b265eb5ef445f0c790d6f35d21ed8038a553723f06efb393c45ac0d96",
+      "dataset": "a1673e1ad16e2b024486539cc5230601282e935625f6cb68945c5ba621816c0c",
+      "firstIncludingLoadSeconds": 12.615,
+      "guidance": 7.5,
+      "loadSeconds": 6.9,
+      "peakCudaAllocatedBytes": 3441287168,
+      "peakCudaReservedBytes": 4037017600,
+      "peakProcessRssBytes": 2537594880,
+      "requests": 20,
+      "rowsSha": "9d779189840407305751286d08c76e42a5b25551d6d1976be076975cd97f1b33",
+      "scheduler": "DDIM",
+      "split": "validation",
+      "steps": 20,
+      "warmP95Seconds": 4.39
+    },
+    "status": {
+      "generated": 20
+    },
+    "exactTrainCopies": 0,
+    "minTrainingDistance": 16,
+    "rawAnalysis": {
+      "ready": 2,
+      "failed": 17,
+      "partial": 1
+    },
+    "editor": {
+      "cases": 20,
+      "reopened": 2,
+      "allFiveControlsTenCyclesWithinLimits": 1,
+      "prepMedianSecondsAmongCompleted": 9.164300000071526,
+      "prepActionsAmongCompleted": [
+        5
+      ],
+      "savedInp": 0,
+      "obsSourceVisibleWithClearMargin": 0,
+      "obsOpaqueRectangles": 0,
+      "nativeMatched": null,
+      "errors": {
+        "E_INPUT_STRUCTURE_FACE": 18
+      },
+      "obsErrors": {}
+    }
+  },
+  "validation-r8": {
+    "inference": {
+      "adapterSha": "9974292a83fdfa3ba0df7c56fe67c512e62af071a69c7ee72e83100de0b14e4e",
+      "baseRevision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+      "codeSha": "bb75229b265eb5ef445f0c790d6f35d21ed8038a553723f06efb393c45ac0d96",
+      "dataset": "a1673e1ad16e2b024486539cc5230601282e935625f6cb68945c5ba621816c0c",
+      "firstIncludingLoadSeconds": 12.253,
+      "guidance": 7.5,
+      "loadSeconds": 6.362,
+      "peakCudaAllocatedBytes": 3442881536,
+      "peakCudaReservedBytes": 4039114752,
+      "peakProcessRssBytes": 2544586752,
+      "requests": 20,
+      "rowsSha": "be4f7df9cb54acfb09cec49968987cd9bc459e7e96743dc847fb0d3ea353cd09",
+      "scheduler": "DDIM",
+      "split": "validation",
+      "steps": 20,
+      "warmP95Seconds": 7.3224
+    },
+    "status": {
+      "generated": 18,
+      "safety-filtered": 2
+    },
+    "exactTrainCopies": 0,
+    "minTrainingDistance": 16,
+    "rawAnalysis": {
+      "partial": 2,
+      "ready": 1,
+      "failed": 15,
+      "safety-filtered": 2
+    }
+  },
+  "portrait-r4": {
+    "inference": {
+      "adapterSha": "d1b3253c419b929890c10fa656d7ee521cfe60e2d2cc37730e1d5e5ad22f2a25",
+      "baseRevision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+      "codeSha": "d182664f392dd934c595678f31adacaf32b57670b0cd627c036dd3aed87494dd",
+      "dataset": "a1673e1ad16e2b024486539cc5230601282e935625f6cb68945c5ba621816c0c",
+      "firstIncludingLoadSeconds": 12.07,
+      "guidance": 7.5,
+      "loadSeconds": 6.858,
+      "peakCudaAllocatedBytes": 3441287168,
+      "peakCudaReservedBytes": 4037017600,
+      "peakProcessRssBytes": 2556436480,
+      "promptProfile": "portrait",
+      "requests": 20,
+      "rowsSha": "919635cff540a2a32392f423d2853fb541bf6076d6c063021b82f495a9ef0a40",
+      "scheduler": "DDIM",
+      "split": "validation",
+      "steps": 20,
+      "warmP95Seconds": 4.4388
+    },
+    "status": {
+      "generated": 19,
+      "safety-filtered": 1
+    },
+    "exactTrainCopies": 0,
+    "minTrainingDistance": 12,
+    "rawAnalysis": {
+      "ready": 17,
+      "failed": 2,
+      "safety-filtered": 1
+    },
+    "editor": {
+      "cases": 20,
+      "reopened": 17,
+      "allFiveControlsTenCyclesWithinLimits": 17,
+      "prepMedianSecondsAmongCompleted": 9.9925,
+      "prepActionsAmongCompleted": [
+        5
+      ],
+      "savedInp": 17,
+      "obsSourceVisibleWithClearMargin": 0,
+      "obsOpaqueRectangles": 0,
+      "nativeMatched": null,
+      "errors": {
+        "E_INPUT_STRUCTURE_FACE": 2
+      },
+      "obsErrors": {}
+    }
+  },
+  "portrait-base": {
+    "inference": {
+      "adapterSha": null,
+      "baseRevision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+      "codeSha": "d182664f392dd934c595678f31adacaf32b57670b0cd627c036dd3aed87494dd",
+      "dataset": "a1673e1ad16e2b024486539cc5230601282e935625f6cb68945c5ba621816c0c",
+      "firstIncludingLoadSeconds": 12.642,
+      "guidance": 7.5,
+      "loadSeconds": 6.601,
+      "peakCudaAllocatedBytes": 3439692800,
+      "peakCudaReservedBytes": 4037017600,
+      "peakProcessRssBytes": 2529681408,
+      "promptProfile": "portrait",
+      "requests": 20,
+      "rowsSha": "63a45a2813645c653d7babed0dd6a70774a7b04263825f2d8c52a0088fe780ca",
+      "scheduler": "DDIM",
+      "split": "validation",
+      "steps": 20,
+      "warmP95Seconds": 5.6559
+    },
+    "status": {
+      "generated": 20
+    },
+    "exactTrainCopies": 0,
+    "minTrainingDistance": 12,
+    "rawAnalysis": {
+      "ready": 17,
+      "failed": 3
+    }
+  }
+}

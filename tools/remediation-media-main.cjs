@@ -113,6 +113,11 @@ app.whenReady().then(async () => {
         cpuNormalizedPercent: metrics.reduce((n, p) => n + p.cpu.percentCPUUsage, 0),
       };
     });
+    ipcMain.handle('media:tree', async (e) => {
+      trusted(e);
+      if (arg('tree') !== 'true') throw Error('E_MEDIA_PROBE_DISABLED');
+      return require('./media-tree-sample.cjs').sample();
+    });
     window = new BrowserWindow({
       width: 900,
       height: 600,
@@ -127,7 +132,9 @@ app.whenReady().then(async () => {
       },
     });
     window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-    await window.loadURL('mediatest://app/index.html?cycles=' + (arg('cycles') ?? '60'));
+    await window.loadURL(
+      'mediatest://app/index.html?cycles=' + (arg('cycles') ?? '60') + '&tree=' + arg('tree'),
+    );
     window.showInactive();
     await window.webContents.executeJavaScript(
       'new Promise((resolve,reject)=>{const end=Date.now()+20000;const t=setInterval(()=>{if(window.remediationMedia){clearInterval(t);resolve(true);}else if(Date.now()>end){clearInterval(t);reject(Error("E_MEDIA_MODULE"));}},50);})',

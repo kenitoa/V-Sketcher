@@ -1,4 +1,7 @@
+import { installGenerationRights } from './generation-rights';
 import { SettingsStore } from '../../packages/settings/store';
+import { installGeneration } from './generation';
+import { DerivedExecution,installDerivedProjects } from './derived-projects';
 import { installEnvironment } from './environment';
 import { encodeBundle, sha256 } from '../../packages/project-storage/archive';
 import { parseINP } from '../../packages/avatar-export/inp';
@@ -120,6 +123,7 @@ app
       { urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] },
       (_details, callback) => callback({ cancel: true }),
     );
+    let generationController: ReturnType<typeof installGeneration> | undefined;
     protocol.handle('sketcher', async (request) => {
       try {
         const url = new URL(request.url);
@@ -128,6 +132,11 @@ app
         const part = decodeURIComponent(url.pathname).slice(1) || 'index.html';
         if (part.includes('\\') || part.includes('\0') || part.split('/').includes('..'))
           return new Response(null, { status: 403 });
+        const generated = /^assets\/generation\/([a-f0-9-]{36})\/(thumb|original)\.png$/.exec(part);
+        if (generated) {
+          const buffer=generationController?.resource(generated[1]!,generated[2]==='original');
+          return buffer ? new Response(new Uint8Array(buffer), {headers:{'Content-Type':'image/png','Cache-Control':'no-store'}}) : new Response(null,{status:404});
+        }
         const resource = /^assets\/session\/([a-z0-9-]+)\/([a-f0-9]{64}\.(png|jpg))$/.exec(part);
         if (resource) {
           const bytes = await projectSession?.resource(resource[1]!, resource[2]!);
@@ -476,6 +485,11 @@ app
       )
         throw new Error('E_IPC_ORIGIN');
     };
+    installGenerationRights(window, projectSession, root, !app.isPackaged && build.channel !== 'release', trusted);
+    const shellRun = new DerivedExecution();
+    const generation = installGeneration(window, projectSession, root,
+      !app.isPackaged && build.channel !== 'release', () => !!(shellRun.preparing || shellRun.current), trusted);
+    generationController = generation;
     broadcast = await installBroadcast(
       window,
       projectSession,
@@ -483,6 +497,7 @@ app
       rendererRoot,
       trusted,
       () => !broadcastFramesHeld,
+      (id) => shellRun.source(id),
     );
     const info: StudioInfo = {
       name: '2DSketcher',
@@ -525,7 +540,9 @@ app
       () => environment.folder ?? app.getPath('documents'),
     );
     const inputOwners = new InputOwnership(
-      () => projectSession!.runtimeOwner(),
+      () => shellRun.current
+        ? { ownerId: shellRun.current.owner, mode: 'camera-microphone' }
+        : projectSession!.runtimeOwner(),
       () => !!projectSession!.view().project,
     );
     const runError = (e: unknown, fallback = 'E_RUN_CHANGE') =>
@@ -661,7 +678,13 @@ app
           !RUN_MODES.includes(v.mode)
         )
           throw new Error('E_RUN_REQUEST');
+        if (shellRun.current || shellRun.preparing) throw Error('E_RUN_ACTIVE');
         const lease = await projectSession!.prepareRuntime(v);
+        if (!(await generation.releaseForRuntime())) {
+          projectSession!.releaseRuntime(v.requestId);
+          throw Error('E_RUN_BUSY');
+        }
+        if (projectSession!.runtimeOwner()?.ownerId !== v.requestId) throw Error('E_RUN_STALE');
         return { ok: true, lease };
       } catch (e) {
         const code =
@@ -821,6 +844,21 @@ app
         return { ok: false, errorCode: 'E_TRACKING_CALIBRATION' };
       }
     });
+    const checkExternalGlb=!!(reportPath && profileDir && argument('guide-only')==='true' && argument('verify-external-glb')==='true');
+    installDerivedProjects(
+      window, trusted, () => projectSession!.view().project, shellRun,
+      () => projectSession!.runtimeBusy(), generation.releaseForRuntime,
+      async (owner) => {
+        broadcast?.stop();
+        if (inputOwners.release('microphone', owner)) microphoneAllowed = false;
+        if (inputOwners.release('camera', owner)) {
+          ++cameraGeneration;
+          cameraAllowed = false;
+          await cameraTracker?.stop();
+        }
+      },
+      checkExternalGlb?join(app.getPath('userData'),'glb-check-'+randomUUID()+'.glb'):undefined,
+    );
     ipcMain.handle('studio:info', (event) => {
       trusted(event);
       return info;
@@ -1133,10 +1171,13 @@ app
           testSaves.splice(
             0,
             testSaves.length,
+            ...(reopen
+              ? [join(app.getPath('userData'), 'upgrade-' + randomUUID() + '.2dsketch')]
+              : []),
             join(app.getPath('userData'), 'guide-example.2dsketch'),
           );
           const guide = (await window.webContents.executeJavaScript(
-            'window.guideSelfCheck(' + JSON.stringify(reopen) + ')',
+            'window.guideSelfCheck(' + JSON.stringify(reopen) + ',' + JSON.stringify(checkExternalGlb) + ')',
           )) as Record<string, unknown>;
           if (reopen && sha256(await readFile(existing)) !== before)
             throw new Error('E_GUIDE_EXISTING_CHANGED');

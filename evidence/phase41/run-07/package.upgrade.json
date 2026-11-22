@@ -1,0 +1,41 @@
+{
+  "scope": "local unsigned portable candidate; existing Windows installation",
+  "oldVersion": "0.25.0",
+  "candidateVersion": "0.26.0",
+  "asarSha": "a029a41328b9748c9147db19287fbcaf71dae2b7412e89f8408c12c7cba260a8",
+  "oldZipSha": "ee3981c0e270005e2ad78ea0bb1feced5d09da90b90fbb67fad5c4d5811f8ea4",
+  "candidateZipSha": "73bf31a02e0aa0935ed5d7ff598b22d36976d7b44c76eee5fa7e56bf11b8b6ef",
+  "noticeDigests": {
+    "release/USER-GUIDE.md": "7077e32b4409712fac566d4439d2bba59ef1763d02384a2d248e387b42b62252",
+    "release/support.json": "7389f72c33dda0d9b34f4ca669e3382fd6466eb87c4699b23b6106f93a018a9e",
+    "release/EXAMPLE-USAGE.md": "6c3dcb90a39ce6618f57a363cd2ff44c5f1f28ce4abbf14dcdf489ee49df2639",
+    "release/FEEDBACK.md": "33accc53a92f040ed135d215db3cf23e211878d4e974a8b42bdb388d72e7e95b",
+    "notices/NOTICE.md": "0da0ae009226549b9f6d56fb3ab6de71b9d0afab81d0ffe0a008db516affb18a",
+    "notices/model-source.json": "3cbe671b9bf9b3e411b3d1eb3dc678ecf4320070ce568c492bd481fd4e408182",
+    "notices/dependency-inventory.json": "4eaa5fce585b8a37e7bfc5e28195d773ea27c71b2486c8175d8ad77707cea2cb",
+    "notices/asset-provenance.json": "26ab3a3f86fcf68a3d9b38fa8e778bf5c81007f17c2e197f603fe544dbacdfc0",
+    "notices/split-provenance.json": "702cf425bab16e6d671ac2d5f95993abad99e1f556cacaad54f3d22ac8ae6b08",
+    "notices/parts-catalog.json": "f0494f8a5f68a715283be2760c68ed9ece3c0f0ce1810497c76f7bba3dd0092d"
+  },
+  "freshProfile": true,
+  "priorProjectUpdate": true,
+  "previousBinaryRollback": true,
+  "adoptedProjectSchema": "1.10",
+  "adoptedProjectPreserved": true,
+  "generatedCopyReopened": true,
+  "savedProvenance": {
+    "model": "sd14-portrait-r4-v1",
+    "pngSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2",
+    "initialRevision": 6,
+    "savedRevision": 7,
+    "previousEdits": 5,
+    "savedEdits": 6
+  },
+  "generationAvailable": false,
+  "researchWeightsInPackage": false,
+  "guideThreeRoutes": true,
+  "glbCheckedInBlender": true,
+  "bundledWorker": true,
+  "releaseApproved": false,
+  "cleanWindows": false
+}

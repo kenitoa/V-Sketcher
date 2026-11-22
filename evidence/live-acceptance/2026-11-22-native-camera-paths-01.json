@@ -1,0 +1,20 @@
+{
+  "dateKst": "2026-11-22",
+  "scope": "Separate native Windows capture runs, camera index 0, 640x480, same local face model; no asserted identity equivalence to Chromium",
+  "framesSaved": false,
+  "microphoneOpened": false,
+  "directShowDiagnostic": {
+    "frames": 158,
+    "framesWithRawFaces": 158,
+    "framesWithValidFaces": 158,
+    "medianBrightness": 91.877,
+    "medianStd": 70.118
+  },
+  "captureModeComparison": [
+    { "backend": "DirectShow", "requestedFps": 20, "reportedFps": 20, "frames": 104, "faceFrames": 76, "medianBrightness": 91.201 },
+    { "backend": "DirectShow", "requestedFps": 30, "reportedFps": 30.00003, "frames": 107, "faceFrames": 0, "medianBrightness": 72.916 },
+    { "backend": "Media Foundation", "requestedFps": 20, "reportedFps": 30, "frames": 90, "faceFrames": 0, "medianBrightness": 73.834 },
+    { "backend": "Media Foundation", "requestedFps": 30, "reportedFps": 30, "frames": 97, "faceFrames": 0, "medianBrightness": 73.408 }
+  ],
+  "physicalDeviceReviewAttested": false
+}

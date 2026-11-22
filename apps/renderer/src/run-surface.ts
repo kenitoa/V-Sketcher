@@ -118,11 +118,12 @@ export class RunSurface {
       this.current.canvas.dataset.runRevision = String(lease.revision);
     }
   }
-  draw(parameters: Parameters, hidden: boolean): void {
+  draw(parameters: Parameters, hidden: boolean, immediate = false): void {
     const now = performance.now();
     if (
       this.current &&
-      (this.current.painted !== hidden ||
+      (immediate ||
+        this.current.painted !== hidden ||
         now - this.lastPaint >= 1000 / environmentValue().previewFps - 1)
     ) {
       this.lastPaint = now;

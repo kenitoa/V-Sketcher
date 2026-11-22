@@ -1,0 +1,96 @@
+{
+  "passed": true,
+  "candidate": {
+    "version": "0.25.0",
+    "sha256": "ee3981c0e270005e2ad78ea0bb1feced5d09da90b90fbb67fad5c4d5811f8ea4"
+  },
+  "inventory": {
+    "format": "2dsketcher-clean-probe/1",
+    "collectedAt": "2026-11-20T01:47:47.9044331Z",
+    "passed": false,
+    "cleanWindowsVerified": false,
+    "updateVerified": false,
+    "physicalDevicesOpened": false,
+    "securityBypasses": 0,
+    "automaticUpload": false,
+    "powerShellInvoked": false,
+    "errorCode": null,
+    "stage": "inventory",
+    "candidate": {
+      "version": "0.25.0",
+      "sha256": "ee3981c0e270005e2ad78ea0bb1feced5d09da90b90fbb67fad5c4d5811f8ea4"
+    },
+    "os": {
+      "platform": "windows",
+      "build": "26300",
+      "compatibilityReportedVersion": "6.2.9200.0",
+      "x64": true,
+      "logicalCores": 12
+    },
+    "developerToolsDetected": [
+      "node.exe",
+      "npm.cmd",
+      "python.exe",
+      "py.exe",
+      "git.exe"
+    ],
+    "developerToolsAbsent": false
+  },
+  "packaged": {
+    "format": "2dsketcher-clean-probe/1",
+    "collectedAt": "2026-11-20T01:47:48.6836270Z",
+    "passed": true,
+    "cleanWindowsVerified": false,
+    "updateVerified": false,
+    "physicalDevicesOpened": false,
+    "securityBypasses": 0,
+    "automaticUpload": false,
+    "powerShellInvoked": false,
+    "errorCode": null,
+    "stage": "complete",
+    "candidate": {
+      "version": "0.25.0",
+      "sha256": "ee3981c0e270005e2ad78ea0bb1feced5d09da90b90fbb67fad5c4d5811f8ea4"
+    },
+    "os": {
+      "platform": "windows",
+      "build": "26300",
+      "compatibilityReportedVersion": "6.2.9200.0",
+      "x64": true,
+      "logicalCores": 12
+    },
+    "developerToolsDetected": [
+      "node.exe",
+      "npm.cmd",
+      "python.exe",
+      "py.exe",
+      "git.exe"
+    ],
+    "developerToolsAbsent": false,
+    "privateWorkId": "2DSC-d9799a354d3c",
+    "signaturePresence": "PresentUnverified",
+    "tests": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "reportSha256": "4bfd28a0c0743853fafd795cdfede0724931c5db665dbd4ee9e1c676fdd89202",
+        "protectionsIntact": true,
+        "frozenWorker": true
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "reportSha256": "62e72f56100b0d2d726841dd4ab342da55a0d3964816acfe8cca054c8b3d24ac",
+        "protectionsIntact": true,
+        "frozenWorker": true
+      }
+    ],
+    "ownedTemporaryFilesRemoved": true
+  },
+  "archiveUnchanged": true,
+  "sharedArchiveReadOnly": true,
+  "cleanWindowsVerified": false,
+  "updateVerified": false,
+  "powerShellInvoked": false,
+  "securityBypasses": 0
+}

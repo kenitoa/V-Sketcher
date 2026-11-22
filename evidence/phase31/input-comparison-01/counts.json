@@ -1,0 +1,28 @@
+{
+  "samples": [
+    {
+      "backend": "DSHOW",
+      "index": 0,
+      "frames": 30,
+      "detectedFrames": 0,
+      "opened": true
+    },
+    {
+      "backend": "MSMF",
+      "index": 0,
+      "frames": 30,
+      "detectedFrames": 0,
+      "opened": true
+    },
+    {
+      "backend": "DSHOW",
+      "index": 1,
+      "frames": 0,
+      "detectedFrames": 0,
+      "opened": false
+    }
+  ],
+  "framesSaved": false,
+  "microphoneOpened": false,
+  "deviceIdentityCompared": false
+}

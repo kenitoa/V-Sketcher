@@ -15,6 +15,10 @@ FEATURES = {
     'eye_left': [362, 385, 387, 263, 373, 380],
     'mouth': [61, 40, 37, 0, 267, 270, 291, 321, 314, 17, 84, 91],
 }
+# Equal-alpha source-over layers minimize the opacity step when a patch moves.
+PATCH_ALPHA = np.rint(255 - np.sqrt(255 * (255 - np.arange(256, dtype=np.float32)))).astype(
+    np.uint8
+)
 
 
 def box(points, pad, w, h):
@@ -118,7 +122,22 @@ def analyze(image, model, occluded=False):
     return report
 
 
-def build(image, report, target, completion, keys=None):
+def split_patch_alpha(alpha, mask):
+    """Share edge pixels between layers while reconstructing the exact source alpha."""
+    # Distance starts at one at the patch boundary (including erased mask regions).
+    padded = cv2.copyMakeBorder(mask, 1, 1, 1, 1, cv2.BORDER_CONSTANT, value=0)
+    distance = cv2.distanceTransform(padded, cv2.DIST_C, 3)[1:-1, 1:-1]
+    feather = min(4, min(mask.shape) // 4)
+    weight = np.clip((distance - 1) / feather, 0, 1) if feather else mask / 255.0
+    top = np.rint(PATCH_ALPHA[alpha] * weight).astype(np.uint8)
+    # For source-over, A = top + base * (255 - top) / 255.
+    remainder = 255 - top.astype(np.uint16)
+    base = ((alpha - top).astype(np.uint16) * 255 + remainder // 2) // np.maximum(remainder, 1)
+    base[top == 255] = 255
+    return top, base.astype(np.uint8)
+
+
+def build(image, report, target, completion, keys=None, *, legacy_patch_alpha=False):
     if completion not in ['estimated', 'restrict']:
         raise ValueError('E_INPUT_STRUCTURE_OPTIONS')
     if report.get('version') != VERSION or report.get('status') not in ['ready', 'partial']:
@@ -126,7 +145,7 @@ def build(image, report, target, completion, keys=None):
     selected = set(FEATURES if keys is None else keys)
     if not selected.issubset(FEATURES) or keys is not None and len(keys) != len(selected):
         raise ValueError('E_INPUT_STRUCTURE_OPTIONS')
-    source = np.array(image)
+    source = np.asarray(image)
     base = source.copy()
     hole = np.zeros(source.shape[:2], np.uint8)
     ownership = np.zeros(source.shape[:2], np.uint8)
@@ -140,7 +159,7 @@ def build(image, report, target, completion, keys=None):
         x, y, w, h = [r[k] for k in ['x', 'y', 'width', 'height']]
         if min(x, y) < 0 or min(w, h) < 1 or x + w > image.width or y + h > image.height:
             raise ValueError('E_INPUT_REGION')
-        patch = source[y : y + h, x : x + w].copy()
+        patch = source[y : y + h, x : x + w]
         mask = np.full((h, w), 255, np.uint8)
         for entry in item.get('masks', []):
             m = entry['rect']
@@ -175,24 +194,29 @@ def build(image, report, target, completion, keys=None):
             255,
             -1,
         )
-        hole[y : y + h, x : x + w] = np.maximum(
-            hole[y : y + h, x : x + w], np.minimum(ellipse, mask)
-        )
-        patches.append((key, r, patch, mask))
+        base_alpha = base[y : y + h, x : x + w, 3]
+        if legacy_patch_alpha:
+            # A partial correction must also align with untouched, previously saved textures.
+            top_alpha = mask
+            base_alpha[mask > 0] = 0
+            ellipse &= mask
+        else:
+            top_alpha, underlay = split_patch_alpha(patch[:, :, 3], mask)
+            # Keep the original RGB wherever both layers contribute to the neutral pose.
+            ellipse[top_alpha < 255] = 0
+            np.copyto(base_alpha, underlay, where=mask > 0)
+        hole[y : y + h, x : x + w] |= ellipse
+        patches.append((key, r, patch.copy(), top_alpha))
     if hole.any():
         filled = cv2.inpaint(source[:, :, :3], hole, 3, cv2.INPAINT_TELEA)
         visible = (hole > 0) & (source[:, :, 3] > 0)
         base[visible, :3] = filled[visible]
-        # The patch owns its original alpha; avoid double alpha at semi-transparent skin pixels.
-    base[ownership > 0, 3] = 0
     Image.fromarray(base).save(target / 'structure-base.png')
     files.append('structure-base.png')
     for key, r, patch, coverage in patches:
         if key not in selected:
             continue
         x, y, w, h = [r[k] for k in ['x', 'y', 'width', 'height']]
-        plate = base[y : y + h, x : x + w].copy()
-        plate[:, :, 3] = patch[:, :, 3]
         if key.startswith('eye'):
             # Local cheek texture supplies an estimated lid surface, retaining the source lash palette.
             # This is a bounded estimate, not recovered original eyelid art.

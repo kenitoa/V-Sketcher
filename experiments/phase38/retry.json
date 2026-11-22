@@ -1,0 +1,11 @@
+{
+  "previousRuns": ["baseline", "validation-r4", "validation-r8"],
+  "selectedAdapterSha256": "d1b3253c419b929890c10fa656d7ee521cfe60e2d2cc37730e1d5e5ad22f2a25",
+  "reason": "Rank 4 produced 20 of 20 validation images, versus 18 for rank 8, and used half as many trainable parameters. Both had only three images with any ready or partial automatic structure.",
+  "observedFailure": "The illustrations repeatedly crop the upper garment and simplify the nose and lips. The normal editor recovered all tested motion controls on one of the 20 rank-4 requests.",
+  "change": "Change only the English conditioning template from original to portrait. Put clothing first and explicitly request the shoulders, front view, defined nose and visible lips.",
+  "unchanged": ["validation prompt IDs", "attribute values", "seed", "adapter", "base weights", "sampler", "steps", "guidance", "safety checker", "editor"],
+  "compare": ["portrait-base", "portrait-r4"],
+  "decisionRule": "Look for improvement in full-control editor trials and the requested clothing, keeping failures in the denominator. Reserve the final set if the one allowed retry gives no improvement signal. The phase-37 product acceptance criteria remain binding."
+}
+

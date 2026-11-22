@@ -1,0 +1,54 @@
+{
+    "before":  [
+                   {
+                       "workerSha256":  "c392d8d565e1dbe993c8d1789313d5c6e03f9910c87cb05e0799de857b1c1c5f",
+                       "sourceSha256":  "955e597230d4cdd15cd64c09ecf8f48686bbd5702f32e429109d581d68d6f442",
+                       "peakWorkingSetBytes":  93474816,
+                       "neutralChangedChannels":  0,
+                       "exposedEdgePixelsWithAlphaLoss":  109,
+                       "maximumExposedEdgeAlphaLoss":  254
+                   },
+                   {
+                       "workerSha256":  "c392d8d565e1dbe993c8d1789313d5c6e03f9910c87cb05e0799de857b1c1c5f",
+                       "sourceSha256":  "955e597230d4cdd15cd64c09ecf8f48686bbd5702f32e429109d581d68d6f442",
+                       "peakWorkingSetBytes":  92995584,
+                       "neutralChangedChannels":  0,
+                       "exposedEdgePixelsWithAlphaLoss":  109,
+                       "maximumExposedEdgeAlphaLoss":  254
+                   },
+                   {
+                       "workerSha256":  "c392d8d565e1dbe993c8d1789313d5c6e03f9910c87cb05e0799de857b1c1c5f",
+                       "sourceSha256":  "955e597230d4cdd15cd64c09ecf8f48686bbd5702f32e429109d581d68d6f442",
+                       "peakWorkingSetBytes":  93327360,
+                       "neutralChangedChannels":  0,
+                       "exposedEdgePixelsWithAlphaLoss":  109,
+                       "maximumExposedEdgeAlphaLoss":  254
+                   }
+               ],
+    "after":  [
+                  {
+                      "workerSha256":  "82bbc165762e2fa361c061b22d9170b856d417b63fe694caae506090b04e9202",
+                      "sourceSha256":  "955e597230d4cdd15cd64c09ecf8f48686bbd5702f32e429109d581d68d6f442",
+                      "peakWorkingSetBytes":  72495104,
+                      "neutralChangedChannels":  0,
+                      "exposedEdgePixelsWithAlphaLoss":  0,
+                      "maximumExposedEdgeAlphaLoss":  0
+                  },
+                  {
+                      "workerSha256":  "82bbc165762e2fa361c061b22d9170b856d417b63fe694caae506090b04e9202",
+                      "sourceSha256":  "955e597230d4cdd15cd64c09ecf8f48686bbd5702f32e429109d581d68d6f442",
+                      "peakWorkingSetBytes":  72916992,
+                      "neutralChangedChannels":  0,
+                      "exposedEdgePixelsWithAlphaLoss":  0,
+                      "maximumExposedEdgeAlphaLoss":  0
+                  },
+                  {
+                      "workerSha256":  "82bbc165762e2fa361c061b22d9170b856d417b63fe694caae506090b04e9202",
+                      "sourceSha256":  "955e597230d4cdd15cd64c09ecf8f48686bbd5702f32e429109d581d68d6f442",
+                      "peakWorkingSetBytes":  72822784,
+                      "neutralChangedChannels":  0,
+                      "exposedEdgePixelsWithAlphaLoss":  0,
+                      "maximumExposedEdgeAlphaLoss":  0
+                  }
+              ]
+}

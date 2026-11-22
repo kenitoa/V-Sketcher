@@ -167,7 +167,7 @@ test('T082: newer minor is preserved read-only; unsupported major and corrupt ZI
   await assert.rejects(h.s.openFile(bad));
   assert.equal(h.s.view().project!.projectId, id);
   const future = await custom(h.f.p, h.f.bytes, (_e, _m, p) => {
-    p.schemaVersion = { major: 1, minor: 10 };
+    p.schemaVersion = { major: 1, minor: 11 };
     p.futureField = { preserve: true };
   });
   const f = await decodeBundle(future);
@@ -717,6 +717,8 @@ test('T084: actual process termination before replacement preserves normal file;
   assert.equal(sha256(await readFile(path)), sha256(old));
   assert.equal(sha256(await readFile(path + '.backup')), sha256(old));
   assert.ok((await readdir(dir)).some((n) => n.endsWith('.tmp')));
+  const unrelated = '.2dsketch-' + 'a'.repeat(64) + '.tmp';
+  await writeFile(join(dir, unrelated), 'belongs to another writer');
   assert.equal((await readBundle(path, false)).project!.displayName, 'normal');
   const next = await readFile(nextPath);
   assert.equal(
@@ -724,6 +726,8 @@ test('T084: actual process termination before replacement preserves normal file;
       .committed,
     true,
   );
+  assert.deepEqual((await readdir(dir)).filter((n) => n.endsWith('.tmp')), [unrelated]);
+  assert.equal(await readFile(join(dir, unrelated), 'utf8'), 'belongs to another writer');
 });
 test('T087/T090: important structural edit makes a durable checkpoint; invalid/canceled change preserves project', async () => {
   const h = await service();

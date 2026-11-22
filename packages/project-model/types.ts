@@ -5,6 +5,7 @@ export interface Fingerprint {
   bytes: number;
 }
 export interface Asset {
+  generation?: import('../generation').GenerationReceipt & { edits: {revision:number; action:string}[] };
   id: string;
   kind: 'original-image' | 'part-texture' | 'supplement-image' | 'edited-image';
   origin:

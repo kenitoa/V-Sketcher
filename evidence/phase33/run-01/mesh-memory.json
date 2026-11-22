@@ -1,0 +1,29 @@
+{
+  "scope": "CPU mesh path only, excluding Electron, image decoding and GPU. Same input and 120 back-color changes after the initial mesh; 3 fresh Node processes per path, interleaved.",
+  "textureAsset": "1599b359b246e226fee73fa9c644972f58b727b158e8e47fdc87bf4c976d9121",
+  "grid": [
+    80,
+    80
+  ],
+  "alphaAreaThreshold": 64,
+  "baseline": "0.23.1 volume-dependent preview effect rebuilds volumeMesh for each correction",
+  "baselineResults": {
+    "peakWorkingSetKiB": [
+      91132,
+      91584,
+      91796
+    ],
+    "medianPeakWorkingSetKiB": 91584,
+    "cumulativeVertexAndIndexBytes": 41843736
+  },
+  "revised": "0.24.0 preview retains the mesh for rear-color-only updates",
+  "revisedResults": {
+    "peakWorkingSetKiB": [
+      49332,
+      49236,
+      49524
+    ],
+    "medianPeakWorkingSetKiB": 49332,
+    "cumulativeVertexAndIndexBytes": 345816
+  }
+}

@@ -52,6 +52,11 @@ export interface OutputSource {
   scene: PreviewScene;
   assets: Map<string, Buffer>;
 }
+export interface ShellSource extends Omit<OutputSource, 'scene'> {
+  continuity: string;
+  scene: import('../derived-3d/runtime').ShellScene;
+}
+export type ServedSource = OutputSource | ShellSource;
 export interface OutputConfirmation {
   method: 'USER_CONFIRMED';
   target: 'OBS Studio';

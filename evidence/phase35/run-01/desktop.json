@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "appVersion": "0.26.0",
+  "seed": {
+    "source2DPreserved": true,
+    "sourceRevision": 1,
+    "linkedArtAssets": 14,
+    "linkedParts": 8,
+    "cancelBeforeCommit": true,
+    "material": {
+      "samples": 49743,
+      "frontMeanRgbError": 2.976773951443754,
+      "frontRearMeanRgbDifference": 54.595943147779586,
+      "obliquePixels": 31033
+    },
+    "portableWritten": true,
+    "staleSelectionBlockedAfterCorrection": true
+  },
+  "interrupt": {
+    "rendererTerminatedDuringRegeneration": true
+  },
+  "recover": {
+    "autosaveAfterFreshLaunch": true,
+    "interruptedCandidateStored": false,
+    "portableMovedAndReopened": true,
+    "original2DRequiredToReopen": false,
+    "standalonePngCreated": true,
+    "opaqueImageRejected": true,
+    "retryWithCorrectedReference": true
+  },
+  "external-first": {
+    "revision": 6,
+    "sha256": "818c327c0e1147e3f653ad642d8fa19d7f96860f4b181d24d940a26b75fb4827",
+    "sourceSha256": "e46ab97130c4fa1f0ff04d18d266e0b3c72f2414ba51b754a2fb05faab00fecb",
+    "source2DPreserved": true,
+    "sourceLinked": true,
+    "blockedBeforeRig": true,
+    "saveDialogCancel": true,
+    "obsCharacterExpressionAndStop": true
+  },
+  "serializationMemory": {
+    "scope": "mesh conversion and SHA-256 in independent Node processes",
+    "bytes": 2771620,
+    "peakKiB": {
+      "chunks": [
+        57256,
+        57584,
+        56732
+      ],
+      "joined": [
+        58908,
+        57888,
+        59192
+      ]
+    }
+  },
+  "firstExternal": {
+    "target": "Blender 4.5.3",
+    "sha256": "818c327c0e1147e3f653ad642d8fa19d7f96860f4b181d24d940a26b75fb4827",
+    "passed": true,
+    "meshVertices": 6163,
+    "bones": [
+      "Body",
+      "Neck"
+    ],
+    "actions": [
+      "Head turn",
+      "윙크"
+    ],
+    "packedImages": 1,
+    "actionPlaybackDisplacements": {
+      "Head turn": 0.16073696315288544,
+      "윙크": 0.019363045692443848
+    },
+    "stepsPerControl": 20,
+    "minimumDisplacement": {
+      "blinkLeft": 0.0009681582450866699,
+      "blinkRight": 0.0009681582450866699,
+      "aa": 0.0015392601490020752,
+      "Neck": 0.013292931951582432
+    },
+    "rearPixelSha256": "828676ce798a9d27bb807caeead1d17522132d8b757e55cc552a94af8dd5d073",
+    "frontVisiblePixels": 10181,
+    "frontRearChangedPixels": 11037,
+    "frontPoseChangedPixels": 4339,
+    "returnedToNeutral": true,
+    "appExitedBeforeImport": true,
+    "movedBeforeImport": true,
+    "validatorErrors": 0,
+    "validatorWarnings": 0
+  },
+  "external-second": {
+    "revision": 7,
+    "sha256": "dda2aea30a313b834bbb0b56514cb0bdd2e1c8cff15363c8fc00bc40740dc652",
+    "sourceSha256": "e46ab97130c4fa1f0ff04d18d266e0b3c72f2414ba51b754a2fb05faab00fecb",
+    "staleCheckBlocked": true,
+    "oldFileRejected": true,
+    "previousFilePreserved": true
+  },
+  "secondExternal": {
+    "target": "Blender 4.5.3",
+    "sha256": "dda2aea30a313b834bbb0b56514cb0bdd2e1c8cff15363c8fc00bc40740dc652",
+    "passed": true,
+    "meshVertices": 6163,
+    "bones": [
+      "Body",
+      "Neck"
+    ],
+    "actions": [
+      "Head turn",
+      "윙크"
+    ],
+    "packedImages": 1,
+    "actionPlaybackDisplacements": {
+      "Head turn": 0.16073696315288544,
+      "윙크": 0.019363045692443848
+    },
+    "stepsPerControl": 20,
+    "minimumDisplacement": {
+      "blinkLeft": 0.0009681582450866699,
+      "blinkRight": 0.0009681582450866699,
+      "aa": 0.0015392601490020752,
+      "Neck": 0.013292931951582432
+    },
+    "rearPixelSha256": "015ae7cab3133a5a97dfa5aa1440cfcb22c398a36dd97df4459ad2d25605048d",
+    "frontVisiblePixels": 10181,
+    "frontRearChangedPixels": 11071,
+    "frontPoseChangedPixels": 4350,
+    "returnedToNeutral": true,
+    "appExitedBeforeImport": true,
+    "movedBeforeImport": true,
+    "validatorErrors": 0,
+    "validatorWarnings": 0
+  },
+  "external-confirm": {
+    "revision": 7,
+    "sha256": "dda2aea30a313b834bbb0b56514cb0bdd2e1c8cff15363c8fc00bc40740dc652",
+    "confirmedAt": "2026-11-20T02:26:50.866Z",
+    "sourceSha256": "e46ab97130c4fa1f0ff04d18d266e0b3c72f2414ba51b754a2fb05faab00fecb"
+  }
+}

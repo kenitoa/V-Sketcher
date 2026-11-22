@@ -1,0 +1,36 @@
+{
+  "window": "15 minutes inside the 30 minute local recording",
+  "samples": 890,
+  "monitorSeconds": 899.9544804,
+  "maximumPollGapMs": 1023.9303999999829,
+  "recordingAtFirstSampleMs": 575066,
+  "recordingAtLastSampleMs": 1474999,
+  "inactiveSamples": 0,
+  "nonAdvancingRecordingSamples": 0,
+  "obsCpuPercent": {
+    "min": 2.1933900418828705,
+    "median": 6.818436984443828,
+    "p95": 9.737773685972108,
+    "max": 11.405109863203801
+  },
+  "obsAverageFrameRenderTimeMs": {
+    "min": 1.38617,
+    "median": 2.030587,
+    "p95": 2.524445,
+    "max": 3.911903
+  },
+  "obsActiveFps": {
+    "min": 30.000000300000007,
+    "median": 30.000000300000007,
+    "p95": 30.000000300000007,
+    "max": 30.000000300000007
+  },
+  "obsOutputFramesPerPollSecond": {
+    "min": 29.298866407326614,
+    "median": 29.760824160551543,
+    "p95": 30.7082440441613,
+    "max": 30.94793937637984
+  },
+  "renderSkippedFrames": 0,
+  "outputSkippedFrames": 0
+}

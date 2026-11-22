@@ -1,0 +1,100 @@
+{
+  "cycles": 60,
+  "routeCounts": {
+    "parts": 20,
+    "single-image": 20,
+    "split-image": 20
+  },
+  "processTreeSamplePairs": 13,
+  "routeBalancedMedianGroups": [
+    [
+      5,
+      10,
+      15
+    ],
+    [
+      35,
+      40,
+      45
+    ],
+    [
+      50,
+      55,
+      60
+    ]
+  ],
+  "medians": {
+    "activeTree": {
+      "workingSetMiB": {
+        "first": 1305.88,
+        "middle": 1415.56,
+        "last": 1392.9,
+        "lastMinusFirst": 87.02
+      },
+      "privateMiB": {
+        "first": 1105.18,
+        "middle": 1115.18,
+        "last": 1110.9,
+        "lastMinusFirst": 5.72
+      },
+      "gpuDedicatedMiB": {
+        "first": 0,
+        "middle": 0,
+        "last": 0,
+        "lastMinusFirst": 0
+      },
+      "gpuSharedMiB": {
+        "first": 124.61,
+        "middle": 121.09,
+        "last": 119.4,
+        "lastMinusFirst": -5.21
+      },
+      "processes": {
+        "first": 8,
+        "middle": 8,
+        "last": 8,
+        "lastMinusFirst": 0
+      }
+    },
+    "stoppedTree": {
+      "workingSetMiB": {
+        "first": 1143.34,
+        "middle": 1267.2,
+        "last": 1242.81,
+        "lastMinusFirst": 99.47
+      },
+      "privateMiB": {
+        "first": 566.39,
+        "middle": 576.11,
+        "last": 579.34,
+        "lastMinusFirst": 12.95
+      },
+      "gpuDedicatedMiB": {
+        "first": 0,
+        "middle": 0,
+        "last": 0,
+        "lastMinusFirst": 0
+      },
+      "gpuSharedMiB": {
+        "first": 116.18,
+        "middle": 111.03,
+        "last": 112.23,
+        "lastMinusFirst": -3.95
+      },
+      "processes": {
+        "first": 6,
+        "middle": 6,
+        "last": 6,
+        "lastMinusFirst": 0
+      }
+    }
+  },
+  "scope": "Windows CIM process tree working set and private bytes, WDDM memory per owning process, before and after stop. One sample per route in each group. Resident memory warmed up and peaked during the run. Last group is below middle for resident memory. Finite 60-cycle observation only.",
+  "elapsedSeconds": 244.6,
+  "highestStoppedWorkingSetMiB": 1279.84,
+  "maxPostStopTracks": 0,
+  "postStopAudioContexts": 0,
+  "maxPostStopRendererTextureMiB": 0,
+  "abruptWriteProcessKills": 33,
+  "stagingFilesAfterRetry": 0
+}

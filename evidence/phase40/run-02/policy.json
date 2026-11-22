@@ -1,0 +1,17 @@
+{
+  "datasetRevision": "d1e554cede78d0830349e1fbfb19f7e2a011460b",
+  "datasetReleaseSha": "a1673e1ad16e2b024486539cc5230601282e935625f6cb68945c5ba621816c0c",
+  "verifiedManifestFiles": 10,
+  "rights": "ta-apache-v1",
+  "baseRevision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+  "baseLicenseSha256": "be351ebe7ac01bcdbb018639aadcfd38f136b7dc3f2a3d4d3a24db51d1b210ef",
+  "adapterSha256": [
+    "d1b3253c419b929890c10fa656d7ee521cfe60e2d2cc37730e1d5e5ad22f2a25",
+    "9974292a83fdfa3ba0df7c56fe67c512e62af071a69c7ee72e83100de0b14e4e"
+  ],
+  "verifiedConsentSuites": [
+    "test_generation_dataset",
+    "test_generation_inference"
+  ],
+  "scope": "offline development, individually consented training only; public distribution on hold"
+}

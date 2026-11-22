@@ -1,0 +1,180 @@
+{
+  "passed": true,
+  "sourceBuildVersion": "0.22.6",
+  "scope": "Development app, actual OBS browser source, official independent target after app and worker exit. Programmatic controls only.",
+  "obsVersion": "33.0.1",
+  "externalTarget": "Official Inochi Session",
+  "targetVersion": "0.8.7",
+  "rows": [
+    {
+      "route": "parts",
+      "version": 1,
+      "sameProjectReopened": true,
+      "sourceRevision": 8,
+      "savedRevision": 8,
+      "runRevision": 8,
+      "pngSha256": "6ade598ea49f779a4cbf3d82121f24cd2c28b72880a5f27663f64868cc1a7916",
+      "inpSha256": "a966ed487935cb6f4944685b7cff9dacc3677567131964efba23a29aed1feaf3",
+      "obsNeutralSha256": "ed6a97b52539a9492b590a7d5f0441281df084d5d824934f483204d91a626f18",
+      "obsPoses": [
+        "neutral",
+        "expression",
+        "motion"
+      ],
+      "obsPixelChecksPassed": true,
+      "independentTarget": {
+        "route": "parts",
+        "resultVersion": 1,
+        "sourceSha256": "a966ed487935cb6f4944685b7cff9dacc3677567131964efba23a29aed1feaf3",
+        "movedUnicodeAndSpacePath": true,
+        "externalFileUnchanged": true,
+        "appProcessExited": true,
+        "workerStopped": true,
+        "captureFrames": 74,
+        "qualityPassed": true
+      }
+    },
+    {
+      "route": "parts",
+      "version": 2,
+      "sameProjectReopened": true,
+      "sourceRevision": 9,
+      "savedRevision": 9,
+      "runRevision": 9,
+      "pngSha256": "09cc47b76a585bced1629c6e9c0cb05937515bd45d9f41f946fd24310390c03e",
+      "inpSha256": "ef0375e03d13d58ee703a99793d98bf089d73ef648c0f4de3e753cea2e0070e0",
+      "obsNeutralSha256": "772e1ea49892af1a5c61800f092f7a311e21305aeeafe17b78375eb3937a8586",
+      "obsPoses": [
+        "neutral",
+        "expression",
+        "motion"
+      ],
+      "obsPixelChecksPassed": true,
+      "independentTarget": {
+        "route": "parts",
+        "resultVersion": 2,
+        "sourceSha256": "ef0375e03d13d58ee703a99793d98bf089d73ef648c0f4de3e753cea2e0070e0",
+        "movedUnicodeAndSpacePath": true,
+        "externalFileUnchanged": true,
+        "appProcessExited": true,
+        "workerStopped": true,
+        "captureFrames": 72,
+        "qualityPassed": true
+      }
+    },
+    {
+      "route": "single-image",
+      "version": 1,
+      "sameProjectReopened": true,
+      "sourceRevision": 10,
+      "savedRevision": 10,
+      "runRevision": 10,
+      "pngSha256": "ec34d826902401b6b1bb13aa4b6f7bf551f51a248e8366a199eda3648c591fac",
+      "inpSha256": "64f7ba5a1d4550f2ffca614f2d2f7b5e78203ee2cf1f0ec8b2fc1e133ab8cc90",
+      "obsNeutralSha256": "e83f01b5d34842c8c762b8e0c68a57b4d0e9d557a298afe50de5d0b16dd0efb8",
+      "obsPoses": [
+        "neutral",
+        "expression",
+        "motion"
+      ],
+      "obsPixelChecksPassed": true,
+      "independentTarget": {
+        "route": "single-image",
+        "resultVersion": 1,
+        "sourceSha256": "64f7ba5a1d4550f2ffca614f2d2f7b5e78203ee2cf1f0ec8b2fc1e133ab8cc90",
+        "movedUnicodeAndSpacePath": true,
+        "externalFileUnchanged": true,
+        "appProcessExited": true,
+        "workerStopped": true,
+        "captureFrames": 56,
+        "qualityPassed": true
+      },
+      "neutralCapture": "single-image-v1-neutral-obs.png"
+    },
+    {
+      "route": "single-image",
+      "version": 2,
+      "sameProjectReopened": true,
+      "sourceRevision": 12,
+      "savedRevision": 12,
+      "runRevision": 12,
+      "pngSha256": "a0a2537eaa1226642a886a28cf446b89f5cad9dcd0da2fcdd0529cd0f5564a11",
+      "inpSha256": "7fdea3a6227d452a1abaaf0a529121490de3b97d5d6357bb010843a1b1dbfe64",
+      "obsNeutralSha256": "df4f96f3039f8fec90c12ed29bd213d7182e7de3e9d1619f73f3945da0647a0d",
+      "obsPoses": [
+        "neutral",
+        "expression",
+        "motion"
+      ],
+      "obsPixelChecksPassed": true,
+      "independentTarget": {
+        "route": "single-image",
+        "resultVersion": 2,
+        "sourceSha256": "7fdea3a6227d452a1abaaf0a529121490de3b97d5d6357bb010843a1b1dbfe64",
+        "movedUnicodeAndSpacePath": true,
+        "externalFileUnchanged": true,
+        "appProcessExited": true,
+        "workerStopped": true,
+        "captureFrames": 56,
+        "qualityPassed": true
+      },
+      "neutralCapture": "single-image-v2-neutral-obs.png"
+    },
+    {
+      "route": "split-image",
+      "version": 1,
+      "sameProjectReopened": true,
+      "sourceRevision": 11,
+      "savedRevision": 11,
+      "runRevision": 11,
+      "pngSha256": "4e827b84da6ce94f12f37aa0c58489cd77fccfa91cbb5dcb4ccfb503f2fba427",
+      "inpSha256": "50197a2115cac018f13b064663a1f0e21338ddfec3e3b010af6638673b51e508",
+      "obsNeutralSha256": "c6581b67a6a86a4979e63f8a4e3a4790fde43953a89a485c141819e685d93078",
+      "obsPoses": [
+        "neutral",
+        "expression",
+        "motion"
+      ],
+      "obsPixelChecksPassed": true,
+      "independentTarget": {
+        "route": "split-image",
+        "resultVersion": 1,
+        "sourceSha256": "50197a2115cac018f13b064663a1f0e21338ddfec3e3b010af6638673b51e508",
+        "movedUnicodeAndSpacePath": true,
+        "externalFileUnchanged": true,
+        "appProcessExited": true,
+        "workerStopped": true,
+        "captureFrames": 50,
+        "qualityPassed": true
+      }
+    },
+    {
+      "route": "split-image",
+      "version": 2,
+      "sameProjectReopened": true,
+      "sourceRevision": 15,
+      "savedRevision": 15,
+      "runRevision": 15,
+      "pngSha256": "297313b6eec08511b432da9679eb571d56bdd48c9f2e9c093b465800d69c76e5",
+      "inpSha256": "526518bbbffb9bc6db056445686975c1a20efaafbc942734624d6d6684bd7c6f",
+      "obsNeutralSha256": "921c79b1db5514f1e5c45c4aee75f252f7cd5183c229f8ec7c7827b1a6be7f4e",
+      "obsPoses": [
+        "neutral",
+        "expression",
+        "motion"
+      ],
+      "obsPixelChecksPassed": true,
+      "independentTarget": {
+        "route": "split-image",
+        "resultVersion": 2,
+        "sourceSha256": "526518bbbffb9bc6db056445686975c1a20efaafbc942734624d6d6684bd7c6f",
+        "movedUnicodeAndSpacePath": true,
+        "externalFileUnchanged": true,
+        "appProcessExited": true,
+        "workerStopped": true,
+        "captureFrames": 51,
+        "qualityPassed": true
+      }
+    }
+  ]
+}

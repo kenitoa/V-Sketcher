@@ -1,0 +1,29 @@
+{
+  "version": "phase37-v1",
+  "date": "2026-11-20",
+  "rights": "ta-apache-v1",
+  "sourceRevision": "d1e554cede78d0830349e1fbfb19f7e2a011460b",
+  "metadataSha256": "9754026096e1183d62082031d5fc377acc2a49cc0ce7cd31e5dbf5cd466445c9",
+  "frameZeroBased": 3,
+  "preprocess": "rgb-square512-metadata-pad-v1",
+  "annotation": "ko-en-appearance-v1",
+  "splitSeed": 3702,
+  "intake": 750,
+  "splits": {
+    "train": 60,
+    "validation": 20,
+    "final": 40
+  },
+  "files": {
+    "assets.jsonl": "b84db2bf499cf93fa2109f1e27fd3a61b426b6bed20184e9a4153c0e24b5a57d",
+    "intake.csv": "1e8556549d44beff4028d86563cebc01310a2241aea1a635ee9527c90465dab3",
+    "evaluation.json": "47ba3b8bdb87e7d4434b85f7937c028cf05d5229499b8a23110ea18e7eba961c",
+    "vocabulary.json": "becca0327cf0ab8b628e407d4b8e7b85a300169589f84c90384f37d529fa5113",
+    "distribution.json": "0647da46f4c994ec019013a1d4b3fdc51fee547f0c721a349fce916334a5a40c",
+    "rubric.md": "4f45ff4f5ea41ad4ad90836bb822b694d85aad86da1f90163240342f5ab723a8",
+    "NOTICE.md": "defb1504c9f09c378ea3499f4af8f1bfffe1b7b7f10d33ea62a3011a28dca43e",
+    "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "upstream-README.md": "f9bca11f07e9fdda53b3d242c13c49841dfe080ddd294f8b8b0b50a466fbb1fc",
+    "upstream-ATTRIBUTION.md": "21219cf1d974f9307083b58a92f59c20ad7c84c56567f1fbe50d224d03a54d98"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "scope": "two fresh-profile settings checks plus full native portable regression and same-profile reopening",
+  "appVersion": "0.23.1",
+  "zip": {
+    "file": "out/make/zip/win32/x64/2DSketcher-win32-x64-0.23.1.zip",
+    "sha256": "d62245c4d1eace8b5245763c151a73517ecb2f8bdfda04e472804179052b6a5f"
+  },
+  "m0": "HOLD",
+  "signed": false,
+  "published": false,
+  "settingsAudit": "evidence/candidates/0.23.1/settings-1795132052247/package-audit.json",
+  "fullPortableRegression": true,
+  "archiveUnchanged": true,
+  "cleanWindowsVerified": false,
+  "updateVerified": false,
+  "powerShellInvoked": false,
+  "securityBypasses": 0,
+  "nativeProbe": {
+    "file": "evidence/candidates/0.23.1/native-probe.json",
+    "sha256": "97533a4a62da9b16aa039f9b86a85122254d7a64109d3f7f66c62a2ff3ef647a"
+  }
+}

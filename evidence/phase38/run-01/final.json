@@ -1,0 +1,112 @@
+{
+  "final-base": {
+    "inference": {
+      "adapterSha": null,
+      "baseRevision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+      "codeSha": "d182664f392dd934c595678f31adacaf32b57670b0cd627c036dd3aed87494dd",
+      "dataset": "a1673e1ad16e2b024486539cc5230601282e935625f6cb68945c5ba621816c0c",
+      "firstIncludingLoadSeconds": 14.726,
+      "guidance": 7.5,
+      "loadSeconds": 6.926,
+      "peakCudaAllocatedBytes": 3439692800,
+      "peakCudaReservedBytes": 4037017600,
+      "peakProcessRssBytes": 2531454976,
+      "promptProfile": "portrait",
+      "requests": 100,
+      "rowsSha": "538218c4626895b3879241b772fd4fb27f482ac12948dfef74d286041579f8f7",
+      "scheduler": "DDIM",
+      "split": "final",
+      "steps": 20,
+      "warmP95Seconds": 5.413
+    },
+    "status": {
+      "generated": 90,
+      "safety-filtered": 10
+    },
+    "exactTrainCopies": 0,
+    "minTrainingDistance": 14,
+    "rawAnalysis": {
+      "failed": 13,
+      "safety-filtered": 3,
+      "ready": 3,
+      "partial": 1
+    },
+    "editor": {
+      "cases": 20,
+      "reopened": 16,
+      "allFiveControlsTenCyclesWithinLimits": 13,
+      "prepMedianSecondsAmongCompleted": 12.394199999928475,
+      "prepActionsAmongCompleted": [
+        5,
+        6
+      ],
+      "savedInp": 13,
+      "obsSourceVisibleWithClearMargin": 16,
+      "obsOpaqueRectangles": 16,
+      "nativeMatched": 12,
+      "errors": {
+        "E_INPUT_STRUCTURE_FACE": 1,
+        "E_PREFLIGHT": 3
+      },
+      "obsErrors": {}
+    },
+    "nativeRuntime": {
+      "version": "0.8.7",
+      "exeSha": "5c905b9d9b38118b5699ed414fc1bc2848b87ad0e24858e45ad5759d4c64c17e"
+    }
+  },
+  "final-adapter": {
+    "inference": {
+      "adapterSha": "d1b3253c419b929890c10fa656d7ee521cfe60e2d2cc37730e1d5e5ad22f2a25",
+      "baseRevision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+      "codeSha": "d182664f392dd934c595678f31adacaf32b57670b0cd627c036dd3aed87494dd",
+      "dataset": "a1673e1ad16e2b024486539cc5230601282e935625f6cb68945c5ba621816c0c",
+      "firstIncludingLoadSeconds": 13.522,
+      "guidance": 7.5,
+      "loadSeconds": 7.254,
+      "peakCudaAllocatedBytes": 3441287168,
+      "peakCudaReservedBytes": 4037017600,
+      "peakProcessRssBytes": 2540068864,
+      "promptProfile": "portrait",
+      "requests": 100,
+      "rowsSha": "7aef52deafb069fb3a29688e9c34a265821af379e29e63db4a8f404f59db6a93",
+      "scheduler": "DDIM",
+      "split": "final",
+      "steps": 20,
+      "warmP95Seconds": 5.8727
+    },
+    "status": {
+      "generated": 87,
+      "safety-filtered": 13
+    },
+    "exactTrainCopies": 0,
+    "minTrainingDistance": 14,
+    "rawAnalysis": {
+      "failed": 18,
+      "ready": 2
+    },
+    "editor": {
+      "cases": 20,
+      "reopened": 19,
+      "allFiveControlsTenCyclesWithinLimits": 17,
+      "prepMedianSecondsAmongCompleted": 12.579599999904632,
+      "prepActionsAmongCompleted": [
+        5,
+        6
+      ],
+      "savedInp": 17,
+      "obsSourceVisibleWithClearMargin": 19,
+      "obsOpaqueRectangles": 19,
+      "nativeMatched": 17,
+      "errors": {
+        "E_INPUT_STRUCTURE_FACE": 1,
+        "E_PREFLIGHT": 2
+      },
+      "obsErrors": {}
+    },
+    "nativeRuntime": {
+      "version": "0.8.7",
+      "exeSha": "5c905b9d9b38118b5699ed414fc1bc2848b87ad0e24858e45ad5759d4c64c17e"
+    }
+  }
+}

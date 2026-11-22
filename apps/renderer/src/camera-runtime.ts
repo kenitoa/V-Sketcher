@@ -11,7 +11,10 @@ import {
   type Box,
   type Face,
 } from '../../../packages/tracking';
-export class CameraRuntime {
+type CameraSink = Pick<MotionPlayer, 'cameraLive' | 'synthetic' | 'feedCamera'> & {
+  controls: Pick<MotionPlayer['controls'], 'clearInput' | 'recoveryEnabled'>;
+};
+export class CameraRuntime<T extends CameraSink = MotionPlayer> {
   owner: string | null = null;
   private closing: Promise<unknown> = Promise.resolve();
   private listeners = new Set<() => void>();
@@ -47,16 +50,22 @@ export class CameraRuntime {
   reviewPrompt = '';
   reviewCanStart = false;
   reviewStartRequested = false;
-  private readCheckDeferred = false;
   private generation = 0;
   private stream: MediaStream | null = null;
-  private timer: ReturnType<typeof setTimeout> | null = null;
-  private lastVideoTime = -1;
+  private frameCallback: number | null = null;
+  private readTimer: ReturnType<typeof setTimeout> | null = null;
   private sequence = 0;
   private project: Project | null = null;
-  private busy = false;
   private settingsKey = '';
-  constructor(readonly player: MotionPlayer) {
+  constructor(
+    readonly player: T,
+    private readonly mapShell?: (
+      mapper: TrackingMapper,
+      face: Face,
+      profile: Calibration | null,
+      time: number,
+    ) => Map<string, number>,
+  ) {
     this.video.muted = true;
     this.video.playsInline = true;
     this.video.autoplay = true;
@@ -160,47 +169,46 @@ export class CameraRuntime {
       const data = new TextEncoder().encode(
         'tracking-1|' + (s.deviceId ?? deviceId) + '|' + this.resolution,
       );
-      this.profileKey = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data)))
+      const profileKey = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data)))
         .map((v) => v.toString(16).padStart(2, '0'))
         .join('');
+      if (generation !== this.generation) return;
       const profiles = await window.studio.tracking.profiles();
       if (generation !== this.generation) return;
+      this.profileKey = profileKey;
       if (!profiles.ok) this.errorCode = 'E_TRACKING_CALIBRATION';
-      this.profile = profiles.profiles.find((p) => p.profileKey === this.profileKey) ?? null;
+      this.profile = profiles.profiles.find((p) => p.profileKey === profileKey) ?? null;
       track.onended = () => {
-        if (generation === this.generation) {
-          this.stop();
-          this.state = 'failed';
-          this.errorCode = 'E_CAMERA_READ';
-          this.notify();
-        }
+        if (generation === this.generation) this.fail('E_CAMERA_READ');
       };
-      this.lastVideoTime = -1;
-      this.readCheckDeferred = false;
       this.state = 'open';
       this.player.controls.recoveryEnabled = true;
       this.player.cameraLive = true;
       this.player.synthetic.camera = false;
       this.lastFrame = performance.now();
       this.notify();
-      this.loop(generation);
+      this.waitForFrame(generation);
     } catch (error) {
       stream?.getTracks().forEach((t) => t.stop());
       if (generation !== this.generation) return;
-      this.stop();
-      this.state = 'failed';
-      this.errorCode =
+      this.fail(
         error instanceof Error &&
         ['E_TRACKING_WORKER', 'E_TRACKING_TIMEOUT', 'E_CAMERA_PERMISSION'].includes(error.message)
           ? error.message
-          : cameraError(error instanceof DOMException ? error.name : 'unknown');
-      this.notify();
+          : cameraError(error instanceof DOMException ? error.name : 'unknown'),
+      );
     }
+  }
+  private fail(code: string): void {
+    this.stop();
+    this.state = 'failed';
+    this.errorCode = code;
   }
   stop(): void {
     ++this.generation;
-    if (this.timer) clearTimeout(this.timer);
-    this.timer = null;
+    if (this.frameCallback !== null) this.video.cancelVideoFrameCallback(this.frameCallback);
+    this.frameCallback = null;
+    this.clearReadTimer();
     this.stream?.getTracks().forEach((t) => {
       t.onended = null;
       t.stop();
@@ -219,7 +227,6 @@ export class CameraRuntime {
     this.selected = null;
     this.target.reset();
     this.state = 'idle';
-    this.busy = false;
     this.notify();
     this.closing = Promise.allSettled([this.closing, window.studio.tracking.end(this.owner)]).then(
       () => undefined,
@@ -250,50 +257,51 @@ export class CameraRuntime {
     this.errorCode = null;
     return true;
   }
-  private loop(generation: number): void {
-    if (generation !== this.generation || this.state !== 'open') return;
-    const scheduled = performance.now();
-    this.timer = setTimeout(() => void this.capture(generation, scheduled), 50);
+  private clearReadTimer(): void {
+    if (this.readTimer !== null) clearTimeout(this.readTimer);
+    this.readTimer = null;
   }
-  private async capture(generation: number, scheduled: number): Promise<void> {
-    if (generation !== this.generation || this.busy) return;
-    this.busy = true;
-    try {
-      if (
-        this.video.readyState < 2 ||
-        this.video.videoWidth === 0 ||
-        this.video.currentTime <= this.lastVideoTime
-      ) {
-        if (performance.now() - this.lastFrame > 3000) {
-          if (performance.now() - scheduled >= 500 && !this.readCheckDeferred) {
-            this.readCheckDeferred = true;
-            return;
-          }
-          this.stop();
-          this.state = 'failed';
-          this.errorCode = 'E_CAMERA_READ';
-          this.notify();
-        }
+  private watchForFrame(generation: number, waitMs: number, allowGrace: boolean): void {
+    const deadline = performance.now() + waitMs;
+    this.readTimer = setTimeout(() => {
+      if (generation !== this.generation) return;
+      // An overloaded renderer may deliver this timer before an already available video frame.
+      if (allowGrace && performance.now() - deadline >= 500) {
+        this.watchForFrame(generation, 250, false);
         return;
       }
-      this.readCheckDeferred = false;
-      this.lastVideoTime = this.video.currentTime;
-      const width = Math.min(640, this.video.videoWidth),
-        ratio = Math.min(width / this.video.videoWidth, 480 / this.video.videoHeight);
+      this.fail('E_CAMERA_READ');
+    }, waitMs);
+  }
+  private waitForFrame(generation: number): void {
+    if (generation !== this.generation || this.state !== 'open') return;
+    this.frameCallback = this.video.requestVideoFrameCallback((now) => {
+      if (generation !== this.generation) return;
+      this.frameCallback = null;
+      this.clearReadTimer();
+      void this.capture(generation, now);
+    });
+    this.watchForFrame(generation, 3000, true);
+  }
+  private async capture(generation: number, captured: number): Promise<void> {
+    try {
+      const { videoWidth, videoHeight } = this.video;
+      if (videoWidth === 0 || videoHeight === 0) return;
+      const ratio = Math.min(1, 640 / videoWidth, 480 / videoHeight);
       const canvas = this.previewCanvas;
-      canvas.width = Math.round(this.video.videoWidth * ratio);
-      canvas.height = Math.round(this.video.videoHeight * ratio);
+      const captureWidth = Math.round(videoWidth * ratio);
+      const captureHeight = Math.round(videoHeight * ratio);
+      if (canvas.width !== captureWidth) canvas.width = captureWidth;
+      if (canvas.height !== captureHeight) canvas.height = captureHeight;
       canvas
-        .getContext('2d', { alpha: false, willReadFrequently: true, colorSpace: 'srgb' })!
+        .getContext('2d', { alpha: false, colorSpace: 'srgb' })!
         .drawImage(this.video, 0, 0, canvas.width, canvas.height);
-      const captured = performance.now();
       const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/jpeg', 0.65));
+      if (generation !== this.generation) return;
       if (!blob) throw new Error('E_TRACKING_RESULT');
-      const reply = await window.studio.tracking.frame(
-        ++this.sequence,
-        new Uint8Array(await blob.arrayBuffer()),
-        this.owner,
-      );
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      if (generation !== this.generation) return;
+      const reply = await window.studio.tracking.frame(++this.sequence, bytes, this.owner);
       if (generation !== this.generation) return;
       if (captured < this.mappingSince) {
         this.stale++;
@@ -311,22 +319,18 @@ export class CameraRuntime {
         captured,
         this.profileKey,
       );
-      if (this.selected && this.project) {
-        const values = this.mapper.map(this.project, this.selected.values, this.profile, captured);
+      if (this.selected && (this.project || this.mapShell)) {
+        const values = this.mapShell
+          ? this.mapShell(this.mapper, this.selected, this.profile, captured)
+          : this.mapper.map(this.project!, this.selected.values, this.profile, captured);
         if (performance.now() - captured <= 300) this.player.feedCamera(values, captured);
         else this.stale++;
       }
       this.errorCode = null;
     } catch {
-      if (generation === this.generation) {
-        this.stop();
-        this.state = 'failed';
-        this.errorCode = 'E_TRACKING_RESULT';
-        this.notify();
-      }
+      if (generation === this.generation) this.fail('E_TRACKING_RESULT');
     } finally {
-      this.busy = false;
-      if (generation === this.generation) this.loop(generation);
+      this.waitForFrame(generation);
     }
   }
 }

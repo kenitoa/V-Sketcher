@@ -8,6 +8,28 @@ import type {
 contextBridge.exposeInMainWorld(
   'studio',
   Object.freeze({
+    generation: Object.freeze({
+      rights: (action:string,args?:unknown)=>ipcRenderer.invoke('generation:rights',action,args),
+      view: () => ipcRenderer.invoke('generation:local','view').then(r=>r.view),
+      action: (action:string,args?:unknown) => ipcRenderer.invoke('generation:local',action,args),
+    }),
+    derived: Object.freeze({
+      activate: (id: string, revision: number, owner: string, base: string | null) =>
+        ipcRenderer.invoke('derived:activate', id, revision, owner, base),
+      externalCheck:(id:string,revision:number)=>ipcRenderer.invoke('derived:external-check',id,revision),
+      exportGlb:(id:string,revision:number,job:string)=>ipcRenderer.invoke('derived:export-glb',id,revision,job),
+      cancelGlb:(job:string)=>ipcRenderer.invoke('derived:cancel-glb',job),
+      confirmGlb:(id:string,revision:number)=>ipcRenderer.invoke('derived:confirm-glb',id,revision),
+      stopRun: (owner: string) => ipcRenderer.invoke('derived:stop-run', owner),
+      list: () => ipcRenderer.invoke('derived:list'),
+      load: (id: string) => ipcRenderer.invoke('derived:load', id),
+      create: (name: string, source: unknown, png: Uint8Array) =>
+        ipcRenderer.invoke('derived:create', name, source, png),
+      update: (id: string, revision: number, change: unknown) =>
+        ipcRenderer.invoke('derived:update', id, revision, change),
+      save: (id: string, revision: number) => ipcRenderer.invoke('derived:save', id, revision),
+      open: () => ipcRenderer.invoke('derived:open'),
+    }),
     image: Object.freeze({
       prepare: (v: unknown) => ipcRenderer.invoke('image-export:prepare', v),
       save: (id: string) => ipcRenderer.invoke('image-export:save', id),

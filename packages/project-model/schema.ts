@@ -59,6 +59,21 @@ const asset = object({
     status: choice('verified', 'unverified'),
   }),
 });
+const digest = { type: 'string', pattern: '^[a-f0-9]{64}$' };
+const generation = object({
+  candidateId: id, requestId: id, previousRequestId: nullable(id), seed: integer(4294967295),
+  prompt: string(200), conditioning: string(600), model: string(64), baseRevision: {...string(40), pattern:'^[a-f0-9]{40}$'},
+  adapterSha: digest, pngSha: digest, createdAt: string(32), adoptedRevision: integer(), edits: array(object({revision: integer(), action:string(120)}), 64),
+});
+// Earlier 1.10 receipts identify this fixed recipe by model version alone.
+(generation.properties as Record<string, Schema>).recipe = object({
+  promptVersion: choice('ko-appearance-v1'),
+  sampler: choice('DDIM'),
+  steps: { const: 20 },
+  guidance: { const: 7.5 },
+  resolution: { const: 512 },
+});
+(asset.properties as Record<string, Schema>).generation = generation;
 const part = object({
   id,
   displayName: string(),
@@ -168,10 +183,10 @@ const motion = object({
 });
 export const PROJECT_SCHEMA = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
-  $id: 'https://2dsketcher.local/schema/project-1.9',
+  $id: 'https://2dsketcher.local/schema/project-1.10',
   ...object({
     projectId: id,
-    schemaVersion: object({ major: { const: 1 }, minor: { enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] } }),
+    schemaVersion: object({ major: { const: 1 }, minor: { enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] } }),
     displayName: string(),
     sourceType: choice('parts', 'single-image', 'split-image'),
     createdAt: { ...string(24), pattern: '^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$' },

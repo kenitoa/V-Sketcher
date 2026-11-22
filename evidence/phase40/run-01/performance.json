@@ -1,0 +1,83 @@
+{
+  "model": "sd14-portrait-r4-v1",
+  "seeds": [
+    38011,
+    38012
+  ],
+  "runs": [
+    {
+      "candidates": [
+        {
+          "seconds": 22.4,
+          "pngSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2"
+        },
+        {
+          "seconds": 26.59,
+          "pngSha": "e3eff5ac8dd0c38c05f6954e648dd1876338e2600ad9ec0d7c73b27de98d38a8"
+        }
+      ],
+      "processTreePeakMiB": 2364.1
+    },
+    {
+      "candidates": [
+        {
+          "seconds": 20.88,
+          "pngSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2"
+        },
+        {
+          "seconds": 24.96,
+          "pngSha": "e3eff5ac8dd0c38c05f6954e648dd1876338e2600ad9ec0d7c73b27de98d38a8"
+        }
+      ],
+      "processTreePeakMiB": 2400.6
+    },
+    {
+      "candidates": [
+        {
+          "seconds": 23.5,
+          "pngSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2"
+        },
+        {
+          "seconds": 27.73,
+          "pngSha": "e3eff5ac8dd0c38c05f6954e648dd1876338e2600ad9ec0d7c73b27de98d38a8"
+        }
+      ],
+      "processTreePeakMiB": 2250.8
+    },
+    {
+      "candidates": [
+        {
+          "seconds": 22.09,
+          "pngSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2"
+        },
+        {
+          "seconds": 26.25,
+          "pngSha": "e3eff5ac8dd0c38c05f6954e648dd1876338e2600ad9ec0d7c73b27de98d38a8"
+        }
+      ],
+      "processTreePeakMiB": 2258.1
+    },
+    {
+      "candidates": [
+        {
+          "seconds": 24.2,
+          "pngSha": "b860941eb4b9319e4d10fe42dc0d80b511000e55de9f13e9cb8e284818a797f2"
+        },
+        {
+          "seconds": 28.48,
+          "pngSha": "e3eff5ac8dd0c38c05f6954e648dd1876338e2600ad9ec0d7c73b27de98d38a8"
+        }
+      ],
+      "processTreePeakMiB": 2352.5
+    }
+  ],
+  "coldFirstP95Seconds": 24.2,
+  "coldPairP95Seconds": 28.48,
+  "peakGpuTotalUsedMiB": 3977.0,
+  "peakProcessTreeMiB": 2400.6,
+  "gpuPowerSamples": 223,
+  "gpuSensorWh": 0.668,
+  "externalServiceCostKRW": 0,
+  "wallMeterKWh": null,
+  "tariffKRWPerKWh": null
+}

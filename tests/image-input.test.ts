@@ -14,7 +14,7 @@ import {
   type Probe,
 } from '../packages/image-input/types';
 import { parseSessionCommand } from '../packages/project-session/contracts';
-import { sha256 } from '../packages/project-storage/archive';
+import { readBundle, sha256 } from '../packages/project-storage/archive';
 import { transform } from '../packages/coordinates';
 const pause = () => new Promise((r) => setTimeout(r, 15));
 const until = async (condition: () => boolean): Promise<void> => {
@@ -287,4 +287,54 @@ test('T102/T120: forged selection/IPC fields and invalid persisted references ca
   p.inputPreparation!.selectedAssetId = 'missing';
   assert.ok(validateProject(p).length);
   await s.shutdown();
+});
+
+test('generated input upgrades the transaction atomically and preserves source identity through undo, redo, and recovery', async () => {
+  const { s, bytes, dir } = await setup();
+  try {
+    const project = s.view().project!;
+    const sha = sha256(bytes);
+    s.importGenerated(project.projectId, project.revision, bytes, {
+      prompt: '검은 머리',
+      conditioning: 'black hair',
+      seed: 123,
+      model: 'fixture-model',
+      requestId: 'request',
+      previousRequestId: null,
+      candidateId: 'candidate',
+      baseRevision: 'a'.repeat(40),
+      adapterSha: 'b'.repeat(64),
+      pngSha: sha,
+      createdAt: new Date().toISOString(),
+      adoptedRevision: 0,
+    });
+    await until(() => !s.view().input!.busy);
+    await apply(s);
+    const source = () =>
+      s.view().project!.assets.find((a) => a.id === s.view().project!.inputAssetIds[0]);
+    assert.equal(source()?.generation?.pngSha, sha);
+    assert.equal(s.view().project!.schemaVersion.minor, 10);
+    await s.dispatch({ type: 'undo' });
+    assert.equal(source(), undefined);
+    await s.dispatch({ type: 'redo' });
+    assert.equal(source()?.generation?.candidateId, 'candidate');
+    const receipt = source()!.generation;
+    await s.autosaveDue(true);
+    const record = s.view().recoveries.find((r) => r.pending);
+    assert.ok(record);
+    await s.dispatch({ type: 'undo' });
+    assert.equal(source(), undefined);
+    const preview = await s.dispatch({ type: 'preview-recovery', id: record.id });
+    assert.equal(preview.preview?.recovered.revision, record.revision);
+    await s.dispatch({ type: 'recover', id: record.id });
+    assert.deepEqual(source()?.generation, receipt);
+    await s.save(false);
+    const bundle = await readBundle(join(dir, 'saved.2dsketch'), false);
+    assert.equal(bundle.project?.schemaVersion.minor, 10);
+    const restored = bundle.project?.assets.find((a) => a.id === source()?.id);
+    assert.deepEqual(restored?.generation, receipt);
+    assert.ok([...bundle.resources.values()].some((resource) => sha256(resource) === sha));
+  } finally {
+    await s.shutdown();
+  }
 });

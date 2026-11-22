@@ -1,0 +1,31 @@
+{
+  "previousWriter": "0.23.1",
+  "sourceSha": "955e597230d4cdd15cd64c09ecf8f48686bbd5702f32e429109d581d68d6f442",
+  "oldFileSha": "478c6223df0ccf171e59887aaa39c1d5c922b14d738b490b4285fc8edcf1f74d",
+  "originalPreserved": true,
+  "oldRevision": 2,
+  "recoveredRevision": 3,
+  "resavedRevision": 4,
+  "firstExport": {
+    "projectId": "c366a6ad-cc64-4664-bbb8-1f200c420c7b",
+    "revision": 4,
+    "profile": "Blender 4.5.3 · GLB 2.0",
+    "sha256": "a88ecd254dcec3591526374cbc56857762f9ea914d3768594149c6bc21784389",
+    "bytes": 3190508
+  },
+  "secondExport": {
+    "projectId": "c366a6ad-cc64-4664-bbb8-1f200c420c7b",
+    "revision": 5,
+    "profile": "Blender 4.5.3 · GLB 2.0",
+    "sha256": "56fee5a85bef1543e02d6c512c6fc2665b009e2416221e5d8cf798995e142242",
+    "bytes": 3190516
+  },
+  "gpuHandoff": {
+    "from": "render",
+    "staleRequestPreservedWorker": true,
+    "workerClosedBefore3D": true,
+    "milliseconds": 402,
+    "rejectedDuring3D": true,
+    "restartedAfterStop": true
+  }
+}

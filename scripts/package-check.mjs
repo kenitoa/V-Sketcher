@@ -7,9 +7,15 @@ import { createHash } from 'node:crypto';
 import { listPackage, extractFile } from '@electron/asar';
 import { packageTestPath, root } from './common.mjs';
 
-const source = resolve(root, 'out/2DSketcher-win32-x64');
-const target = packageTestPath();
-mkdirSync(target, { recursive: true });
+const bundleArg = process.argv.find((arg) => arg.startsWith('--bundle-dir='));
+const source = resolve(
+  root,
+  bundleArg?.slice('--bundle-dir='.length) ?? 'out/2DSketcher-win32-x64',
+);
+const workArg = process.argv.find((arg) => arg.startsWith('--work-dir='));
+// A supervising trial can own the scratch directory if this process times out.
+const target = workArg ? resolve(workArg.slice('--work-dir='.length)) : packageTestPath();
+mkdirSync(target, { recursive: !workArg });
 const bundle = join(target, '2DSketcher');
 cpSync(source, bundle, { recursive: true, errorOnExist: true, force: false });
 const evidenceArgument = process.argv
@@ -20,7 +26,7 @@ mkdirSync(evidence, { recursive: true });
 const archive = join(bundle, 'resources/app.asar');
 const entries = listPackage(archive).map((path) => path.replaceAll('\\', '/'));
 const forbidden =
-  /(^|\/)(experiments|tests|\.git|\.venv-product|\.local|scripts|worker\/main\.py|electron-forge|typescript|vite)(\/|$)/;
+  /(^|\/)(experiments|tests|\.git|\.venv-product|\.local|scripts|node_modules\/\.bin|worker\/main\.py|electron-forge|typescript|vite)(\/|$)/;
 assert.ok(
   !entries.some((path) => forbidden.test(path)),
   'Development content entered application archive',
@@ -169,6 +175,11 @@ for (const attempt of [1, 2]) {
     join(evidence, `packaged-run-${attempt}.json`),
     JSON.stringify(report, null, 2) + '\n',
   );
+  if (result.status !== 0) {
+    for (const code of [report.code, report.detail]) {
+      if (typeof code === 'string' && /^E_[A-Z0-9_]+$/.test(code)) console.error(code);
+    }
+  }
   assert.equal(result.status, 0);
   assert.equal(report.passed, true);
   assert.equal(report.packaged, true);

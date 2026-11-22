@@ -3,7 +3,7 @@ export * from './validation';
 export { PROJECT_SCHEMA, MACHINE_SCHEMA } from './schema';
 import { assertProject, assertMachineSettings } from './validation';
 import type { Project, SourceType, MachineSettings } from './types';
-export const SCHEMA_VERSION = { major: 1, minor: 9 } as const;
+export const SCHEMA_VERSION = { major: 1, minor: 10 } as const;
 const MAX_DOCUMENT_BYTES = 16 * 1024 * 1024;
 export function createProject(
   displayName: string,
@@ -14,7 +14,7 @@ export function createProject(
   const timestamp = now.toISOString();
   const project: Project = {
     projectId: id,
-    schemaVersion: { ...SCHEMA_VERSION },
+    schemaVersion: { major: 1, minor: 9 }, // Upgrade on use of generation provenance.
     displayName: displayName.trim(),
     sourceType,
     createdAt: timestamp,

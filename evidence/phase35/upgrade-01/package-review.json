@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "appVersion": "0.26.0",
+  "oldVersion": "0.25.0",
+  "realZipExtraction": true,
+  "sideBySideUpdate": true,
+  "packagedGlb": {
+    "target": "Blender 4.5.3",
+    "sha256": "e3230f9175cea2c94208fb4a0622623781665eec51d01d218df750008f8ff739",
+    "passed": true,
+    "meshVertices": 6163,
+    "bones": [
+      "Body",
+      "Neck"
+    ],
+    "actions": [
+      "Head turn",
+      "윙크"
+    ],
+    "packedImages": 1,
+    "actionPlaybackDisplacements": {
+      "Head turn": 0.16073696315288544,
+      "윙크": 0.019363045692443848
+    },
+    "stepsPerControl": 20,
+    "eachStepChangedVertices": true,
+    "minimumDisplacement": {
+      "blinkLeft": 0.0009681582450866699,
+      "blinkRight": 0.0009681582450866699,
+      "aa": 0.0015392601490020752,
+      "Neck": 0.013292931951582432
+    },
+    "rearPixelSha256": "e5bb904f0b19fb91013099d2fa554591b8fa62ad6a0141bbf2f43619fb4b2af5",
+    "frontVisiblePixels": 10181,
+    "frontRearChangedPixels": 10922,
+    "frontPoseChangedPixels": 4334,
+    "returnedToNeutral": true
+  },
+  "oldBundleUnchanged": true,
+  "userProjectPreserved": true,
+  "userAssetPreserved": true,
+  "oldReleaseProjectOpenedByNewRelease": true,
+  "editedCopySavedAndReopened": true,
+  "removalRefusesAddedAsset": true,
+  "bothAppFoldersRemovedWithoutRecursiveDelete": true,
+  "sharedProfilePreserved": true,
+  "developerToolsOnPath": false,
+  "frozenWorker": true,
+  "cleanWindowsOS": false,
+  "crossVersionProjectMigration": true,
+  "previousVersionWasNotRerun": false,
+  "packagedRuns": [
+    {
+      "label": "before",
+      "passed": true,
+      "windowSize": [
+        1380,
+        900
+      ]
+    },
+    {
+      "label": "after",
+      "passed": true,
+      "windowSize": [
+        1380,
+        900
+      ]
+    },
+    {
+      "label": "repeat",
+      "passed": true,
+      "windowSize": [
+        1080,
+        720
+      ]
+    }
+  ],
+  "publicDistributionApproved": false,
+  "limitedTrialDistributed": false,
+  "m0": "HOLD"
+}

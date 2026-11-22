@@ -48,7 +48,44 @@ class StructureTests(unittest.TestCase):
                 ] = True
             base = np.array(Image.open(target / 'structure-base.png'))
             self.assertTrue(np.array_equal(base[~mask], before[~mask]))
-            self.assertTrue(np.all(base[mask, 3] == 0))
+            for item in r['regions']:
+                rect = item['rect']
+                y, x, w = rect['y'], rect['x'], rect['width']
+                # Moving or sampling a patch independently cannot expose a rectangular
+                # cutout at its outer edge. The source plate carries these pixels.
+                np.testing.assert_array_equal(base[y, x : x + w], before[y, x : x + w])
+                with Image.open(target / f'structure-{item["key"]}-open.png') as texture:
+                    patch_alpha = np.asarray(texture)[:, :, 3]
+                    self.assertFalse(patch_alpha[[0, -1]].any())
+                    self.assertFalse(patch_alpha[:, [0, -1]].any())
+
+    def test_translucent_alpha_round_trips_across_the_feather_in_both_states(self):
+        region = self.report['regions'][0]
+        x, y = region['rect']['x'], region['rect']['y']
+        row = region['rect']['height'] // 2
+        source = self.image.copy()
+        for offset, alpha in enumerate((0, 1, 127, 254, 255)):
+            source.putpixel((x + offset, y + row), (100, 80, 60, alpha))
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            build(source, self.report, target, 'estimated')
+            with Image.open(target / 'structure-base.png') as base:
+                for state in ('open', 'closed'):
+                    with Image.open(target / f'structure-{region["key"]}-{state}.png') as patch:
+                        composed = base.copy()
+                        composed.alpha_composite(patch, (x, y))
+                        for offset in range(5):
+                            at = (x + offset, y + row)
+                            self.assertEqual(composed.getpixel(at)[3], source.getpixel(at)[3])
+
+    def test_legacy_partial_correction_keeps_unselected_patch_ownership(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            build(self.image, self.report, target, 'estimated', ['mouth'], legacy_patch_alpha=True)
+            with Image.open(target / 'structure-base.png') as base:
+                for region in self.report['regions']:
+                    rect = region['rect']
+                    self.assertEqual(base.getpixel((rect['x'], rect['y']))[3], 0)
 
     def test_estimated_states_change_only_declared_regions(self):
         with tempfile.TemporaryDirectory() as tmp:

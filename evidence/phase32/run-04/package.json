@@ -1,0 +1,20 @@
+{
+  "appVersion": "0.23.1",
+  "zip": {
+    "file": "out/make/zip/win32/x64/2DSketcher-win32-x64-0.23.1.zip",
+    "sha256": "d62245c4d1eace8b5245763c151a73517ecb2f8bdfda04e472804179052b6a5f"
+  },
+  "zipBytes": 308893999,
+  "previousFrozenZipVerified": "0.22.6",
+  "archiveMatchesLocalPackage": true,
+  "derivedRendererAndHostMatchVerifiedBuild": true,
+  "userGuideAndReleaseNotesCheckedInsideZip": true,
+  "requiredTests": {
+    "node": 345,
+    "tooling": 18,
+    "python": 64,
+    "passed": 427
+  },
+  "m0": "HOLD",
+  "publicDistribution": false
+}

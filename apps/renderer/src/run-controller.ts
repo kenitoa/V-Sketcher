@@ -590,7 +590,7 @@ export class RunRuntime {
     }
     if (this.active) {
       const p = this.player.frame(now).parameters;
-      this.surface.draw(p, this.hidden);
+      this.surface.draw(p, this.hidden, true);
       this.publishOutput(now, p, true);
     }
     this.notify();

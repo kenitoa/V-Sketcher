@@ -193,7 +193,7 @@ export async function checkRuntimeChangesUI(host: {
       );
       r.action('release');
       await pause(200);
-      r.action('neutral');
+      verify(r.action('neutral') && r.player.neutralHold, 'E_RUNTIME_NEUTRAL');
       const oldId = r.lease!.requestId,
         oldRevision = r.lease!.revision,
         before = hash();

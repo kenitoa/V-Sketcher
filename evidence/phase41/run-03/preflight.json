@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "app": "0.26.0",
+  "candidateZipSha": "797a93e8b4cc5d23a323988185a7f88e87bf1a979fc6b1b8c04580d370d11901",
+  "asarSha": "81f4204de4735b804a765dc4f8a08d44ea107bb4438088394ab3d29aa99877fd",
+  "check": "development entries in application archive",
+  "entries": [
+    "node_modules/.bin/electron-forge",
+    "node_modules/.bin/vite"
+  ]
+}

@@ -158,7 +158,7 @@ test('actual project reader preserves current, future minor and rejected future 
   assert.equal(readProject(p).mode, 'read-write');
   assert.equal(JSON.stringify(p), original);
   const minor = structuredClone(p);
-  minor.schemaVersion.minor++;
+  minor.schemaVersion.minor = 11;
   const savedMinor = JSON.stringify(minor);
   assert.equal(readProject(minor).mode, 'read-only');
   assert.equal(JSON.stringify(minor), savedMinor);

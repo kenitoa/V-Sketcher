@@ -1,4 +1,6 @@
+import { GenerationPanel } from './generation-panel';
 import { HelpPanel } from './help-panel';
+import { DerivedPanel } from './derived-panel';
 import { routeHints } from '../../../packages/user-guide';
 import { checkGuideUI } from './guide-self-check';
 import { checkEnvironmentLive } from './environment-live-check';
@@ -119,6 +121,7 @@ export function ProjectDesk({ onView }: { onView: (view: SessionView) => void })
   const [inputOpen, setInputOpen] = useState(false);
   const [cameraOpen, setCameraOpen] = useState(false);
   const [fileOpen, setFileOpen] = useState(false);
+  const [derivedOpen, setDerivedOpen] = useState(false);
   const [runOpen, setRunOpen] = useState(false),
     [quickRun, setQuickRun] = useState(false);
   const [transitionBusy, setTransitionBusy] = useState(false);
@@ -335,10 +338,10 @@ export function ProjectDesk({ onView }: { onView: (view: SessionView) => void })
     };
   }, []);
   useEffect(() => {
-    window.guideSelfCheck = (openExisting) =>
+    window.guideSelfCheck = (openExisting,externalGlb) =>
       checkGuideUI(
         { current: () => latest.current, command, settled: () => queue.current },
-        openExisting,
+        openExisting,externalGlb,
       );
     return () => {
       delete window.guideSelfCheck;
@@ -1096,6 +1099,9 @@ export function ProjectDesk({ onView }: { onView: (view: SessionView) => void })
           새 프로젝트
         </button>
         {action('open', '프로젝트 열기')}
+        <button data-derived-open disabled={!view} onClick={() => setDerivedOpen(true)}>
+          3D 제작 실험
+        </button>
         <button
           data-recovery
           onClick={() => {
@@ -1278,6 +1284,9 @@ export function ProjectDesk({ onView }: { onView: (view: SessionView) => void })
             </button>
             <span>{routeNames[p.sourceType]} · 장치 없이 편집 가능</span>
           </div>
+          {step === 'prepare' && p.sourceType === 'single-image' && (
+            <GenerationPanel key={p.projectId} project={p} locked={run.active || !!view?.input?.busy || !!view?.structure?.busy} />
+          )}
           {step === 'prepare' && view?.input?.draft ? (
             <InputEditor
               key={view.input.draft.id}
@@ -1742,6 +1751,17 @@ export function ProjectDesk({ onView }: { onView: (view: SessionView) => void })
             </section>
           </>
         )
+      )}
+      {derivedOpen && view && (
+        <DerivedPanel
+          view={view}
+          close={() => setDerivedOpen(false)}
+          release2D={async () => {
+            await run.stop();
+            camera.stop();
+            await Promise.all([camera.stopped(), microphone.stop()]);
+          }}
+        />
       )}
       {fileOpen && view && (
         <FileOutputPanel

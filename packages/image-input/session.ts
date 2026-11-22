@@ -17,7 +17,9 @@ interface Host {
   commit(change: (p: Project) => void): Promise<void>;
   emit(): void;
 }
+type GenerationReceipt = import('../generation').GenerationReceipt;
 interface Draft {
+  receipt?: GenerationReceipt;
   id: string;
   bytes: Buffer;
   normalized: Buffer;
@@ -152,24 +154,30 @@ export class InputSession {
       }
     });
   }
+  generated(bytes: Buffer, receipt: GenerationReceipt): void {
+    if (this.busy) throw Error('E_GEN_BUSY');
+    this.probeInput('.png', async () => bytes, receipt);
+  }
   private probe(file: string): void {
+    this.probeInput(extname(file).toLowerCase(), () => readInput(file));
+  }
+  private probeInput(suffix: string, read: () => Promise<Buffer>, receipt?: GenerationReceipt): void {
     this.start(
       '그림 읽기 · 방향/색상 정리 · 대상 찾기',
       async (signal) => {
-        const suffix = extname(file).toLowerCase();
         if (!['.png', '.jpg', '.jpeg'].includes(suffix)) throw new Error('E_INPUT_EXTENSION');
-        const bytes = await readInput(file);
+        const bytes = await read();
         if (signal.aborted) throw new Error('E_JOB_CANCELLED');
         const result = await this.processor.run('probe', bytes, suffix, null, signal);
         const normalized = result.files.get('normalized.png');
         if (!normalized) throw new Error('E_INPUT_PROCESSING');
         return async () => {
-          this.draft = { id: randomUUID(), bytes, normalized, probe: result.report as Probe };
+          this.draft = { id: randomUUID(), bytes, normalized, ...(receipt ? {receipt} : {}), probe: result.report as Probe };
           this.urls.clear();
           this.urls.set(sha256(normalized) + '.png', normalized);
         };
       },
-      () => this.probe(file),
+      () => this.probeInput(suffix, read, receipt),
     );
   }
   async apply(id: string, selection: Selection): Promise<void> {
@@ -280,6 +288,14 @@ export class InputSession {
               delete p.assembly;
               delete p.structure;
               delete p.split;
+              if (d.receipt) {
+                p.schemaVersion.minor = 10;
+                original.origin = 'generated';
+                original.producer = {name: d.receipt.model, version: '1.0.0'};
+                original.attribution = {creator: 'Local generation', source: d.receipt.model,
+                  usage: 'CreativeML Open RAIL-M base and locally trained adapter', status: 'unverified'};
+                original.generation = {...d.receipt, edits: [], adoptedRevision: p.revision + 1};
+              }
               p.assets.push(original, normalized, target, reduced);
               p.inputAssetIds = [original.id];
               p.canvas = outputSize;

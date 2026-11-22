@@ -1,15 +1,21 @@
 import { build } from 'vite';
 import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, renameSync } from 'node:fs';
-import { resolve, join } from 'node:path';
+import { resolve, join, dirname } from 'node:path';
+import { createTempArea } from '../tools/temp-area.cjs';
 import { spawn, spawnSync } from 'node:child_process';
 import { randomUUID, createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { electronPath } from './common.mjs';
 import { OBSClient } from '../tools/obs-client.mjs';
-const out = resolve(process.argv[2]);
+const summaryArg = process.argv[2]?.startsWith('--summary=') ? process.argv[2].slice(10) : null;
+const summary = summaryArg ? resolve(summaryArg) : null;
+if (summary) assert(!existsSync(summary), 'E_REMEDIATION_EXISTS');
+const area = summary ? createTempArea('integration-routes') : null;
+if (area) process.once('exit', () => area.dispose());
+const out = area ? area.path('result') : resolve(process.argv[2]);
 assert.ok(!existsSync(out), 'E_REMEDIATION_EXISTS');
 mkdirSync(out, { recursive: true });
-const work = resolve('.local/remediation-linear-' + Date.now()),
+const work = area ? area.path('work') : resolve('.local/remediation-linear-' + Date.now()),
   bridge = join(work, 'bridge'),
   avatar = join(out, 'avatar');
 mkdirSync(bridge, { recursive: true });
@@ -249,6 +255,9 @@ try {
   stage = 'independent-target';
   const secretFile = join(work, 'secret.json');
   writeFileSync(secretFile, JSON.stringify(secret));
+  const archivedPlayer = resolve('.local/phase25-target-02/session');
+  const player = area ? area.path('player') : archivedPlayer;
+  if (area) cpSync(archivedPlayer, player, { recursive: true });
   const independent = spawnSync(
     process.execPath,
     [
@@ -257,7 +266,7 @@ try {
       '--images-dir=' + avatar,
       '--work-dir=' + join(work, 'external'),
       '--output-dir=' + join(out, 'external'),
-      '--target-root=' + resolve('.local/phase25-target-02/session'),
+      '--target-root=' + player,
       '--secret=' + secretFile,
     ],
     {
@@ -298,6 +307,38 @@ try {
       2,
     ) + '\n',
   );
+  if (summary) {
+    const compact = {
+      appVersion: load('package.json').version,
+      passed: true,
+      scope: result.scope,
+      obsVersion: external.obsVersion,
+      targetVersion: external.targetVersion,
+      targetExecutableSha256: external.targetExecutableSha256,
+      rows: rows.map((r) => ({
+        route: r.route,
+        version: r.version,
+        projectId: r.projectId,
+        revision: r.savedRevision,
+        sourceAssetsUnchanged: r.sourceAssetsUnchanged,
+        reopened: r.sameProjectReopened,
+        pngSha: r.png.sha256,
+        inpSha: r.file.sha256,
+        obsFrames: r.obsImages.map((f) => f.sha256),
+      })),
+      independentRuns: external.runs.map((r) => ({
+        route: r.route,
+        version: r.resultVersion,
+        sourceSha256: r.sourceSha256,
+        appExited: r.appProcessExited,
+        qualityPassed: r.qualityPassed,
+      })),
+      physicalDevicesOpened: false,
+      noviceObservation: false,
+    };
+    mkdirSync(dirname(summary), { recursive: true });
+    writeFileSync(summary, JSON.stringify(compact, null, 2) + '\n', { flag: 'wx' });
+  }
   console.log('Six same-project end-to-end runs and six independent target runs passed.');
 } catch (error) {
   writeFileSync(

@@ -13,9 +13,12 @@ const { ProjectCatalog } = require(resolve('.local/test-js/packages/project-stor
 const { ProjectSession } = require(resolve('.local/test-js/packages/project-session'));
 const { imageProcessor } = require(resolve('.local/test-js/apps/desktop/image-processor'));
 const { writeINP } = require(resolve('.local/test-js/packages/avatar-export/atomic'));
+const { writePNG } = require(resolve('.local/test-js/packages/image-export/atomic'));
 const { ZipFile } = require('yazl');
-const out = resolve(process.argv[2]),
-  work = resolve('.local/reliability-' + Date.now());
+const { createTempArea } = require('./temp-area.cjs');
+const out = resolve(process.argv[2]);
+const area = createTempArea('reliability-storage'),
+  work = area.path();
 const results = [];
 const record = (name, detail = {}) => {
   results.push({ name, passed: true, ...detail });
@@ -198,10 +201,18 @@ async function main() {
       if (['after-backup', 'before-replace', 'after-replace'].includes(phase))
         assert.equal((await readBundle(backup, false)).fileHash, oldHash);
       await atomicBundle(target, next, { expectedHash: b.fileHash, backup: async () => {} });
+      assert.ok(
+        !(await fs.readdir(directory)).some((n) => n.endsWith('.tmp') || n.endsWith('.lock')),
+      );
       assert.equal((await readBundle(target, false)).fileHash, sha256(next));
       crashes++;
     }
-  record('actual-process-kill-save-boundaries', { crashes, repeats: 3, powerLossTested: false });
+  record('actual-process-kill-save-boundaries', {
+    crashes,
+    repeats: 3,
+    stagingFilesAfterRetry: 0,
+    powerLossTested: false,
+  });
   for (let repeat = 0; repeat < 3; repeat++) {
     const directory = join(work, 'edit-' + repeat);
     await fs.mkdir(directory);
@@ -247,12 +258,37 @@ async function main() {
       await crash({ kind: 'export', directory, target, next: candidate, phase });
       assert.equal(sha256(await fs.readFile(target)), sha256(inpOld));
       await writeINP(target, inpNew, sha256(inpOld), new AbortController().signal);
+      assert.ok(
+        !(await fs.readdir(directory)).some((n) => n.endsWith('.tmp') || n.endsWith('.lock')),
+      );
       assert.equal(sha256(await fs.readFile(target)), sha256(inpNew));
     }
   record('actual-process-kill-export', {
     crashes: 9,
+    stagingFilesAfterRetry: 0,
     input: 'previously verified native INP; not new external acceptance',
   });
+  const [oldImage, nextImage] = resources.values();
+  const imageDir = join(work, 'png');
+  await fs.mkdir(imageDir);
+  const imageTarget = join(imageDir, 'output.png'),
+    imageNext = join(imageDir, 'next.png');
+  await fs.writeFile(imageNext, nextImage);
+  for (const phase of ['before-write', 'after-sync', 'before-replace']) {
+    await fs.writeFile(imageTarget, oldImage);
+    await crash({ kind: 'png', directory: imageDir, target: imageTarget, next: imageNext, phase });
+    assert.equal(sha256(await fs.readFile(imageTarget)), sha256(oldImage));
+    await writePNG(
+      imageTarget,
+      nextImage,
+      nextImage.readUInt32BE(16),
+      nextImage.readUInt32BE(20),
+      sha256(oldImage),
+    );
+    assert.equal(sha256(await fs.readFile(imageTarget)), sha256(nextImage));
+    assert.ok(!(await fs.readdir(imageDir)).some((n) => n.endsWith('.tmp') || n.endsWith('.lock')));
+  }
+  record('actual-process-kill-png', { crashes: 3, stagingFilesAfterRetry: 0 });
   const workerOut = join(work, 'analysis');
   await fs.mkdir(workerOut);
   const source = p.assets.find((a) => a.id === p.inputAssetIds[0]),
@@ -364,16 +400,18 @@ async function main() {
     ) + '\n',
   );
 }
-main().catch(async () => {
-  await fs.mkdir(out, { recursive: true });
-  await fs.writeFile(
-    join(out, 'storage-failed.json'),
-    JSON.stringify(
-      { passed: false, code: 'E_RELIABILITY_ASSERTION', completed: results },
-      null,
-      2,
-    ) + '\n',
-  );
-  console.error('E_RELIABILITY_FAILED');
-  process.exitCode = 1;
-});
+main()
+  .catch(async () => {
+    await fs.mkdir(out, { recursive: true });
+    await fs.writeFile(
+      join(out, 'storage-failed.json'),
+      JSON.stringify(
+        { passed: false, code: 'E_RELIABILITY_ASSERTION', completed: results },
+        null,
+        2,
+      ) + '\n',
+    );
+    console.error('E_RELIABILITY_FAILED');
+    process.exitCode = 1;
+  })
+  .finally(() => area.dispose());

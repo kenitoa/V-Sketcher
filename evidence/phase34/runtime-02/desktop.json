@@ -1,0 +1,172 @@
+{
+  "passed": true,
+  "appVersion": "0.25.0",
+  "seed": {
+    "source2DPreserved": true,
+    "sourceRevision": 1,
+    "linkedArtAssets": 14,
+    "linkedParts": 8,
+    "cancelBeforeCommit": true,
+    "material": {
+      "samples": 49743,
+      "frontMeanRgbError": 2.976773951443754,
+      "frontRearMeanRgbDifference": 54.595943147779586,
+      "obliquePixels": 31033
+    },
+    "portableWritten": true,
+    "staleSelectionBlockedAfterCorrection": true
+  },
+  "interrupt": {
+    "rendererTerminatedDuringRegeneration": true
+  },
+  "recover": {
+    "autosaveAfterFreshLaunch": true,
+    "interruptedCandidateStored": false,
+    "portableMovedAndReopened": true,
+    "original2DRequiredToReopen": false,
+    "standalonePngCreated": true,
+    "opaqueImageRejected": true,
+    "retryWithCorrectedReference": true
+  },
+  "author": {
+    "views": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "regionRestoreUndoRedo": true,
+    "blinkPixels": 705,
+    "poseBufferUpdates": 1,
+    "textureReuploads": 0,
+    "meshReallocations": 0,
+    "lockedPoseAndRelease": true,
+    "inspection": "다섯 자세의 표면 늘어짐·접힘과 앞뒤 표면 관통을 검사했습니다. 문제 부위의 기준점이나 변형 강도를 조정한 뒤 다시 검사하세요.왼눈 감기 · 늘어짐 0 · 접힘 0 · 관통 0 왼눈 감기 보기오른눈 감기 · 늘어짐 0 · 접힘 0 · 관통 0 오른눈 감기 보기입 열기 · 늘어짐 0 · 접힘 0 · 관통 0 입 열기 보기고개 왼쪽 · 늘어짐 0 · 접힘 0 · 관통 0 고개 왼쪽 보기고개 오른쪽 · 늘어짐 0 · 접힘 0 · 관통 0 고개 오른쪽 보기기준점 연결 · 이상 없음",
+    "exportedRevision": 3
+  },
+  "author-reopen": {
+    "portableReopenedAfterRestart": true,
+    "width": 1.13,
+    "region": {
+      "depth": 1.32,
+      "color": "#aa8698",
+      "material": "projection"
+    },
+    "landmark": [
+      0.57,
+      0.26275000000000004
+    ],
+    "preset": "윈크"
+  },
+  "runtime": {
+    "obs": "33.0.1",
+    "graphicsRenderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "reducedFps": 15.37705353729523,
+    "failedReceiverKeptPriorCanvas": true,
+    "cameraTrackEndedAndReconnected": true,
+    "neutral": {
+      "visible": 12160,
+      "clear": 44958,
+      "hash": "325cffdabb3b852e2fe23fc7a208ab5f263e8b8c75490ae4400c0eba4500b31d"
+    },
+    "focusedExpressionShortcut": true,
+    "simultaneousControlledMouth": {
+      "microphonePreferred": 0.30249969430111434,
+      "cameraPreferred": 0
+    },
+    "expressionChanged": true,
+    "transparentHideAndRecovery": true,
+    "validatedSwap": true,
+    "invalidEditKeptOnAir": true,
+    "deviceState": "얼굴 대기 · 카메라 12프레임 · 음성 130블록 · 입 반응 0.00",
+    "reconnected": "얼굴 대기 · 카메라 0프레임 · 음성 46블록 · 입 반응 0.00",
+    "fixtureNeutralCalibration": true,
+    "fixtureTrackedRoll": -0.38182269420818843,
+    "controlledDetectorToObsMs": 359,
+    "rollReference": {
+      "straight": -0.0005503059938387322,
+      "tilted": -0.603960089582614,
+      "pixelDifferenceEnergy": 76896219
+    },
+    "controlledTrackingOnsetSamplesMs": [
+      285,
+      382,
+      null,
+      321,
+      100,
+      443,
+      425,
+      435,
+      370,
+      314,
+      358,
+      459,
+      null,
+      250,
+      56,
+      362,
+      101,
+      336,
+      202,
+      269
+    ],
+    "controlledTrackingOnsetP95Ms": null,
+    "missedTurns": [
+      {
+        "trial": 3,
+        "turn": -1,
+        "priorRoll": -0.5930458722520942,
+        "lastRoll": -1.550794503398821e-13,
+        "origin": -0.000019155688266025148,
+        "lastImage": -0.000019155688266025148
+      },
+      {
+        "trial": 13,
+        "turn": -1,
+        "priorRoll": 0,
+        "lastRoll": -4.1956286329813227e-13,
+        "origin": 0.951219474133052,
+        "lastImage": -0.000019155688266025148
+      }
+    ],
+    "responseDeadlineMs": 4000,
+    "controlledTrackingToObsSamplesMs": [
+      285,
+      382,
+      null,
+      321,
+      100,
+      443,
+      425,
+      435,
+      370,
+      314,
+      358,
+      459,
+      null,
+      250,
+      56,
+      362,
+      101,
+      336,
+      202,
+      269
+    ],
+    "controlledTrackingToObsP95Ms": null,
+    "placedVisiblePixels": 3857,
+    "fixtureLossToNeutral": true,
+    "appCommandToObsScreenshotMs": [
+      142,
+      117,
+      210,
+      217,
+      148,
+      235,
+      106,
+      193
+    ],
+    "controlLatencyP95Ms": 235,
+    "switch2D3D": true,
+    "benchmark": null
+  }
+}

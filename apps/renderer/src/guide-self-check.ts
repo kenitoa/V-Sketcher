@@ -1,3 +1,4 @@
+import {checkPackagedGlb} from './derived-export-self-check';
 import type {
   SessionCommand,
   SessionReply,
@@ -13,6 +14,7 @@ export async function checkGuideUI(
     settled: () => Promise<unknown>;
   },
   openExisting = false,
+  externalGlb = false,
 ) {
   const pause = () => new Promise((r) => setTimeout(r, 80));
   const verify = (value: unknown, code: string) => {
@@ -36,8 +38,31 @@ export async function checkGuideUI(
   });
   try {
     if (openExisting) {
-      await host.command({ type: 'open' });
-      verify(host.current()?.project && !host.current()?.errorCode, 'E_GUIDE_EXISTING_PROJECT');
+      const opened = (await host.command({ type: 'open' })).view;
+      if (!opened.project || opened.errorCode) throw Error('E_GUIDE_EXISTING_PROJECT');
+      const copyName = '이전 버전 저장 시험 ' + crypto.randomUUID();
+      const edited = await host.command({
+        type: 'edit',
+        target: 'project-name',
+        id: null,
+        parameterId: null,
+        expectedRevision: opened.project.revision,
+        groupId: null,
+        value: copyName,
+      });
+      verify(!edited.view.errorCode, 'E_GUIDE_UPGRADE_EDIT');
+      const saved = (await host.command({ type: 'save-as' })).view;
+      const copy = saved.recent.find((item) => item.displayName === copyName);
+      if (!copy || !saved.project || saved.errorCode || saved.dirty)
+        throw Error('E_GUIDE_UPGRADE_SAVE');
+      await host.command({ type: 'close' });
+      const reopened = (await host.command({ type: 'recent', id: copy.id })).view;
+      verify(
+        !reopened.errorCode &&
+          !reopened.issues.length &&
+          JSON.stringify(reopened.project) === JSON.stringify(saved.project),
+        'E_GUIDE_UPGRADE_REOPEN',
+      );
     }
     await host.command({ type: 'new', name: '안내 확인 원본', sourceType: 'parts' });
     await host.command({
@@ -122,11 +147,15 @@ export async function checkGuideUI(
     verify(requests === 0, 'E_GUIDE_DEVICE_REQUEST');
     await host.command({ type: 'save' });
     verify(!host.current()?.dirty, 'E_GUIDE_EXAMPLE_SAVE');
+    const external=externalGlb?await checkPackagedGlb():null;
     await click('[data-help]');
     await click('[data-guide-topic=broadcast]');
     return {
       passed: true,
+      external,
+      generationAvailable: (await window.studio.generation.view()).available,
       existingProjectOpened: openExisting,
+      existingProjectEditedSavedAndReopened: openExisting,
       topics: guideTopics.length,
       threeRouteChoices: true,
       search: true,

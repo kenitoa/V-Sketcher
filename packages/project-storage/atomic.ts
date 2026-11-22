@@ -1,5 +1,5 @@
 import { open, readFile, lstat, realpath, rename, unlink } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { decodeBundle, readBundle, sha256 } from './archive';
 export type SavePhase =
@@ -41,12 +41,16 @@ async function currentHash(file: string): Promise<string | null> {
     throw error;
   }
 }
-export async function lock(file: string): Promise<() => Promise<void>> {
+function stagingPath(file: string, nonce: string): string {
+  const key = sha256(Buffer.from(basename(file).toLowerCase() + '\0' + nonce));
+  return join(dirname(file), '.2dsketch-' + key + '.tmp');
+}
+export async function lock(file: string, stagingNonce?: string): Promise<() => Promise<void>> {
   const path = file + '.lock';
   const token = JSON.stringify({
-    magic: '2dsketch-writer-v1',
+    magic: stagingNonce ? '2dsketch-writer-v2' : '2dsketch-writer-v1',
     pid: process.pid,
-    nonce: randomUUID(),
+    nonce: stagingNonce ?? randomUUID(),
   });
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
@@ -76,14 +80,15 @@ export async function lock(file: string): Promise<() => Promise<void>> {
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
       const raw = await readFile(path, 'utf8');
-      let previous: { magic?: string; pid?: number };
+      let previous: { magic?: string; pid?: number; nonce?: string };
       try {
         previous = JSON.parse(raw);
       } catch {
         throw new Error('E_SAVE_LOCK_UNKNOWN');
       }
       if (
-        previous.magic !== '2dsketch-writer-v1' ||
+        !previous ||
+        (previous.magic !== '2dsketch-writer-v1' && previous.magic !== '2dsketch-writer-v2') ||
         !Number.isSafeInteger(previous.pid) ||
         previous.pid! <= 0
       )
@@ -95,11 +100,40 @@ export async function lock(file: string): Promise<() => Promise<void>> {
         alive = (probe as NodeJS.ErrnoException).code !== 'ESRCH';
       }
       if (alive) throw new Error('E_SAVE_BUSY');
-      if ((await readFile(path, 'utf8')) !== raw) throw new Error('E_SAVE_BUSY');
-      await unlink(path);
+      // Only one recovering process may compare and remove this particular dead lock.
+      const releaseRecovery = await lock(path + '.recovery');
+      try {
+        if ((await readFile(path, 'utf8')) !== raw) throw new Error('E_SAVE_BUSY');
+        if (previous.magic === '2dsketch-writer-v2') {
+          if (
+            typeof previous.nonce !== 'string' ||
+            !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(
+              previous.nonce,
+            )
+          )
+            throw new Error('E_SAVE_LOCK_UNKNOWN');
+          // Older locks carry no association with a temporary file.
+          const abandoned = stagingPath(file, previous.nonce);
+          try {
+            const stat = await lstat(abandoned);
+            if (!stat.isFile() || stat.isSymbolicLink()) throw new Error('E_SAVE_LOCK_UNKNOWN');
+            await unlink(abandoned);
+          } catch (cleanup) {
+            if ((cleanup as NodeJS.ErrnoException).code !== 'ENOENT') throw cleanup;
+          }
+        }
+        await unlink(path);
+      } finally {
+        await releaseRecovery();
+      }
     }
   }
   throw new Error('E_SAVE_BUSY');
+}
+export async function lockForStaging(file: string) {
+  const nonce = randomUUID();
+  const release = await lock(file, nonce);
+  return { path: stagingPath(file, nonce), release };
 }
 /** Same-volume write/fsync/reopen/verify/backup/rename. No destructive fallback on rename failure. */
 export async function atomicBundle(
@@ -126,11 +160,12 @@ export async function atomicBundle(
     const parent = await realpath(dirname(target));
     if (resolve(parent).toLowerCase() !== resolve(dirname(target)).toLowerCase())
       throw new Error('E_SAVE_PARENT_LINK');
-    release = await lock(target);
+    const staging = await lockForStaging(target);
+    release = staging.release;
     if ((await currentHash(target)) !== options.expectedHash) throw new Error('E_SAVE_CONFLICT');
     await phase('before-write');
-    temporary = join(parent, '.2dsketch-' + randomUUID() + '.tmp');
-    const handle = await open(temporary, 'wx');
+    const handle = await open(staging.path, 'wx');
+    temporary = staging.path;
     try {
       await handle.writeFile(bytes);
       await handle.sync();

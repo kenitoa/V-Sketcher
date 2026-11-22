@@ -1,0 +1,146 @@
+{
+  "appVersion": "0.26.0",
+  "passed": true,
+  "scope": "same-project automated production-code paths, actual OBS, independent target tested after app exit; no live-participant acceptance",
+  "obsVersion": "33.0.1",
+  "targetVersion": "0.8.7",
+  "targetExecutableSha256": "5c905b9d9b38118b5699ed414fc1bc2848b87ad0e24858e45ad5759d4c64c17e",
+  "rows": [
+    {
+      "route": "parts",
+      "version": 1,
+      "projectId": "8e488b80-cf74-49f4-94bd-9c1835eec013",
+      "revision": 8,
+      "sourceAssetsUnchanged": true,
+      "reopened": true,
+      "pngSha": "6ade598ea49f779a4cbf3d82121f24cd2c28b72880a5f27663f64868cc1a7916",
+      "inpSha": "a5c0b21bd6489146f1b3abd21802263c47cefe22b9dd08ae7cee0c414ee9c462",
+      "obsFrames": [
+        "ed6a97b52539a9492b590a7d5f0441281df084d5d824934f483204d91a626f18",
+        "494685d7d03d084707ccda0aa26946da162bc07faa25c90b54cf684c64096f76",
+        "9b67ab95d75f7eecf9854da8d956f04743cae207a9211328f1dbe7c4f0dd518e"
+      ]
+    },
+    {
+      "route": "parts",
+      "version": 2,
+      "projectId": "8e488b80-cf74-49f4-94bd-9c1835eec013",
+      "revision": 9,
+      "sourceAssetsUnchanged": true,
+      "reopened": true,
+      "pngSha": "09cc47b76a585bced1629c6e9c0cb05937515bd45d9f41f946fd24310390c03e",
+      "inpSha": "f000bd238991a264ac95ea7fddaf8c232d6a83daf816b3f453c39e3713ffca0a",
+      "obsFrames": [
+        "772e1ea49892af1a5c61800f092f7a311e21305aeeafe17b78375eb3937a8586",
+        "207d5165deb5b9ba5578c7abf0849f96f8b612eacb5890c4de34d5d6200bf367",
+        "a257fa446f90aa5c538201e4c3da41adcdf31136f07e739fa9f3c307e6a53e8d"
+      ]
+    },
+    {
+      "route": "single-image",
+      "version": 1,
+      "projectId": "8cb52c14-0649-4d5b-ae66-ce333c22ed37",
+      "revision": 10,
+      "sourceAssetsUnchanged": true,
+      "reopened": true,
+      "pngSha": "ec34d826902401b6b1bb13aa4b6f7bf551f51a248e8366a199eda3648c591fac",
+      "inpSha": "9ed102371bd0f8e2ecb0a182fb85aa09008a5e12829baa1ddf0ba83e3690688c",
+      "obsFrames": [
+        "e83f01b5d34842c8c762b8e0c68a57b4d0e9d557a298afe50de5d0b16dd0efb8",
+        "ebdb3b72813eb305077efc7c86d6c316427ee298bd6f8ce77e721934725066c3",
+        "e06b60bccfb634e3f6545387b1d64c239ea65cdc7b1e10e4cf9251d8370df719"
+      ]
+    },
+    {
+      "route": "single-image",
+      "version": 2,
+      "projectId": "8cb52c14-0649-4d5b-ae66-ce333c22ed37",
+      "revision": 12,
+      "sourceAssetsUnchanged": true,
+      "reopened": true,
+      "pngSha": "a0a2537eaa1226642a886a28cf446b89f5cad9dcd0da2fcdd0529cd0f5564a11",
+      "inpSha": "5f30bb0d60e7d47556330802c507c0a154424fda6e16e82e96473b428fea7714",
+      "obsFrames": [
+        "df4f96f3039f8fec90c12ed29bd213d7182e7de3e9d1619f73f3945da0647a0d",
+        "19ee04ffb8a30bb15904bb3e3e9604d96bc8e833f0c63ecd9f47b661926daac6",
+        "123e2e3c662e7cd1eb78879214540d6b311ad8043344d6b28dcbcb2026f7307c"
+      ]
+    },
+    {
+      "route": "split-image",
+      "version": 1,
+      "projectId": "e1dba2a8-c3dd-4e46-8ef3-cbd280d90a34",
+      "revision": 11,
+      "sourceAssetsUnchanged": true,
+      "reopened": true,
+      "pngSha": "4e827b84da6ce94f12f37aa0c58489cd77fccfa91cbb5dcb4ccfb503f2fba427",
+      "inpSha": "ec329d191613ef8c1aa97bae5e341cd0c8d7704b3d9faddf64456d0aec313d92",
+      "obsFrames": [
+        "c6581b67a6a86a4979e63f8a4e3a4790fde43953a89a485c141819e685d93078",
+        "a18938e0804396ce52185f78571cef512aecaff3592034f590067cb996488fce",
+        "2060949ad213ffea93c378c61f7a7f8cae20400187f8b1ecf30f40a236d3b3b3"
+      ]
+    },
+    {
+      "route": "split-image",
+      "version": 2,
+      "projectId": "e1dba2a8-c3dd-4e46-8ef3-cbd280d90a34",
+      "revision": 15,
+      "sourceAssetsUnchanged": true,
+      "reopened": true,
+      "pngSha": "297313b6eec08511b432da9679eb571d56bdd48c9f2e9c093b465800d69c76e5",
+      "inpSha": "b7126f1cc96970135f055c7e60d03d872a4b45d4474c27aaad5c8cbf3f7135e0",
+      "obsFrames": [
+        "921c79b1db5514f1e5c45c4aee75f252f7cd5183c229f8ec7c7827b1a6be7f4e",
+        "844efcf95c9401c0389f37e76f0c7aadb8f02a3cdb945999664e724702316a1c",
+        "c238e3a12bf1b6ec9ad606def7e4b2090738c6b680ad034515318473fb0f4945"
+      ]
+    }
+  ],
+  "independentRuns": [
+    {
+      "route": "parts",
+      "version": 1,
+      "sourceSha256": "a5c0b21bd6489146f1b3abd21802263c47cefe22b9dd08ae7cee0c414ee9c462",
+      "appExited": true,
+      "qualityPassed": true
+    },
+    {
+      "route": "parts",
+      "version": 2,
+      "sourceSha256": "f000bd238991a264ac95ea7fddaf8c232d6a83daf816b3f453c39e3713ffca0a",
+      "appExited": true,
+      "qualityPassed": true
+    },
+    {
+      "route": "single-image",
+      "version": 1,
+      "sourceSha256": "9ed102371bd0f8e2ecb0a182fb85aa09008a5e12829baa1ddf0ba83e3690688c",
+      "appExited": true,
+      "qualityPassed": true
+    },
+    {
+      "route": "single-image",
+      "version": 2,
+      "sourceSha256": "5f30bb0d60e7d47556330802c507c0a154424fda6e16e82e96473b428fea7714",
+      "appExited": true,
+      "qualityPassed": true
+    },
+    {
+      "route": "split-image",
+      "version": 1,
+      "sourceSha256": "ec329d191613ef8c1aa97bae5e341cd0c8d7704b3d9faddf64456d0aec313d92",
+      "appExited": true,
+      "qualityPassed": true
+    },
+    {
+      "route": "split-image",
+      "version": 2,
+      "sourceSha256": "b7126f1cc96970135f055c7e60d03d872a4b45d4474c27aaad5c8cbf3f7135e0",
+      "appExited": true,
+      "qualityPassed": true
+    }
+  ],
+  "physicalDevicesOpened": false,
+  "noviceObservation": false
+}

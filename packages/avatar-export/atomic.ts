@@ -1,7 +1,6 @@
 import { open, readFile, lstat, realpath, rename, unlink } from 'node:fs/promises';
-import { resolve, dirname, join } from 'node:path';
-import { randomUUID } from 'node:crypto';
-import { lock } from '../project-storage/atomic';
+import { resolve, dirname } from 'node:path';
+import { lockForStaging } from '../project-storage/atomic';
 import { parseINP, sha } from './inp';
 export async function targetHash(file: string): Promise<string | null> {
   try {
@@ -37,12 +36,13 @@ export async function writeINP(
   };
   try {
     boundary();
-    release = await lock(target);
+    const staging = await lockForStaging(target);
+    release = staging.release;
     if ((await targetHash(target)) !== expected) throw new Error('E_AVATAR_CONFLICT');
     await fault?.('before-write');
     boundary();
-    temp = join(parent, '.2dsketch-avatar-' + randomUUID() + '.tmp');
-    const f = await open(temp, 'wx');
+    const f = await open(staging.path, 'wx');
+    temp = staging.path;
     try {
       await f.writeFile(bytes);
       await f.sync();

@@ -30,7 +30,10 @@ async function bounded<T>(action: Promise<T>, ms: number): Promise<T> {
     if (timer) clearTimeout(timer);
   }
 }
-export class MicrophoneRuntime {
+type MicrophoneSink = Pick<MotionPlayer, 'microphoneLive' | 'synthetic' | 'feedMicrophone'> & {
+  controls: Pick<MotionPlayer['controls'], 'clearInput' | 'recoveryEnabled'>;
+};
+export class MicrophoneRuntime<T extends MicrophoneSink = MotionPlayer> {
   owner: string | null = null;
   state: 'idle' | 'connecting' | 'open' | 'failed' = 'idle';
   errorCode: string | null = null;
@@ -80,7 +83,10 @@ export class MicrophoneRuntime {
     };
   }
   private closing: Promise<unknown> = Promise.resolve();
-  constructor(readonly player: MotionPlayer) {}
+  constructor(
+    readonly player: T,
+    private readonly normalizedMouth = false,
+  ) {}
   subscribe(fn: () => void): () => void {
     this.listeners.add(fn);
     return () => {
@@ -271,7 +277,8 @@ export class MicrophoneRuntime {
           this.mouth = q;
           const p = this.project,
             param = p?.parameters.find((v) => v.previewKey === 'mouth');
-          if (param) {
+          if (this.normalizedMouth) this.player.feedMicrophone(new Map([['mouth', q]]), time);
+          else if (param) {
             const baseline =
               p!.motion?.settings.pose.find((v) => v.parameterId === param.id)?.value ??
               param.neutral;
