@@ -4,7 +4,7 @@ import type {
   SessionCommand,
   SessionReply,
 } from '../../../packages/project-session/contracts';
-import type { CameraRuntime, FrameTiming } from './camera-runtime';
+import type { CameraRuntime } from './camera-runtime';
 import { defaultTracking } from '../../../packages/tracking';
 export async function checkTrackingUI(host: {
   current: () => SessionView | null;
@@ -14,7 +14,6 @@ export async function checkTrackingUI(host: {
 }) {
   const r = host.runtime;
   let stage = 'initial';
-  let routeName = 'initial';
   const pause = () =>
     new Promise<void>((resolve) =>
       requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
@@ -28,7 +27,6 @@ export async function checkTrackingUI(host: {
       if (Date.now() > end) {
         window.editorFailureState = {
           trackingStage: stage,
-          route: routeName,
           state: r.state,
           error: r.errorCode,
           faces: r.result?.faces.length,
@@ -66,70 +64,21 @@ export async function checkTrackingUI(host: {
   };
   const calibrate = async (ready = true) => {
     const deadline = performance.now() + 90000;
-    const attempts: {
-      frames: number;
-      maxSamples: number;
-      exit: string;
-      reason: string;
-      timing: { count: number } & FrameTiming;
-    }[] = [];
+    let attempts = 0;
     while (performance.now() < deadline) {
       await target();
       await click('[data-camera-calibrate]');
-      const startFrames = r.frames;
-      let maxSamples = r.calibration.count;
       const end = performance.now() + 12000;
-      let timed = 0;
-      const totals: FrameTiming = { frameWaitMs: 0, jpegMs: 0, ipcMs: 0, inferenceMs: 0 };
-      const previousObserver = r.frameTimingObserver;
-      r.frameTimingObserver = (timing) => {
-        timed++;
-        totals.frameWaitMs += timing.frameWaitMs;
-        totals.jpegMs += timing.jpegMs;
-        totals.ipcMs += timing.ipcMs;
-        totals.inferenceMs += timing.inferenceMs;
-      };
-      try {
-        while (
-          performance.now() < end &&
-          tracked() &&
-          r.calibration.state === 'collecting' &&
-          (ready || r.calibration.count <= 1)
-        ) {
-          await new Promise((resolve) => setTimeout(resolve, 30));
-          maxSamples = Math.max(maxSamples, r.calibration.count);
-        }
-      } finally {
-        r.frameTimingObserver = previousObserver;
-      }
+      while (
+        performance.now() < end &&
+        tracked() &&
+        r.calibration.state === 'collecting' &&
+        (ready || r.calibration.count <= 1)
+      )
+        await new Promise((resolve) => setTimeout(resolve, 30));
       if (r.calibration.state === 'ready' || (!ready && r.calibration.count > 1)) return;
-      attempts.push({
-        frames: Math.max(0, r.frames - startFrames),
-        maxSamples,
-        timing: {
-          count: timed,
-          frameWaitMs: Math.round(totals.frameWaitMs / Math.max(1, timed)),
-          jpegMs: Math.round(totals.jpegMs / Math.max(1, timed)),
-          ipcMs: Math.round(totals.ipcMs / Math.max(1, timed)),
-          inferenceMs: Math.round(totals.inferenceMs / Math.max(1, timed)),
-        },
-        exit: !tracked() ? 'target-lost' : r.calibration.state,
-        reason: r.calibration.reason.startsWith('밝은 곳')
-          ? 'pose-or-light'
-          : r.calibration.reason.startsWith('움직임')
-            ? 'motion-variance'
-            : r.calibration.reason.startsWith('안정된')
-              ? 'sample-timeout'
-              : 'none',
-      });
-      if (attempts.length >= 6) break;
+      if (++attempts >= 6) break;
     }
-    window.editorFailureState = {
-      trackingStage: 'calibration',
-      route: routeName,
-      mode: ready ? 'full' : 'partial',
-      attempts,
-    };
     verify(false, 'E_TRACKING_UI_STABLE_CALIBRATION');
   };
   const media = navigator.mediaDevices,
@@ -190,7 +139,6 @@ export async function checkTrackingUI(host: {
   const routes: Record<string, unknown>[] = [];
   try {
     for (const route of ['parts', 'single-image', 'split-image'] as const) {
-      routeName = route;
       await host.command({ type: 'new', name: '카메라 매핑 검증 · ' + route, sourceType: route });
       await pause();
       await click('[data-step="prepare"]');
@@ -381,7 +329,7 @@ export async function checkTrackingUI(host: {
       devicesOpened: false,
       syntheticCanvasMedia: true,
       actualLocalInference: true,
-      obsoleteEncodingDiscardedOnReconnect: true,
+      obsoleteReplyDiscardedOnReconnect: true,
       stalledVideoReleased: true,
       realEnvironment: 'NOT_RUN',
       m0: 'HOLD',
