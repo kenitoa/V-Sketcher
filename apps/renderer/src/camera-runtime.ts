@@ -14,6 +14,20 @@ import {
 type CameraSink = Pick<MotionPlayer, 'cameraLive' | 'synthetic' | 'feedCamera'> & {
   controls: Pick<MotionPlayer['controls'], 'clearInput' | 'recoveryEnabled'>;
 };
+function encodeTrackingFrame(canvas: HTMLCanvasElement): Uint8Array {
+  // Tracking needs a fresh frame. Chromium can defer toBlob JPEG work until renderer idle.
+  // Capture is already bounded to 640 × 480, so encode the same frame synchronously.
+  const prefix = 'data:image/jpeg;base64,';
+  const maxBytes = 220 * 1024;
+  const url = canvas.toDataURL('image/jpeg', 0.65);
+  if (!url.startsWith(prefix) || url.length > prefix.length + Math.ceil(maxBytes / 3) * 4)
+    throw new Error('E_TRACKING_RESULT');
+  const raw = atob(url.slice(prefix.length));
+  if (raw.length > maxBytes || !raw.startsWith('\xff\xd8\xff')) throw new Error('E_TRACKING_RESULT');
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  return bytes;
+}
 export type FrameTiming = {
   frameWaitMs: number;
   jpegMs: number;
@@ -310,10 +324,7 @@ export class CameraRuntime<T extends CameraSink = MotionPlayer> {
       canvas
         .getContext('2d', { alpha: false, colorSpace: 'srgb' })!
         .drawImage(this.video, 0, 0, canvas.width, canvas.height);
-      const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/jpeg', 0.65));
-      if (generation !== this.generation) return;
-      if (!blob) throw new Error('E_TRACKING_RESULT');
-      const bytes = new Uint8Array(await blob.arrayBuffer());
+      const bytes = encodeTrackingFrame(canvas);
       if (generation !== this.generation) return;
       const ipcSince = encodingSince === null ? null : performance.now();
       const reply = await window.studio.tracking.frame(++this.sequence, bytes, this.owner);
