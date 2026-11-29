@@ -6,7 +6,7 @@ import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { BUILTIN_CHAT_MODEL } from '../../packages/execution/character-chat';
-import { readJson } from './character-chat';
+import { CHARACTER_CONTEXT, readJson } from './character-chat';
 
 type Endpoint = { port: number; key: string };
 type Instance = Endpoint & { process: ChildProcess; ready: boolean };
@@ -51,7 +51,7 @@ export class BundledCharacterRuntime {
           '--alias', BUILTIN_CHAT_MODEL,
           '--host', '127.0.0.1', '--port', String(port),
           '--api-key', key, '--no-webui',
-          '--ctx-size', '8192', '--parallel', '1', '--n-gpu-layers', '0', '--fit', 'off',
+          '--ctx-size', String(CHARACTER_CONTEXT), '--parallel', '1', '--n-gpu-layers', '0', '--fit', 'off',
           '--threads', String(Math.min(4, availableParallelism())),
         ],
         { cwd: this.directory, windowsHide: true, stdio: 'ignore' },

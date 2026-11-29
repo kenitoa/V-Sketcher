@@ -43,7 +43,9 @@ export function installGeneration(
     filtered = 0,
     child: ChildProcessWithoutNullStreams | null = null;
   let product: { controller: AbortController; done: Promise<void> } | null = null;
+  let stoppingChild: ChildProcessWithoutNullStreams | null = null;
   let choosing = false;
+  let owner: string | null = null;
   const available = research || artwork.available;
   const view = (): GenerationView => ({
     available,
@@ -64,9 +66,10 @@ export function installGeneration(
       phase = reason;
       product.controller.abort();
     }
-    if (!child || child.killed || phase === 'cancelled') return;
+    if (!child || child.killed || stoppingChild === child) return;
     phase = reason;
     const stopping = child;
+    stoppingChild = stopping;
     if (process.platform === 'win32' && stopping.pid) {
       // The Windows venv launcher owns the CUDA interpreter as a child.
       const killer = spawn(
@@ -77,8 +80,16 @@ export function installGeneration(
       killer.once('error', () => stopping.kill());
     } else stopping.kill();
   }
+  function discard() {
+    stop();
+    store.clear();
+    owner = selected = requestId = error = null;
+    index = step = filtered = 0;
+    phase = 'idle';
+  }
   const unsubscribe = session.subscribe(() => {
-    if ((child || product) && session.runtimeBusy()) stop();
+    if (owner && owner !== session.generationSession()) discard();
+    else if ((child || product) && session.runtimeBusy()) stop();
   });
   function retain(png: Buffer, details: Omit<GenerationReceipt, 'candidateId' | 'pngSha' | 'adoptedRevision'>) {
     const image = nativeImage.createFromBuffer(png);
@@ -120,6 +131,8 @@ export function installGeneration(
     const python = join(process.env.LOCALAPPDATA ?? '', '2DSketcher/ml38/env/Scripts/python.exe');
     if (model === ARTWORK_MODEL ? !artwork.ready : !existsSync(python))
       throw Error(model === ARTWORK_MODEL ? 'E_GEN_FILES' : 'E_GEN_ENV');
+    const origin = session.generationSession();
+    if (!origin) throw Error('E_GEN_STALE');
     if (
       requestedSeed !== undefined &&
       (typeof requestedSeed !== 'number' ||
@@ -136,6 +149,8 @@ export function installGeneration(
           : [randomInt(0x100000000), randomInt(0x100000000)];
     if (seeds[1] === seeds[0]) seeds[1] = (seeds[0]! + 1) >>> 0;
     requestId = id;
+    owner = origin;
+    const current = () => requestId === id && owner === session.generationSession();
     phase = 'queued';
     error = null;
     step = 0;
@@ -145,23 +160,26 @@ export function installGeneration(
     if (model === ARTWORK_MODEL) {
       const controller = new AbortController();
       const timer = setTimeout(() => {
+        if (!current()) return;
         error = 'E_GEN_TIMEOUT';
         stop('failed');
       }, 300000);
       phase = 'verify';
       const done = artwork.render(conditioning, seeds, controller.signal, (png, position) => {
+        if (!current() || controller.signal.aborted) return;
         retain(png, {
           requestId: id, previousRequestId, prompt: prompt as string, conditioning,
           model, recipe: ARTWORK_RECIPE, baseRevision: ARTWORK_REVISION, adapterSha: null,
           weightsSha: ARTWORK_WEIGHTS_SHA, seed: seeds[position]!, createdAt,
         });
       }, (position) => {
+        if (!current() || controller.signal.aborted) return;
         phase = 'render';
         index = position;
       }).then(() => {
-        phase = 'ready';
+        if (current() && !controller.signal.aborted) phase = 'ready';
       }).catch((failure: unknown) => {
-        if (controller.signal.aborted) return;
+        if (!current() || controller.signal.aborted) return;
         const code = failure instanceof Error ? failure.message : '';
         error = /^E_GEN_(FILES|INTEGRITY)$/.test(code) ? code : 'E_GEN_FAILED';
         phase = 'failed';
@@ -184,11 +202,12 @@ export function installGeneration(
     const lines = createInterface({ input: proc.stdout });
     proc.stderr.resume(); // Library messages may contain local paths.
     const timer = setTimeout(() => {
+      if (!current()) return;
       error = 'E_GEN_TIMEOUT';
       stop('failed');
     }, 300000);
     lines.on('line', (line) => {
-      if (child !== proc || phase === 'cancelled' || phase === 'failed') return;
+      if (child !== proc || !current() || phase === 'cancelled' || phase === 'failed') return;
       try {
         if (line.length > 2200000) throw Error();
         const m = JSON.parse(line);
@@ -239,6 +258,7 @@ export function installGeneration(
     });
     proc.stdin.on('error', () => {});
     proc.on('error', () => {
+      if (!current()) return;
       error = 'E_GEN_ENV';
       phase = 'failed';
     });
@@ -246,8 +266,9 @@ export function installGeneration(
       clearTimeout(timer);
       lines.close();
       if (child !== proc) return;
+      stoppingChild = null;
       child = null;
-      if (!requestId) {
+      if (!current()) {
         phase = 'idle';
         return;
       }
@@ -266,6 +287,8 @@ export function installGeneration(
     async (event, action: string, args: Record<string, unknown> = {}) => {
       trusted(event);
       try {
+        if (args.sessionId !== undefined && args.sessionId !== session.generationSession())
+          throw Error('E_GEN_STALE');
         if (action !== 'view' && !available) throw Error('E_GEN_UNAVAILABLE');
         if (action === 'weights-info') {
           await shell.openExternal(
@@ -288,14 +311,9 @@ export function installGeneration(
           }
         } else if (action === 'start') start(args.prompt, args.model, args.seed);
         else if (action === 'cancel') stop();
-        else if (action === 'discard') {
-          stop();
-          store.clear();
-          selected = null;
-          requestId = null;
-          error = null;
-          if (!child && !product) phase = 'idle';
-        } else if (action === 'select' || action === 'adopt') {
+        else if (action === 'discard') discard();
+        else if (action === 'select' || action === 'adopt') {
+          if (!owner || owner !== session.generationSession()) throw Error('E_GEN_STALE');
           const found = typeof args.id === 'string' ? store.get(args.id) : undefined;
           if (!found) throw Error('E_GEN_STALE');
           if (action === 'adopt')
@@ -311,8 +329,7 @@ export function installGeneration(
     },
   );
   win.once('closed', () => {
-    stop();
-    store.clear();
+    discard();
     unsubscribe();
     ipcMain.removeHandler('generation:local');
   });
@@ -344,6 +361,7 @@ export function installGeneration(
     });
   }
   function resource(id: string, original: boolean): Buffer | undefined {
+    if (!owner || owner !== session.generationSession()) return undefined;
     const entry = store.get(id);
     return original ? entry?.png : entry?.thumbnail;
   }

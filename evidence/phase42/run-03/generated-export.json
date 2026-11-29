@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "version": "0.27.2",
+  "candidateZipSha256": "ba9e658e8acbd5f9bb249d07bf9937d30205d8bf43e2da65e974a14a143f224a",
+  "appAsarSha256": "4eedc811aac25597036f488536635a6dbf3afc38f767a48a9175ac226e78d32d",
+  "model": "stable-diffusion-v1-5",
+  "weightsSha256": "6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa",
+  "seed": 38011,
+  "visibleRegionsEdited": [
+    "eye_right",
+    "eye_left",
+    "mouth"
+  ],
+  "expressionsSaved": 3,
+  "nativeAfterEditorExit": {
+    "version": "0.8.7",
+    "exeSha": "5c905b9d9b38118b5699ed414fc1bc2848b87ad0e24858e45ad5759d4c64c17e",
+    "rows": [
+      {
+        "id": "revision-1",
+        "matchedInliers": 31,
+        "opened": true,
+        "windowPixelsSha": "dff97a4bba11f19436b3fd7eb06ec0ec67d3761ec8cbf58225f042b44691d9a5"
+      },
+      {
+        "id": "revision-2",
+        "matchedInliers": 26,
+        "opened": true,
+        "windowPixelsSha": "46dc9fa1e7b7c8336cee6b16312a076997f730532a547eb9a1ab01e2f02a87e4"
+      }
+    ]
+  },
+  "exports": [
+    {
+      "sourceSha": "2c7e01fd85fa9728a8cddf020e7c854319352263a00b87a683e672baa87bda91",
+      "revision": 3,
+      "sha256": "adc7c5b3aa00aa29bb4827ee9d8a787db2099e94ad157e52b728e0f7b52bdd97",
+      "bytes": 25967149,
+      "target": "0.8.7"
+    },
+    {
+      "sourceSha": "2c7e01fd85fa9728a8cddf020e7c854319352263a00b87a683e672baa87bda91",
+      "revision": 7,
+      "sha256": "11e7a0536cc4867a392d289e2e0960b911bf3dff18f6e4352a709d44282446e2",
+      "bytes": 25972401,
+      "target": "0.8.7"
+    }
+  ],
+  "provenance": {
+    "model": "stable-diffusion-v1-5",
+    "pngSha": "2c7e01fd85fa9728a8cddf020e7c854319352263a00b87a683e672baa87bda91",
+    "initialRevision": 3,
+    "savedRevision": 7,
+    "previousEdits": 2,
+    "savedEdits": 6
+  },
+  "limitedCandidate": {
+    "seed": 3,
+    "reason": "CORE_BINDING",
+    "visibleEyeRegions": false,
+    "exportBlocked": true
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "character": {
+    "passed": true,
+    "records": [
+      {
+        "route": "parts",
+        "movedAndReopened": true,
+        "identity": true,
+        "greetingMs": 7387,
+        "nameInGreeting": true,
+        "nameInReply": true,
+        "appearanceInReply": true,
+        "personaInReply": true
+      },
+      {
+        "route": "single-image",
+        "movedAndReopened": true,
+        "identity": true,
+        "greetingMs": 1244,
+        "nameInGreeting": true,
+        "nameInReply": true,
+        "appearanceInReply": true
+      },
+      {
+        "route": "split-image",
+        "movedAndReopened": true,
+        "identity": true,
+        "greetingMs": 1258,
+        "nameInGreeting": true,
+        "nameInReply": true,
+        "appearanceInReply": true
+      },
+      {
+        "route": "generated-image",
+        "movedAndReopened": true,
+        "identity": true,
+        "greetingMs": 1133,
+        "nameInGreeting": true,
+        "nameInReply": true,
+        "appearanceInReply": true
+      }
+    ],
+    "deviceCalls": 0,
+    "bundledModel": true,
+    "independent3D": true,
+    "generationIsolated": true,
+    "longHistory": true
+  },
+  "packaged": true,
+  "appVersion": "0.27.2",
+  "channel": "release",
+  "worker": {
+    "workerVersion": "0.1.0",
+    "python": "3.14.10",
+    "frozen": true,
+    "dependencyFilesInsideBundle": true,
+    "modelSha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+    "modelLoaded": true,
+    "cameraOpened": false,
+    "microphoneOpened": false,
+    "dependencies": {
+      "numpy": "2.5.5",
+      "opencv": "5.0.0",
+      "mediapipe": "1.2.3",
+      "sounddevice": "0.5.6",
+      "pillow": "13.0.0"
+    }
+  },
+  "zip": {
+    "bytes": 831199058,
+    "sha256": "ba9e658e8acbd5f9bb249d07bf9937d30205d8bf43e2da65e974a14a143f224a"
+  },
+  "reopened": {
+    "passed": true,
+    "records": [
+      {
+        "route": "parts",
+        "movedAndReopened": true,
+        "identity": true,
+        "greetingMs": 3027,
+        "nameInGreeting": true,
+        "nameInReply": true,
+        "appearanceInReply": true,
+        "personaInReply": true
+      }
+    ],
+    "deviceCalls": 0,
+    "bundledModel": true,
+    "independent3D": true,
+    "freshProfile": true
+  }
+}

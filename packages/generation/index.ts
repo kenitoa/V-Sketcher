@@ -165,6 +165,7 @@ const hair = new RegExp(
 const eyes = new RegExp('^(' + color + ')\\s*(?:눈동자|눈)');
 const garment = new RegExp('^(?:(' + color + ')\\s*)?(' + alternatives(clothes) + ')');
 const accessory = new RegExp('^(?:액세서리\\s*)?(' + alternatives(extras) + ')');
+const framing = /^(?:셀 채색|정면에 가까운|정면|상반신|캐릭터|한 명|한명|그리고|착용한|입은|쓰고|쓴|가진|그려주세요|그려줘|으로|이며|이고|에|와|과|의|을|를|은|는|로|[.,，·\s]+)/;
 export class UnsupportedClause extends Error {
   constructor(readonly clause: string) {
     super('E_GEN_UNSUPPORTED');
@@ -211,14 +212,14 @@ export function describe(raw: unknown): string {
       add('garment', clothes[g[2]!]);
       add('fabric', colors[g[1] ?? '']);
       consumed = g[0];
+    } else if (rest.startsWith('둥글게 부푼 곱슬머리')) {
+      add('hairStyle', 'voluminous curly hair');
+      consumed = '둥글게 부푼 곱슬머리';
     } else if (a) {
       add('accessory', extras[a[1]!]);
       consumed = a[0];
     } else {
-      const join =
-        /^(?:정면|상반신|캐릭터|한 명|한명|그리고|착용한|입은|쓰고|쓴|가진|그려주세요|그려줘|으로|이며|이고|에|와|과|의|을|를|은|는|로|[.,，·\s]+)/.exec(
-          rest,
-        );
+      const join = framing.exec(rest);
       if (!join) {
         const offset = normalized.length - rest.length;
         const prev =
@@ -238,6 +239,7 @@ export function describe(raw: unknown): string {
     attrs.has('hair') || attrs.has('length')
       ? [attrs.get('length'), attrs.get('hair'), 'hair'].filter(Boolean).join(' ')
       : '',
+    attrs.get('hairStyle'),
     attrs.has('eyes') ? attrs.get('eyes') + ' eyes' : '',
     attrs.get('accessory'),
   ].filter(Boolean);

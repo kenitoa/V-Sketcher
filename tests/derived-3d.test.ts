@@ -44,6 +44,25 @@ function candidate(p: DerivedProject) {
   const g = gridSize(p.texture.width, p.texture.height);
   return sample(g.width, g.height, p.texture.sha256);
 }
+test('independent and inherited 3D profiles survive transfer and metadata edits preserve a pending shape', async () => {
+  const root = scratchPath('3d-character'), store = new DerivedStore(join(root, 'writer'));
+  const png = await readFile('assets/product/parts/eyes-a-clean.png');
+  const original = createProject('원본', 'parts');
+  original.character = { appearance: '파란 재킷', persona: '원본 말투' };
+  for (const source of [null, sourceSnapshot(original)]) {
+    const p = await store.create('하린', source, png);
+    await store.update(p.id, 0, { kind: 'stage', volume: candidate(p) });
+    const value = { appearance: '은색 머리', persona: '별을 보는 안내자' };
+    await store.update(p.id, 1, { kind: 'character', value });
+    const ready = await store.update(p.id, 2, { kind: 'apply' });
+    assert.deepEqual(ready.source, source);
+    const path = join(root, p.id + '.sketch3d');
+    await store.exportFile(p.id, ready.revision, path);
+    const copy = await new DerivedStore(join(root, 'reader')).importFile(path);
+    assert.deepEqual(copy.project.character, value);
+    await assert.rejects(store.update(p.id, 3, { kind: 'character', value: { ...value, persona: 'x'.repeat(601) } }), /FORMAT/);
+  }
+});
 test('prepared shell maps calibrated detector samples, resolves competing mouth inputs and expires stale packets', () => {
   const signals = new ShellSignals(),
     mapper = new TrackingMapper(),

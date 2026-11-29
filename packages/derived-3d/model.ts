@@ -61,6 +61,7 @@ export interface DerivedProject {
   name: string;
   revision: number;
   source: Source | null;
+  character?: NonNullable<Project['character']>;
   texture: { sha256: string; width: number; height: number };
   applied: Volume | null;
   candidate: { baseRevision: number; volume: Volume } | null;
@@ -70,6 +71,7 @@ export interface DerivedProject {
     { state: 'unprepared' } | ExpressionDraft | { state: 'prepared'; presets: PosePreset[] };
 }
 export type Change =
+  | { kind: 'character'; value: NonNullable<Project['character']> }
   | { kind: 'stage'; volume: Volume }
   | { kind: 'apply' }
   | { kind: 'discard' }
@@ -226,13 +228,11 @@ export function validate(p: DerivedProject) {
           (a) => a && id(a.id) && title(a.name) && title(a.role) && typeof a.visible === 'boolean',
         ),
     );
-    if (s.character !== undefined)
-      requireValue(
-        s.character &&
-        typeof s.character.appearance === 'string' && s.character.appearance.length <= 600 &&
-        typeof s.character.persona === 'string' && s.character.persona.length <= 600,
-      );
   }
+  for (const character of [s?.character, p.character])
+    if (character !== undefined)
+      requireValue(character && typeof character.appearance === 'string' && character.appearance.length <= 600 &&
+        typeof character.persona === 'string' && character.persona.length <= 600);
   if (p.applied !== null) checkVolume(p.applied, p.texture);
   if (p.appearance !== undefined) {
     requireValue(p.applied);
@@ -250,6 +250,14 @@ export function changed(p: DerivedProject, expected: number, change: Change): De
   requireValue(p.revision === expected, 'E_3D_STALE');
   const next = { ...p, revision: expected + 1 };
   switch (change.kind) {
+    case 'character':
+      requireValue(change.value && typeof change.value.appearance === 'string' && change.value.appearance.length <= 600 &&
+        typeof change.value.persona === 'string' && change.value.persona.length <= 600);
+      next.character = { appearance: change.value.appearance.trim(), persona: change.value.persona.trim() };
+      // Editing dialogue metadata does not invalidate a pending geometry candidate.
+      if (p.candidate?.baseRevision === expected - 1)
+        next.candidate = { ...p.candidate, baseRevision: expected };
+      break;
     case 'author':
       requireValue(p.applied && change.value && change.value.appearance);
       next.appearance = change.value.appearance;

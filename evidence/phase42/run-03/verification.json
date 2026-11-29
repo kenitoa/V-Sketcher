@@ -1,0 +1,46 @@
+{
+  "nodeTests": 379,
+  "pythonTests": 73,
+  "requiredLocalGatePassed": true,
+  "packagedCharacterRoutes": 4,
+  "artworkBinaryHashes": {
+    "sd-cli.exe": "92af59f15fc6cf36a95a9ba32e548fecc9c4c965f1d613d5dba1bb3070b095cb",
+    "stable-diffusion.dll": "76481b56365aa6a35dda34976d6657f9f0bdb97810df99b33caeb845ba77518e",
+    "ggml-vulkan.dll": "342c9c0af02937d9bb48b9b7f8d4cf70b1933222d1faef6373d723f2accac946"
+  },
+  "externalRuntime": {
+    "inputs": 20,
+    "firstPass": 19,
+    "afterManualCorrection": 20
+  },
+  "observationConsole": {
+    "passed": true,
+    "consentGuard": true,
+    "firstMilestoneImmutable": true,
+    "timerSegmentsRecorded": true,
+    "assistanceRecorded": true,
+    "finishedRecordProtected": true,
+    "followupWindowVisible": true,
+    "privateImportRejected": true,
+    "externalNetworkBlocked": true,
+    "simulation": true,
+    "realNoviceObservations": 0,
+    "rawMediaCollected": false
+  },
+  "checklist": {
+    "previouslyPending": 35,
+    "verified": [
+      "T-209",
+      "T-401"
+    ],
+    "broadcastExcluded": [
+      "T-274",
+      "T-276",
+      "T-307"
+    ],
+    "remaining": 30
+  },
+  "independentWindowsVerified": false,
+  "independentRaterBallots": 0,
+  "noviceSessionsObserved": 0
+}

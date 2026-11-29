@@ -9,6 +9,8 @@ contextBridge.exposeInMainWorld(
   'studio',
   Object.freeze({
     character: Object.freeze({
+      savePersona: (source: string, previous: string, value: string) =>
+        ipcRenderer.invoke('character:save-persona', source, previous, value),
       models: (source: string, id: string, port: number) => ipcRenderer.invoke('character:models', source, id, port),
       reply: (source: string, id: string, profile: unknown, history: unknown, message: string | null) =>
         ipcRenderer.invoke('character:reply', source, id, profile, history, message),

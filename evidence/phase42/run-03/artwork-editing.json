@@ -1,0 +1,1167 @@
+{
+  "version": "0.27.3",
+  "scope": "Diagnostic replay on the prior editing set. Product SD1.5 images, developer build editor, independent Inochi Session after editor exit. No human identity or artwork-quality attestation.",
+  "candidates": 20,
+  "sourceSeed": 370101,
+  "savedAndReopened": 20,
+  "exports": 19,
+  "independentlyOpened": 19,
+  "inputs": [
+    {
+      "id": "clip_09953",
+      "file": "clip_09953-370101.png",
+      "pngSha": "ffb8277edadebfa702ea8e9bfbfc189489e01f210920dc669f1aacfc9414810f",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_03750",
+      "file": "clip_03750-370101.png",
+      "pngSha": "820291f579651e925dae15c602dcbbb6ae32d8415f196d728c5cf4e79380e42d",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_05899",
+      "file": "clip_05899-370101.png",
+      "pngSha": "170817073eb52fc209f6aeb40825b5a5585c582fb1b51d8b5725e7b98910ce4e",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_04855",
+      "file": "clip_04855-370101.png",
+      "pngSha": "8b80e299047f34a4771b653e127efa42f4433e81d195f0c3791db3b337e03af6",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_05303",
+      "file": "clip_05303-370101.png",
+      "pngSha": "5de44eff35c598701a8e771dfd006953d00f074e428b15915cdd730ff579704a",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_05064",
+      "file": "clip_05064-370101.png",
+      "pngSha": "55bc5362b2b70dcce868c8fe13bae19835416c73afb5f8872a5b20c38ed71de1",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_08129",
+      "file": "clip_08129-370101.png",
+      "pngSha": "4cc674c2567fcf2bf42e697737d663b189baafcf23f0d48141ee2bc6ea7821a8",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_04310",
+      "file": "clip_04310-370101.png",
+      "pngSha": "c65b10b2dc2c8dba12d183357d9a305bff50ef4058c61966d58c07bf3b6f4273",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_10043",
+      "file": "clip_10043-370101.png",
+      "pngSha": "0c4a33a259c3254c1e4bb769a00aaf6ee0bac6f833c628f4e5560df6f99621f5",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_05697",
+      "file": "clip_05697-370101.png",
+      "pngSha": "e062c8947893903e9bc35a9c9cffb221b96185aacc3176f553553f76ee12d0a0",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_09026",
+      "file": "clip_09026-370101.png",
+      "pngSha": "cfd4d6ae4b5f8841e2d5180ba1ecf5fe20f45c0994d318b0c821127b69a1da95",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_00568",
+      "file": "clip_00568-370101.png",
+      "pngSha": "32a3b2ae316739393b4d25f6bf6bee5d60ed66844857311369680739213c300e",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_05712",
+      "file": "clip_05712-370101.png",
+      "pngSha": "6848019fad4149266f23d4d3a94c1d6ea7eac8a2021b53bd00406a3ce84d99ce",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_11189",
+      "file": "clip_11189-370101.png",
+      "pngSha": "a0a68448cb5cf63d85f37ef62957a8467f7820a3bcf64d1385de72218dccf043",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_01475",
+      "file": "clip_01475-370101.png",
+      "pngSha": "b7cd56186821c23961accb09253caa2fad8960f906bf807e732b16d646a368b9",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_02216",
+      "file": "clip_02216-370101.png",
+      "pngSha": "2e3a3937bd0b59e46786ca037dd6d9d4d09f2caf499eef0046e818b3b2920df4",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_02803",
+      "file": "clip_02803-370101.png",
+      "pngSha": "7e5b86280531ad341886137494a693053ffe2613ecda036431a2e999b8f64b60",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_09455",
+      "file": "clip_09455-370101.png",
+      "pngSha": "9c761df3a47c359e1fc0e9b68cab975d43a2812daf29aeb468dd9c8459445bcb",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_10700",
+      "file": "clip_10700-370101.png",
+      "pngSha": "146872ed715d9f64c9fc3212dafaa8380070a273517ec8f8a36b02cbe1d8dd7c",
+      "seed": 370101,
+      "status": "generated"
+    },
+    {
+      "id": "clip_05648",
+      "file": "clip_05648-370101.png",
+      "pngSha": "e5c7fb7bf9a434a7341fc32ecfecd2db3c450fd89bedbebf3c11ed6139050d0d",
+      "seed": 370101,
+      "status": "generated"
+    }
+  ],
+  "editor": [
+    {
+      "id": "clip_09953",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 8.876600000023842,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "1c4e45b5a5ad76c4f3bf36c08cb0629d148f003383a38c4d1f8caecf3b1f9f38",
+        "bytes": 27477549
+      },
+      "actions": 8,
+      "wallSeconds": 15.805
+    },
+    {
+      "id": "clip_03750",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 11.035,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "4a24a6ec79b1a37920c8236d698ea348de40488fbeee9f463b1856884f47ad5f",
+        "bytes": 28062868
+      },
+      "actions": 8,
+      "wallSeconds": 17.9135
+    },
+    {
+      "id": "clip_05899",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 9.660100000023842,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "8affbabf35f54eccf86a170e6ad9307ac5d21360aad15d8f67fb8df1605bb09e",
+        "bytes": 27192324
+      },
+      "actions": 8,
+      "wallSeconds": 16.48210000002384
+    },
+    {
+      "id": "clip_04855",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 11.420900000035763,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "7c1da398317530bbca21787c6ad57c79d4288bf24a68d13ef612b4dd71d264a0",
+        "bytes": 27964393
+      },
+      "actions": 8,
+      "wallSeconds": 18.67110000002384
+    },
+    {
+      "id": "clip_05303",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 8.71019999998808,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "0eecb87dbea78d2a417d5f617bd6b8b77635298e9d71c87bfa4bce1a2f15f481",
+        "bytes": 27784512
+      },
+      "actions": 8,
+      "wallSeconds": 15.9035
+    },
+    {
+      "id": "clip_05064",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 8.328900000035762,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "988e5ebc98585a5be4b2c8e6115e0f9a3246bf87a63b21f34e33a19a466b8572",
+        "bytes": 26035352
+      },
+      "actions": 8,
+      "wallSeconds": 15.130900000035762
+    },
+    {
+      "id": "clip_08129",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 7.876300000011921,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "601785f91be27d72054c14bdb0e0d6200d1671f92746a7276b409255a33cf9a6",
+        "bytes": 27090156
+      },
+      "actions": 8,
+      "wallSeconds": 14.675600000023842
+    },
+    {
+      "id": "clip_04310",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 9.738699999988079,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "addf8635b76d1fab3fb79cbca19340ec027ddbe42f418e1570cf6ce7e23329b4",
+        "bytes": 28332453
+      },
+      "actions": 8,
+      "wallSeconds": 16.96969999998808
+    },
+    {
+      "id": "clip_10043",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 8.966099999964237,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "81ac87f3a0780435d80caaaf7dca3982a152c8c3534f4eb989ea56c0b115d6a1",
+        "bytes": 27673199
+      },
+      "actions": 8,
+      "wallSeconds": 15.567399999976159
+    },
+    {
+      "id": "clip_05697",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 8.69080000001192,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "cee41a1689015f59811f9fadc8e1950000f0103adf89ca0d65b7b1674bba94eb",
+        "bytes": 27592010
+      },
+      "actions": 8,
+      "wallSeconds": 15.553400000035763
+    },
+    {
+      "id": "clip_09026",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": false,
+          "cycles": 0
+        },
+        "eye_right": {
+          "supported": false,
+          "cycles": 0
+        },
+        "mouth": {
+          "supported": false,
+          "cycles": 0
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "partial",
+      "prepActions": 5,
+      "prepSeconds": 10.817800000011921,
+      "error": "E_PREFLIGHT",
+      "actions": 8,
+      "wallSeconds": 12.97319999998808
+    },
+    {
+      "id": "clip_00568",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 12.757299999952316,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "c33f5b0cf3638b27a9655c82586df2e53cb9ff59bd6e9f89ec2ac553a5e16479",
+        "bytes": 26991397
+      },
+      "actions": 8,
+      "wallSeconds": 19.94969999998808
+    },
+    {
+      "id": "clip_05712",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 10.628799999952316,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "4bff75bfdbc975afadccefb9dec09b1dd88fb1cd8d4c0770b4d8342c9dcf341d",
+        "bytes": 26296100
+      },
+      "actions": 8,
+      "wallSeconds": 17.937
+    },
+    {
+      "id": "clip_11189",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 13.493199999988079,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "9b368c99a38c77251270c78e9290345cd863f2a41a3d4fffd1e9e592dbe8f0c9",
+        "bytes": 27387101
+      },
+      "actions": 8,
+      "wallSeconds": 20.81989999997616
+    },
+    {
+      "id": "clip_01475",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 9.163299999952317,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "87cef56b74d76c502ebd45c42d2f2ac90075be05e2cb6bd20ee611931dc8686d",
+        "bytes": 27164253
+      },
+      "actions": 8,
+      "wallSeconds": 16.127299999952317
+    },
+    {
+      "id": "clip_02216",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 9.047899999976158,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "daa5dbb6629a4b8393a59a34ea12413790c9625ca5fda56411a230171440adab",
+        "bytes": 27517521
+      },
+      "actions": 8,
+      "wallSeconds": 15.775899999976158
+    },
+    {
+      "id": "clip_02803",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 8.426700000047683,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "34d86d3943fda31cf78a5277872c3268ee49fb09cc8df6a252cd9db417a291da",
+        "bytes": 27832917
+      },
+      "actions": 8,
+      "wallSeconds": 14.838600000023842
+    },
+    {
+      "id": "clip_09455",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 10.6905,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "17653513bdb703bf5bf04fd6875ae6fc08a50e9727ed3593f5b0c4e3cbd84db8",
+        "bytes": 27294514
+      },
+      "actions": 8,
+      "wallSeconds": 17.89580000001192
+    },
+    {
+      "id": "clip_10700",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 13.213399999976158,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "73948d1d933fa3f23ac35fec28c21acddbb2118bf25c41b87eb99c175d040571",
+        "bytes": 27793466
+      },
+      "actions": 8,
+      "wallSeconds": 21.40619999998808
+    },
+    {
+      "id": "clip_05648",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "ready",
+      "prepActions": 5,
+      "prepSeconds": 10.451899999976158,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "8c2e8ef03e8b3a0b13a24f7f76e8b20bb2ee42249c7e91b8cfec5f7a5fdc97f8",
+        "bytes": 27184363
+      },
+      "actions": 8,
+      "wallSeconds": 18.04339999997616
+    }
+  ],
+  "native": {
+    "version": "0.8.7",
+    "exeSha": "5c905b9d9b38118b5699ed414fc1bc2848b87ad0e24858e45ad5759d4c64c17e",
+    "rows": [
+      {
+        "id": "clip_09953",
+        "matchedInliers": 114,
+        "opened": true,
+        "windowPixelsSha": "f6b01687d71e3e5cdcdc09a402f22db1f41c2bf2962d884426a9ea3197ad6f97"
+      },
+      {
+        "id": "clip_03750",
+        "matchedInliers": 60,
+        "opened": true,
+        "windowPixelsSha": "4a3a757eebc29e37f9bfa450fe24308f1b2940699bb4c8c24e550e7a2fbd1e15"
+      },
+      {
+        "id": "clip_05899",
+        "matchedInliers": 73,
+        "opened": true,
+        "windowPixelsSha": "6aec5ef7f2849e94d640658c3e1ada3a79b837b7ede34ab8896966b1d16d74fa"
+      },
+      {
+        "id": "clip_04855",
+        "matchedInliers": 58,
+        "opened": true,
+        "windowPixelsSha": "b81b4b62fdfb9c1f9f1ef87d383b06e68b4ae6ccbba6dcc3faa08f6694b4c7f5"
+      },
+      {
+        "id": "clip_05303",
+        "matchedInliers": 84,
+        "opened": true,
+        "windowPixelsSha": "347c35d32529645e729b5b1638b9980838f72f928a412eb080e7754319d135ef"
+      },
+      {
+        "id": "clip_05064",
+        "matchedInliers": 112,
+        "opened": true,
+        "windowPixelsSha": "aa84cf9571c24538e51aefed01fc600aa579cb49d90ac7691ebbc21a5a3a5883"
+      },
+      {
+        "id": "clip_08129",
+        "matchedInliers": 91,
+        "opened": true,
+        "windowPixelsSha": "027fadc4785d5946c35f48373549b5e602a7f62a78cc2af692926e01977fabd7"
+      },
+      {
+        "id": "clip_04310",
+        "matchedInliers": 40,
+        "opened": true,
+        "windowPixelsSha": "98d538cc167abc2205827283d175da607987084d140ff6b7834de829196a3f87"
+      },
+      {
+        "id": "clip_10043",
+        "matchedInliers": 44,
+        "opened": true,
+        "windowPixelsSha": "5236a7b8fb24316a254ba94f96bc0b631496a65425aa5e059cc135b737cbe945"
+      },
+      {
+        "id": "clip_05697",
+        "matchedInliers": 31,
+        "opened": true,
+        "windowPixelsSha": "d83424a290758733e960f402d46f311772d0243968ad33acfb118588c11f6bb6"
+      },
+      {
+        "id": "clip_09026",
+        "opened": false,
+        "status": "no-export"
+      },
+      {
+        "id": "clip_00568",
+        "matchedInliers": 78,
+        "opened": true,
+        "windowPixelsSha": "61e9d67246fcc59c5381d894c4ef7deaea2e4cd5884b21065cc9f9a49e0bed80"
+      },
+      {
+        "id": "clip_05712",
+        "matchedInliers": 71,
+        "opened": true,
+        "windowPixelsSha": "0c1a28c5bd6c77d851f4fe1a615f8af0ef41d0b6f10478dafb560a70dedef265"
+      },
+      {
+        "id": "clip_11189",
+        "matchedInliers": 84,
+        "opened": true,
+        "windowPixelsSha": "18beb915a8ccb21c14dff5812170a293b93ab03de038a1b6dddd1d0599afbc69"
+      },
+      {
+        "id": "clip_01475",
+        "matchedInliers": 71,
+        "opened": true,
+        "windowPixelsSha": "f1ac3f50b3a40d4a3e403edbe7071eb9d610c091a828019b6e01b62045d840d6"
+      },
+      {
+        "id": "clip_02216",
+        "matchedInliers": 64,
+        "opened": true,
+        "windowPixelsSha": "d37e77d8d2336afe4d678a04bcf79e0454007bcf8854c61844722d66b91bf095"
+      },
+      {
+        "id": "clip_02803",
+        "matchedInliers": 95,
+        "opened": true,
+        "windowPixelsSha": "eff3f295f691fb4f191c6b99af57976f93c2ed596f234f8a8136a54e65f12c61"
+      },
+      {
+        "id": "clip_09455",
+        "matchedInliers": 70,
+        "opened": true,
+        "windowPixelsSha": "b3987055a4354b3c74cb655696b1443e014262250e56a274433cb5299a5c70dc"
+      },
+      {
+        "id": "clip_10700",
+        "matchedInliers": 57,
+        "opened": true,
+        "windowPixelsSha": "ff86bfc138ed4858a356fd41be0911e85b34ba0f11f2234c44344f715fda3057"
+      },
+      {
+        "id": "clip_05648",
+        "matchedInliers": 133,
+        "opened": true,
+        "windowPixelsSha": "2049f5b132f8b353ad7884dd48e090e80af98ae15985bba2570e1144185d4aff"
+      }
+    ]
+  }
+}

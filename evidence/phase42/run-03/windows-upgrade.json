@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "scope": "Local Windows upgrade and rollback",
+  "osBuild": "26300",
+  "candidate": {
+    "version": "0.27.3",
+    "sha256": "36dc67d0ce79ba0f543979f409ad83592116f1b688f372b01e33b587aea9ade0"
+  },
+  "previous": {
+    "version": "0.27.2",
+    "sha256": "ba9e658e8acbd5f9bb249d07bf9937d30205d8bf43e2da65e974a14a143f224a"
+  },
+  "verifiedStages": [
+    {
+      "stage": "character-routes",
+      "version": "0.27.3",
+      "passed": true,
+      "reportSha256": "9c91d75ee6b42361ff52b5a12e094f1ba6beb2ca3fffb25396f8cb56c6dc2af7"
+    },
+    {
+      "stage": "settings",
+      "version": "0.27.3",
+      "passed": true,
+      "reportSha256": "1ac2c201791e20fb619b1f160e665004b8b9d02b508299cc89e77413a3be7419"
+    },
+    {
+      "stage": "before-update",
+      "version": "0.27.2",
+      "passed": true,
+      "reportSha256": "d58e75486f6d4a7bd194afa6dd425b72497260a69b409dc8136ea025e76a4043"
+    },
+    {
+      "stage": "after-update",
+      "version": "0.27.3",
+      "passed": true,
+      "reportSha256": "76c0c4b202ab7d82cbaa5ea7998118998d94a3b467fb2591d242247aa5e7ab99"
+    },
+    {
+      "stage": "after-rollback",
+      "version": "0.27.2",
+      "passed": true,
+      "reportSha256": "a668b71b61f0f5d00c8c87a30fe3f1b9421a8f451c84ebef6f10efc48eca60b7"
+    }
+  ],
+  "updateVerified": true,
+  "previousVersionRestored": true,
+  "preservedProjectSha256": "71ed889bfbbfa6932247a7d6b0ce12b8f6da11bf79e20ac88498b129f27e341f",
+  "ownedTemporaryFilesRemoved": true,
+  "cleanWindowsVerified": false,
+  "cleanGuestAvailability": {
+    "elevated": false,
+    "windowsSandboxFeature": "disabled",
+    "hyperVFeature": "disabled",
+    "installedDesktopVmCommands": 0
+  },
+  "priorAttempt": {
+    "failedStage": "previous",
+    "code": "E_CLEAN_PROCESS",
+    "artworkGenerationTested": true,
+    "completed": [
+      "character-routes",
+      "settings"
+    ]
+  }
+}

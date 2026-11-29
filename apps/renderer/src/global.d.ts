@@ -58,7 +58,9 @@ declare global {
     guideSelfCheck?: (openExisting?: boolean,externalGlb?:boolean) => Promise<Record<string, unknown>>;
     environmentSelfCheck?: () => Promise<Record<string, unknown>>;
     studio: {
-      character: import('../../../packages/execution/character-chat').CharacterChatAPI;
+      character: import('../../../packages/execution/character-chat').CharacterChatAPI & {
+        savePersona(source: string, previous: string, value: string): Promise<boolean>;
+      };
       generation: import('../../../packages/generation').GenerationBridge;
       derived: import('../../../packages/derived-3d/bridge').DerivedBridge;
       settings: import('../../../packages/settings').SettingsAPI;

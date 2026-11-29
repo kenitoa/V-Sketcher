@@ -81,7 +81,7 @@
           <button data-kind="automatic-result">첫 자동 결과 확인</button
           ><button data-kind="first-motion">눈·입·고개 첫 움직임 확인</button
           ><button data-kind="saved-reopened">저장·닫기·재열기 확인</button
-          ><button data-kind="obs-received">실제 OBS 수신 확인</button
+          ><button data-kind="character-chat">재열기 후 저장한 캐릭터로 첫 AI 대화 확인</button
           ><button data-kind="independent-runtime">앱 종료 후 외부 독립 구동 확인</button>
         </div>
         <div class="grid">
@@ -115,7 +115,7 @@
             <option value="next-action">다음 행동 찾기</option>
             <option value="art-correction">모양·부위 보정</option>
             <option value="device">장치·추적</option>
-            <option value="broadcast">방송 연결</option>
+            <option value="character-chat">캐릭터 대화</option>
             <option value="external">외부 파일 사용</option>
             <option value="installation">설치·업데이트</option>
             <option value="other">기타</option>
@@ -155,8 +155,8 @@
           <ol>
             <li>배정한 경로에서 캐릭터를 만들고 원하는 한 군데를 보정한다.</li>
             <li>눈·입·고개를 움직여 보고 저장·닫기·재열기로 보존을 확인한다.</li>
-            <li>실제 OBS 미리보기에서 투명 아바타와 움직임·표정을 확인한다.</li>
-            <li>INP를 저장하고 앱을 종료한 상태에서 Inochi Session으로 독립 사용한다.</li>
+            <li>재열기한 캐릭터로 첫 대화를 시작하고 이름이나 외형에 관한 답을 확인한다.</li>
+            <li>추가 외부 사용 과제를 수행하면 INP를 저장하고 앱을 종료한 뒤 Inochi Session에서 확인한다.</li>
             <li>
               실패·중단도 종료 기록에 포함한다. 앱 도움말은 허용하되 힌트·대리 클릭은 별도 기록한다.
             </li>
@@ -174,14 +174,14 @@
       const CANDIDATE=__CANDIDATE__;
       const $=id=>document.getElementById(id),safe=v=>typeof v==='string'&&!/(?:(?<![A-Za-z])[A-Za-z]:[\\/]|data:(?:image|audio)|@)/i.test(v);
       let record=null,started=0,last=0,segment='active',timer=null,running=false;
-      const labels={'automatic-result':'첫 자동 결과','first-motion':'첫 움직임','saved-reopened':'저장·재열기','obs-received':'OBS 수신','independent-runtime':'외부 독립 구동','correction':'보정','reanalysis':'재분석','help':'앱 도움말','hint':'힌트','proxy-click':'대리 조작','blocked':'막힘'};
+      const labels={'automatic-result':'첫 자동 결과','first-motion':'첫 움직임','saved-reopened':'저장·재열기','obs-received':'이전 방송 관찰','character-chat':'재열기 후 캐릭터 대화','independent-runtime':'외부 독립 구동','correction':'보정','reanalysis':'재분석','help':'앱 도움말','hint':'힌트','proxy-click':'대리 조작','blocked':'막힘'};
       function message(text){$('message').textContent=text;}
       function elapsed(){return Math.max(0,Math.round(performance.now()-started));}
       function accrue(){const now=elapsed();record.segmentsMs[segment]+=now-last;last=now;}
       function controls(){for(const button of document.querySelectorAll('#milestones button,#correction,#reanalysis,#help,#hint,#proxy,#blocked,#finish-success,#finish-blocked,#finish-abandoned'))button.disabled=!running;for(const id of ['participant','route','consent','novice','origin','observer'])$(id).disabled=!!record;$('segment').disabled=!running;$('start').disabled=!!record;$('download').disabled=!record||running;$('follow').disabled=!record||running||!record.finishedAt;}
       function windows(){if(!record?.finishedAt)return;const begin=Date.parse(record.startedAt),saved=record.events.find(e=>e.kind==='saved-reopened'&&e.outcome==='success');const days=Math.max(0,(Date.now()-begin)/86400000),repeat=saved?Math.max(0,(Date.now()-begin-saved.elapsedMs)/86400000):0;$('window-state').textContent='첫 사용 관찰 '+days.toFixed(1)+'/7일 · 정상 저장 후 반복 관찰 '+repeat.toFixed(1)+'/14일. 경과하지 않은 창은 진행 중입니다.';}
       function render(){const list=$('events');list.replaceChildren();for(const e of record?.events??[]){const li=document.createElement('li');li.textContent=(e.elapsedMs/1000).toFixed(1)+'초 · '+(labels[e.kind]??e.kind)+(e.part?' · '+e.part:'')+(e.obstacle?' · '+e.obstacle:'');list.append(li);}controls();windows();}
-      function event(kind,extra={}){if(!running)return;accrue();if(['first-motion','saved-reopened','obs-received','independent-runtime','automatic-result'].includes(kind)&&record.events.some(e=>e.kind===kind)){message('이 도달 시점은 이미 기록되어 있습니다. 최초 시간을 덮어쓰지 않습니다.');return;}record.events.push({kind,elapsedMs:elapsed(),outcome:'success',...extra});render();}
+      function event(kind,extra={}){if(!running)return;accrue();if(['first-motion','saved-reopened','character-chat','independent-runtime','automatic-result'].includes(kind)&&record.events.some(e=>e.kind===kind)){message('이 도달 시점은 이미 기록되어 있습니다. 최초 시간을 덮어쓰지 않습니다.');return;}record.events.push({kind,elapsedMs:elapsed(),outcome:'success',...extra});render();}
       $('candidate').textContent='후보 '+CANDIDATE.version+' · SHA-256 '+CANDIDATE.sha256;
       $('start').onclick=()=>{
        const id=$('participant').value.trim();if(!/^U29-\d{3,4}$/.test(id)||!$('consent').checked||!$('novice').checked){message('익명 ID·참여자 동의·초보자 자격을 기록한 뒤 시작하세요.');return;}

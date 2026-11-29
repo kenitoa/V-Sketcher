@@ -6,6 +6,7 @@ import {
   type ChangeRequest,
   type InputBasis,
 } from '../execution/changes';
+import { dialogueSource } from '../execution/character-chat';
 import {
   availableRunActions,
   freezeSnapshot,
@@ -165,6 +166,10 @@ export class ProjectSession {
     const source=p.assets.find(a=>a.id===p.inputAssetIds[0]);
     if (p.projectId!==projectId || !source?.generation || source.generation.candidateId!==candidateId) throw Error('E_GEN_STALE');
     return {source:this.cache.path(source), sha:source.fingerprint.sha256, caption:source.generation.prompt};
+  }
+  generationSession(): string | null {
+    const d = this.document;
+    return d && !this.readOnly && !this.stopped && d.flow.project().sourceType === 'single-image' ? d.id : null;
   }
   importGenerated(projectId: unknown, revision: unknown, bytes: Buffer, receipt: import('../generation').GenerationReceipt): void {
     const d = this.editable();
@@ -422,16 +427,38 @@ export class ProjectSession {
   activeRuntime(requestId: string): boolean {
     return this.runtimeLease?.requestId === requestId;
   }
+  private readonly savedRunPersonas = new WeakMap<RunLease, string>();
+  async saveRunPersona(source: string, previous: string, value: string): Promise<boolean> {
+    const lease = this.runtimeLease;
+    const d = this.editable();
+    if (!lease || !this.aiCharacter(source) || lease.sessionId !== d.id ||
+        this.saving || d.history.groupId || typeof value !== 'string' || value.length > 600)
+      return false;
+    const project = d.flow.project();
+    const persona = value.trim();
+    const current = project.character?.persona || '';
+    if (current !== persona) {
+      if (current !== previous) return false;
+      await this.edit({ type: 'edit', target: 'character-persona', value: persona,
+        expectedRevision: project.revision, id: null, parameterId: null, groupId: null });
+    }
+    if (this.document !== d || !this.aiCharacter(source) || !(await this.save(false)) ||
+        this.document !== d || !this.aiCharacter(source) || (d.flow.project().character?.persona || '') !== persona)
+      return false;
+    this.savedRunPersonas.set(this.runtimeLease!, persona);
+    return true;
+  }
   aiCharacter(requestId: string): import('../execution/character-chat').CharacterIdentity | null {
     const lease = this.runtimeLease;
-    if (lease?.requestId !== requestId || lease.mode !== 'ai') return null;
+    if (!lease || lease.mode !== 'ai' || !this.runtimeRoot ||
+        (lease.requestId !== requestId && dialogueSource(this.runtimeRoot, lease.sessionId) !== requestId)) return null;
     const project = lease.project;
     const generated = project.assets.find((asset) => asset.id === project.inputAssetIds[0])?.generation;
     return {
       name: project.displayName,
       source: generated ? 'generated-image' : project.sourceType,
       appearance: project.character?.appearance || generated?.prompt || '',
-      persona: project.character?.persona || '',
+      persona: this.savedRunPersonas.get(lease) ?? project.character?.persona ?? '',
       motion: capabilities(project).flatMap((item) => item.supported ? [item.key] : []),
     };
   }

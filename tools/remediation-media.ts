@@ -16,6 +16,7 @@ declare global {
 }
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
 let stage = 'module';
+let physicalSample: Record<string, unknown> | undefined;
 const require = (ok: unknown, code: string) => {
   if (!ok) throw Error(code);
 };
@@ -137,8 +138,20 @@ window.remediationMedia = (async () => {
       microphone.setProject(project, session);
       await camera.start('');
       await microphone.start('');
-      require(camera.state === 'open' && microphone.state === 'open', 'E_MEDIA_DEVICE_OPEN');
-      await until(() => camera.frames >= 2 && microphone.blocks >= 3, 12000);
+      try {
+        require(camera.state === 'open' && microphone.state === 'open', 'E_MEDIA_DEVICE_OPEN');
+        await until(() => camera.state === 'failed' || microphone.state === 'failed' ||
+          (camera.frames >= 2 && microphone.blocks >= 3), 12000);
+        require(camera.state === 'open' && microphone.state === 'open', 'E_MEDIA_DEVICE_READ');
+      } catch (error) {
+        physicalSample = {
+          cameraState: camera.state, microphoneState: microphone.state,
+          frames: camera.frames, detectedFaces: camera.result?.faces.length ?? 0,
+          blocks: microphone.blocks, microphoneError: microphone.errorCode,
+          audio: microphone.lastFailure ?? microphone.diagnostics(),
+        };
+        throw error;
+      }
       let textureMiB, visiblePixels;
       if (measureTree) {
         renderer = new AvatarRenderer(avatar, projectToPreview(project));
@@ -220,6 +233,7 @@ window.remediationMedia = (async () => {
 })().catch((error) => ({
   passed: false,
   stage,
+  ...(physicalSample ? { physicalSample } : {}),
   code:
     error instanceof Error
       ? (error.message.match(/E_[A-Z0-9_]+/)?.[0] ?? 'E_MEDIA_CHECK')

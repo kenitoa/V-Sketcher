@@ -41,7 +41,7 @@ const phases: Record<string, string> = {
   cancelled: '생성 취소',
   failed: '생성 실패',
 };
-export function GenerationPanel({ project, locked }: { project: Project; locked: boolean }) {
+export function GenerationPanel({ project, sessionId, locked }: { project: Project; sessionId: string; locked: boolean }) {
   const [state, setState] = useState<GenerationView | null>(null),
     [text, setText] = useState(EXAMPLE);
   const [model, setModel] = useState<string>(MODEL);
@@ -90,12 +90,12 @@ export function GenerationPanel({ project, locked }: { project: Project; locked:
     invalid = (e as Error).message;
     if (e instanceof UnsupportedClause) unknownClause = e.clause;
   }
-  const act = async (action: string, args?: unknown) => {
+  const act = async (action: string, args?: Record<string, unknown>) => {
     setPending(true);
     setError('');
     setAdopted(false);
     try {
-      const r = await window.studio.generation.action(action, args);
+      const r = await window.studio.generation.action(action, { ...args, sessionId });
       setState(r.view);
       setError(r.error ?? '');
       if (action === 'adopt' && !r.error) setAdopted(true);

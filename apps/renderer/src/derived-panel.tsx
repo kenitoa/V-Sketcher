@@ -374,7 +374,40 @@ export function DerivedPanel({
                   ?.focus();
             }}
           />
-          <ShellRunPanel run={run} project={project} image={image} release2D={release2D} />
+          <details>
+            <summary>AI 캐릭터 설정</summary>
+            <form key={JSON.stringify([project.id, project.character ?? project.source?.character])}
+              onSubmit={(event) => {
+                event.preventDefault();
+                const form = new FormData(event.currentTarget);
+                const value = { appearance: String(form.get('appearance')).trim(), persona: String(form.get('persona')).trim() };
+                void perform('캐릭터 설정 저장 중', async () => {
+                  await update(project, { kind: 'character', value });
+                  if (run.live?.projectId === project.id) {
+                    run.chat.useSavedPersona(value.persona);
+                    run.chat.disconnect();
+                  }
+                });
+              }}>
+              <label>외형 설명<textarea name="appearance" maxLength={600}
+                defaultValue={(project.character ?? project.source?.character)?.appearance ?? ''} /></label>
+              <label>성격과 말투<textarea name="persona" maxLength={600}
+                defaultValue={(project.character ?? project.source?.character)?.persona ?? ''} /></label>
+              <button disabled={!!busy}>3D 작업본에 설정 저장</button>
+            </form>
+          </details>
+          <ShellRunPanel run={run} project={project} image={image} release2D={release2D}
+            savePersona={async (source, previous, persona) => {
+              const current = project.character ?? project.source?.character;
+              if (token.current || run.live?.id !== source || run.live.projectId !== project.id ||
+                  previous !== (current?.persona ?? '')) return false;
+              let saved = false;
+              await perform('캐릭터 설정 저장 중', async () => {
+                await update(project, { kind: 'character', value: { appearance: current?.appearance ?? '', persona } });
+                saved = true;
+              });
+              return saved;
+            }} />
           <div className="derived-views">
             <figure>
               <img src={url || undefined} alt="제작에 사용한 정면 원화" />

@@ -1,5 +1,6 @@
 import { MotionPlayer } from '../../../packages/motion';
 import { CharacterDialogue } from './character-dialogue';
+import { dialogueSource } from '../../../packages/execution/character-chat';
 import {
   availableRunActions,
   checkReadiness,
@@ -249,7 +250,7 @@ export class RunRuntime {
       );
       this.player.automaticBlink = mode === 'automatic' || mode === 'ai';
       if (mode === 'ai') {
-        this.chat.bind(id, this.lease.project.projectId, this.lease.project.character?.persona);
+        this.chat.bind(dialogueSource(id, this.lease.sessionId), this.lease.project.projectId, this.lease.project.character?.persona);
         this.player.character = this.chat;
       }
       this.camera.owner = this.microphone.owner = id;
@@ -497,7 +498,10 @@ export class RunRuntime {
         this.surface.retag(c.lease);
         this.lease = c.lease;
         if (c.lease.mode === 'ai')
-          this.chat.bind(c.lease.requestId, c.lease.project.projectId, c.lease.project.character?.persona);
+          this.chat.bind(dialogueSource(owner, c.lease.sessionId), c.lease.project.projectId,
+            c.lease.project.character?.persona,
+            old.sessionId !== c.lease.sessionId || old.project.displayName !== c.lease.project.displayName ||
+            old.project.character?.appearance !== c.lease.project.character?.appearance);
       } catch (e) {
         this.playerGeneration = oldPlayerGeneration;
         this.player.setProject(

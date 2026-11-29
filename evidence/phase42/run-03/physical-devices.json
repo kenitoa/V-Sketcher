@@ -1,0 +1,31 @@
+{
+  "passed": false,
+  "stage": "physical-1",
+  "physicalSample": {
+    "cameraState": "open",
+    "microphoneState": "failed",
+    "frames": 36,
+    "detectedFaces": 0,
+    "blocks": 0,
+    "microphoneError": "E_MIC_READ",
+    "audio": {
+      "received": 27,
+      "accepted": 0,
+      "stale": 0,
+      "muted": 27,
+      "ageMs": null,
+      "contextState": "running",
+      "trackState": "live",
+      "trackMuted": true
+    }
+  },
+  "code": "E_MEDIA_DEVICE_READ",
+  "physicalCameraFramesStored": false,
+  "microphonePCMStored": false,
+  "protections": {
+    "sandbox": true,
+    "contextIsolation": true,
+    "nodeIntegration": false,
+    "externalNetworkBlocked": true
+  }
+}

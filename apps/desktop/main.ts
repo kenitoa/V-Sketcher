@@ -504,6 +504,10 @@ app
       trusted(event);
       return chat.models(source, id, port);
     });
+    ipcMain.handle('character:save-persona', async (event, source, previous, value) => {
+      trusted(event);
+      return projectSession!.saveRunPersona(source, previous, value).catch(() => false);
+    });
     ipcMain.handle('character:reply', (event, source, id, profile, history, message) => {
       trusted(event);
       return chat.reply(source, id, profile, history, message);
@@ -882,6 +886,7 @@ app
       }
     });
     const checkExternalGlb=!!(reportPath && profileDir && argument('guide-only')==='true' && argument('verify-external-glb')==='true');
+    const transferredCharacters = argument('character-check') === 'reopen' ? argument('character-reopen-dir') : undefined;
     installDerivedProjects(
       window, trusted, () => projectSession!.view().project, shellRun,
       () => projectSession!.runtimeBusy(), generation.releaseForRuntime,
@@ -895,6 +900,8 @@ app
         }
       },
       checkExternalGlb?join(app.getPath('userData'),'glb-check-'+randomUUID()+'.glb'):undefined,
+      reportPath && profileDir && argument('character-check')
+        ? join(transferredCharacters ?? app.getPath('userData'), '캐릭터.sketch3d') : undefined,
     );
     ipcMain.handle('studio:info', (event) => {
       trusted(event);
@@ -956,14 +963,16 @@ app
         );
         stage = 'renderer-check';
         const characterCheck = argument('character-check');
-        if (characterCheck === 'routes' || characterCheck === 'all' || characterCheck === 'generated') {
+        if (characterCheck === 'routes' || characterCheck === 'all' || characterCheck === 'generated' || characterCheck === 'reopen') {
           stage = 'character-completion';
+          if (characterCheck === 'reopen' && !transferredCharacters) throw Error('E_CHARACTER_TRANSFER');
           testLeave = 'discard';
-          const routes = characterCheck === 'generated' ? ['generated-image'] : ['parts', 'single-image', 'split-image'];
+          const routes = characterCheck === 'reopen' ? ['parts'] : characterCheck === 'generated' ? ['generated-image'] : ['parts', 'single-image', 'split-image'];
           if (characterCheck === 'all') routes.push('generated-image');
           const directory = app.getPath('userData');
           testSaves.splice(0, testSaves.length, ...routes.map((route) => join(directory, route + '.2dsketch')));
-          const character = await checkCharacterCompletion(window, projectSession, directory, routes);
+          const character = await checkCharacterCompletion(window, projectSession, directory, routes,
+            transferredCharacters);
           closeChat();
           await projectSession.shutdown();
           await worker.stop();

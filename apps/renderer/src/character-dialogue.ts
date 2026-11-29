@@ -1,5 +1,6 @@
 import {
   CHAT_LIMITS,
+  DEFAULT_PERSONA,
   defaultChatProfile,
   validProfile,
   speakingDuration,
@@ -20,6 +21,7 @@ export class CharacterDialogue {
   pending = '';
   private project = '';
   private source = '';
+  private savedPersona = '';
   private speech: { reply: CharacterReply; start: number; pages: string[] } | null = null;
   private listeners = new Set<() => void>();
   constructor(
@@ -35,29 +37,52 @@ export class CharacterDialogue {
   notify() {
     for (const fn of this.listeners) fn();
   }
-  bind(source: string, project: string, persona?: string) {
-    if (source === this.source) return;
+  bind(source: string, project: string, persona?: string, identityChanged = false) {
+    if (source === this.source) {
+      if (!identityChanged && (persona ?? '') === this.savedPersona) return;
+      const savingDraft = this.pending && this.personaChanged && persona === this.profile.persona.trim();
+      this.useSavedPersona(persona ?? '');
+      if (identityChanged || !savingDraft) this.disconnect();
+      return;
+    }
     this.source = source;
     if (project === this.project) {
-      if (persona !== undefined) this.profile.persona = persona || defaultChatProfile().persona;
+      if (identityChanged || (persona ?? '') !== this.savedPersona) {
+        this.useSavedPersona(persona ?? '');
+        this.disconnect();
+        return;
+      }
       this.cancel();
       return;
     }
     this.project = project;
     this.models = [];
     this.profile = defaultChatProfile();
+    this.useSavedPersona(persona ?? '');
     if (project) {
       try {
         const stored: unknown = JSON.parse(
           this.storage.getItem('character-profile/' + project) ?? 'null',
         );
-        if (validProfile(stored)) this.profile = stored;
+        if (stored && typeof stored === 'object') {
+          const preferences = { ...stored, persona: this.profile.persona };
+          if (validProfile(preferences)) this.profile = preferences;
+          // Offer an old machine-only persona for migration when the file has none.
+          if (persona === undefined && validProfile(stored) && stored.persona)
+            this.profile.persona = stored.persona;
+        }
       } catch {
         /* Storage is optional in a temporary studio session. */
       }
     }
-    if (persona) this.profile.persona = persona;
     this.disconnect();
+  }
+  useSavedPersona(persona: string) {
+    this.savedPersona = persona;
+    this.profile.persona = persona || DEFAULT_PERSONA;
+  }
+  get personaChanged(): boolean {
+    return (this.profile.persona.trim() || DEFAULT_PERSONA) !== (this.savedPersona || DEFAULT_PERSONA);
   }
   private abortRequest() {
     if (this.pending) this.api.cancel(this.pending);
@@ -105,13 +130,20 @@ export class CharacterDialogue {
     else if (!values.includes(this.profile.model)) this.profile.model = values[0]!;
     this.notify();
   }
-  async say() {
+  async say(savePersona?: (source: string, previous: string, value: string) => Promise<boolean>) {
     const greeting = !this.connected;
     const message = greeting ? null : this.draft.trim();
     if (!validProfile(this.profile) || (!greeting && !message)) return;
-    const reply = await this.request((id) =>
-      this.api.reply(this.source, id, this.profile, this.history, message),
-    );
+    const reply = await this.request(async (id) => {
+      if (greeting && this.personaChanged) {
+        const value = this.profile.persona.trim();
+        if (!savePersona || !(await savePersona(this.source, this.savedPersona, value)))
+          return { ok: false, error: 'save' } as const;
+        if (id !== this.pending) return { ok: false, error: 'cancelled' } as const;
+        this.useSavedPersona(value);
+      }
+      return this.api.reply(this.source, id, this.profile, this.history, message);
+    });
     if (!reply) return;
     if (message) this.history.push({ role: 'user', content: message });
     this.history.push({ role: 'assistant', content: reply.text });
@@ -122,7 +154,8 @@ export class CharacterDialogue {
     this.speech = { reply, start: performance.now(), pages };
     if (greeting) {
       try {
-        this.storage.setItem('character-profile/' + this.project, JSON.stringify(this.profile));
+        const { model, port } = this.profile;
+        this.storage.setItem('character-profile/' + this.project, JSON.stringify({ model, port }));
       } catch {
         /* The conversation can still proceed without saved preferences. */
       }

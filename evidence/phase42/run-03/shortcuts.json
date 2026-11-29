@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "appVersion": "0.27.2",
+  "registeredBeforeInput": true,
+  "actualGlobalCallbackOutsideMain": true,
+  "localNeutralDidNotFire": true,
+  "ownedChordReleased": true,
+  "requestedSequence": "local F8 then global F9",
+  "userSequenceAttestation": "PENDING",
+  "rawKeysRecorded": false,
+  "physicalDevicesOpened": false,
+  "protections": {
+    "sandbox": true,
+    "contextIsolation": true,
+    "nodeIntegration": false,
+    "externalNetworkBlocked": true
+  },
+  "appAsarSha256": "4eedc811aac25597036f488536635a6dbf3afc38f767a48a9175ac226e78d32d",
+  "inputMethod": "Win32 SendInput",
+  "foregroundTitleAndProcessVerifiedBeforeEachChord": true
+}

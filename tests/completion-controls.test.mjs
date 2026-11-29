@@ -33,7 +33,7 @@ const session = (n, route) => ({
     { kind: 'first-motion', elapsedMs: 100000, outcome: 'success' },
     { kind: 'correction', part: 'mouth', elapsedMs: 110000, outcome: 'success' },
     { kind: 'saved-reopened', elapsedMs: 150000, outcome: 'success' },
-    { kind: 'obs-received', elapsedMs: 300000, outcome: 'success' },
+    { kind: 'character-chat', elapsedMs: 300000, outcome: 'success' },
     { kind: 'independent-runtime', elapsedMs: 500000, outcome: 'success' },
   ],
   segmentsMs: { active: 400000, wait: 100000, blocked: 100000, pause: 0 },
@@ -112,7 +112,7 @@ test('failed users and assistance stay in the denominator; late assistance does 
   const records = cohort();
   for (const r of records.slice(0, 3)) {
     r.outcome = 'abandoned';
-    r.events = r.events.filter((e) => !['obs-received', 'independent-runtime'].includes(e.kind));
+    r.events = r.events.filter((e) => !['character-chat', 'independent-runtime'].includes(e.kind));
   }
   assert.equal(evaluateStudy(records, candidate, now).passed, false);
   const r = cohort();
@@ -120,6 +120,7 @@ test('failed users and assistance stay in the denominator; late assistance does 
   const result = evaluateStudy(r, candidate, now);
   assert.equal(result.routes[0].firstMotion, 10);
   assert.equal(result.routes[0].external, 9);
+  assert.equal(result.routes[0].firstChat, 9);
 });
 test('correction counters and stopwatch partitions must agree with the underlying events', () => {
   const rows = cohort();
@@ -128,6 +129,18 @@ test('correction counters and stopwatch partitions must agree with the underlyin
   const second = cohort();
   second[0].segmentsMs.extra = -500000;
   assert.throws(() => evaluateStudy(second, candidate, now), /E_COMPLETION_SEGMENTS/);
+});
+test('creation counts a first chat only after reopening and requires no external application', () => {
+  const rows = cohort();
+  for (const r of rows) r.events = r.events.filter((e) => e.kind !== 'independent-runtime');
+  assert.ok(evaluateStudy(rows, candidate, now).passed);
+  for (const r of rows) {
+    r.events.find((e) => e.kind === 'character-chat').elapsedMs = 120000;
+    r.events.sort((a, b) => a.elapsedMs - b.elapsedMs);
+  }
+  assert.equal(evaluateStudy(rows, candidate, now).passed, false);
+  for (const r of rows) r.events.find((e) => e.kind === 'character-chat').kind = 'obs-received';
+  assert.equal(evaluateStudy(rows, candidate, now).passed, false);
 });
 test('private fields, local paths, media and credential-bearing URLs are rejected', () => {
   for (const value of [

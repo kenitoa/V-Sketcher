@@ -3,6 +3,8 @@ import { BUILTIN_CHAT_MODEL, CHAT_LIMITS, validChatPort, validProfile } from '..
 import type { CharacterDialogue } from './character-dialogue';
 
 const errors: Record<string, string> = {
+  save: '캐릭터 설정을 저장하지 못했습니다. 현재 작업본과 저장 위치를 확인한 뒤 다시 시도하세요.',
+  context: '현재 메시지와 캐릭터 설정이 모델의 대화 용량을 초과했습니다. 메시지를 줄이거나 더 긴 대화를 지원하는 모델을 선택하세요.',
   connection: '로컬 모델 서버에 연결할 수 없습니다. 서버가 실행 중인지와 포트 번호를 확인하세요.',
   model: '모델을 사용할 수 없습니다. 서버에 설치된 대화 모델의 ID를 확인하세요.',
   empty: '서버에 표시할 모델이 없습니다. 대화 모델을 준비한 뒤 다시 조회하세요.',
@@ -31,7 +33,10 @@ export function DialogueCaption({ chat }: { chat: CharacterDialogue }) {
   }, [chat]);
   return text ? <p className="dialogue-caption">{text}</p> : null;
 }
-export function CharacterChatPanel({ chat, name }: { chat: CharacterDialogue; name: string }) {
+export function CharacterChatPanel({ chat, name, savePersona, derived = false }: {
+  chat: CharacterDialogue; name: string; derived?: boolean;
+  savePersona: (source: string, previous: string, value: string) => Promise<boolean>;
+}) {
   const [, refresh] = useReducer((n) => n + 1, 0);
   const log = useRef<HTMLOListElement>(null);
   const message = useRef<HTMLInputElement>(null);
@@ -106,8 +111,9 @@ export function CharacterChatPanel({ chat, name }: { chat: CharacterDialogue; na
               }}
             />
           </label>
-          <button className="primary" disabled={!validProfile(p) || (external && !validChatPort(p.port))} onClick={() => void chat.say()}>
-            연결하고 먼저 인사하기
+          {derived && chat.personaChanged && <small>다른 PC로 옮기려면 변경 후 3D 파일을 다시 저장하세요.</small>}
+          <button className="primary" disabled={!validProfile(p) || (external && !validChatPort(p.port))} onClick={() => void chat.say(savePersona)}>
+            {chat.personaChanged ? (derived ? '3D 작업본에 저장하고 인사하기' : '프로젝트 저장하고 인사하기') : '연결하고 먼저 인사하기'}
           </button>
         </fieldset>
       )}
@@ -156,7 +162,7 @@ export function CharacterChatPanel({ chat, name }: { chat: CharacterDialogue; na
           모델 응답 대기 중 <button onClick={() => chat.cancel()}>요청 취소</button>
         </p>
       )}
-      {chat.error && <p role="alert">{errors[chat.error]}</p>}
+      {chat.error && <p role="alert" data-chat-error={chat.error}>{errors[chat.error]}</p>}
     </section>
   );
 }

@@ -1,10 +1,10 @@
 {
-  "protocol": "29-observation-v1.0",
+  "protocol": "29-character-observation-v2",
   "participantId": null,
   "consent": null,
   "noviceEligible": null,
   "build": null,
-  "environment": {"os": null, "cpu": null, "ramGiB": null, "gpu": null, "obs": null, "inochiSession": null, "cameraKind": null, "microphoneKind": null},
+  "environment": {"os": null, "cpu": null, "ramGiB": null, "gpu": null, "inochiSession": null, "cameraKind": null, "microphoneKind": null},
   "firstRoute": null,
   "firstUseWindowEndsAt": null,
   "repeatWindowEndsAt": null,
@@ -12,7 +12,7 @@
   "taskRecordShape": {
     "route": null, "task": null, "revision": null, "startedAt": null, "endedAt": null,
     "segments": [], "segmentShape": {"kind": "wait|active|blocked|pause", "seconds": null},
-    "milestones": {"autoResult": null, "firstMotion": null, "broadcastConfirmed": null, "exportRequested": null, "fileWritten": null, "independentRun": null},
+    "milestones": {"autoResult": null, "firstMotion": null, "savedReopened": null, "firstCharacterChat": null, "exportRequested": null, "fileWritten": null, "independentRun": null},
     "correctionActions": null, "uniqueCorrectedParts": null, "reanalyses": null,
     "helpUsed": null, "interventions": [], "interventionShape": {"at": null, "kind": "hint|proxy_operation", "reason": null},
     "result": "unobserved", "evidenceLevel": "unverified", "blockReason": null, "dropout": null, "changeIdForRetest": null

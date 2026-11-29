@@ -37,7 +37,8 @@ export function broadcastCheck(host: {
       const route = generated ? 'single-image' : value as 'parts' | 'single-image' | 'split-image';
       await host.command({
         type: 'new',
-        name: action === 'prepare' ? '방송 출력 · ' + route : '라온',
+        name: action === 'prepare' ? '방송 출력 · ' + route :
+          generated ? '서율' : route === 'parts' ? '하린' : route === 'single-image' ? '라온' : '다온',
         sourceType: route,
       });
       await click('[data-step="prepare"]');
@@ -116,7 +117,8 @@ export function broadcastCheck(host: {
       });
       if (action !== 'prepare') {
         for (const [target, text] of [
-          ['character-appearance', '짧은 검은 머리와 파란 재킷'],
+          ['character-appearance', route === 'parts' ? '은색 머리와 보라색 재킷' :
+            route === 'split-image' ? '갈색 머리와 초록색 재킷' : '짧은 검은 머리와 파란 재킷'],
           ['character-persona', '친절한 안내자이며 짧은 한국어로 이야기해요.'],
         ] as const) {
           const edited = await host.command({

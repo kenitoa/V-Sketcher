@@ -16,14 +16,16 @@ import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
-  pendingTasks,
+  characterTasks,
   privacyCheck,
   evaluateReceipt,
   evaluateStudy,
   assessTasks,
   emptyMeasurements,
 } from '../tools/completion-controls.mjs';
+import { packageReceipts } from '../tools/candidate-receipts.mjs';
 import { compileProbe } from '../tools/completion-native.mjs';
+import { createTempArea } from '../tools/temp-area.cjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(root);
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
@@ -51,14 +53,7 @@ const zip = resolve(
 async function candidate() {
   need(existsSync(zip), 'E_COMPLETION_PACKAGE_MISSING');
   const c = { version: read('package.json').version, sha256: await hash(zip) };
-  const current = join('evidence/candidates', c.version, 'package.json');
-  const proof = read(
-    existsSync(current) ? current : 'evidence/remediation26-31/package-02/package.json',
-  );
-  need(
-    proof.passed && proof.appVersion === c.version && proof.zip.sha256 === c.sha256,
-    'E_COMPLETION_PACKAGE_STALE',
-  );
+  need(packageReceipts().get(c.version) === c.sha256, 'E_COMPLETION_PACKAGE_STALE');
   return c;
 }
 const routeInstructions = {
@@ -68,18 +63,18 @@ const routeInstructions = {
   cycles: '실제 장치·프로젝트 전환과 프로세스 트리/GPU/비정상 종료 임시 파일 누적을 검사한다.',
   latency:
     '카메라 프레임 ID→OBS draw ACK와 120FPS 이상 독립 물리 계측을 각각 90사건 이상 수집한다.',
-  load: '지원 입력 30개×3회와 최대 입력·장치/OBS 동시 부하·품질 복원을 검사한다.',
+  load: '지원 입력 30개×3회와 최대 입력·실제 장치/편집 동시 부하·품질 복원을 검사한다.',
   risk: '현재 후보의 데이터/개인정보/외부/성능 미해결 위험이 0인지 검토한다.',
   usability:
     '관찰 화면으로 실제 초보자 30명·경로별 첫 사용 10명, 7/14일 창과 실패/도움을 함께 기록한다.',
   guidance: '관찰된 막힘→변경 빌드→같은 과제의 새 직접 관찰을 연결한다.',
   cleanWindows:
     '시험 키트를 새 Windows에서 실행하고 별도 OS 준비 증거와 업데이트·프로젝트 보존 관찰을 연결한다.',
-  trial: '실제 제한 시험 수신·동의한 피드백을 환경/설치/첫 사용/방송/외부별로 분류한다.',
+  trial: '실제 제한 시험 수신·동의한 피드백을 환경/설치/첫 제작·AI 대화/외부별로 분류한다.',
   fixes: '실제 시험 결함을 재현·수정하고 영향받은 제작 경로와 외부 대상을 재검증한다.',
   release:
     '기존 release-controls의 모든 AC/M0/PERF/RUN/ART/OUT/UX/권리/서명 게이트를 같은 후보에 연결한다.',
-  candidate: '전체 포터블 회귀·인벤토리·세 경로 OBS·공식 외부 구동·실제 서명을 재검증한다.',
+  candidate: '전체 포터블 회귀·인벤토리·세 경로 저장·재열기·AI 대화·공식 외부 구동·실제 서명을 재검증한다.',
   distribution: '승인된 후보의 실제 다운로드/설치/서명과 공개 안내·지원 경로를 확인한다.',
   feedback: '실제 배포 이후 동의한 오류/환경/초보자 막힘과 실패 사례를 수집한다.',
   update: '실제 배포 후 우선 결함을 수정하고 회귀/복구/안내를 갖춘 업데이트 제공을 확인한다.',
@@ -89,7 +84,7 @@ const routeInstructions = {
 async function plan(out, c) {
   const text = readFileSync('docs/Todo', 'utf8');
   const open = [...text.matchAll(/^- \[ \] (T-\d+)\b/gm)].map((m) => m[1]);
-  const rows = pendingTasks.map((t) => ({
+  const rows = characterTasks.map((t) => ({
     ...t,
     todoOpen: open.includes(t.id),
     instructions: routeInstructions[t.kind],
@@ -100,13 +95,14 @@ async function plan(out, c) {
     candidate: c,
     tasks: rows,
     taskCount: rows.length,
+    openTaskCount: rows.filter((t) => t.todoOpen).length,
     automaticPublication: false,
     automaticTodoChanges: false,
     m0: 'HOLD',
     release: 'HOLD',
   });
   mkdirSync(join(out, 'templates'));
-  for (const t of pendingTasks.filter((t) => t.kind !== 'usability'))
+  for (const t of rows.filter((t) => t.kind !== 'usability'))
     save(join(out, 'templates', t.id + '.json'), {
       format: '2dsketcher-completion/1',
       candidate: c,
@@ -131,18 +127,19 @@ async function kit(out, c) {
   await plan(out, c);
   copyFileSync(zip, join(out, 'candidate.zip'));
   const compare = new Intl.Collator('en', { numeric: true });
-  const versions = new Set([...readdirSync('evidence/candidates'), '0.22.0']);
+  const receipts = packageReceipts();
+  const versions = new Set([...receipts.keys(), '0.22.0']);
   let previous = null;
   for (const version of [...versions].sort(compare.compare).reverse()) {
     if (!/^\d+\.\d+\.\d+$/.test(version) || compare.compare(version, c.version) >= 0) continue;
     const old = join(dirname(zip), '2DSketcher-win32-x64-' + version + '.zip');
-    const record =
+    const digest =
       version === '0.22.0'
-        ? 'evidence/phase29/run-05/review.json'
-        : join('evidence/candidates', version, 'package.json');
-    if (!existsSync(old) || !existsSync(record)) continue;
+        ? read('evidence/phase29/run-05/review.json').zip.sha256
+        : receipts.get(version);
+    if (!existsSync(old) || !digest) continue;
     previous = { version, sha256: await hash(old) };
-    need(previous.sha256 === read(record).zip.sha256, 'E_COMPLETION_PREVIOUS_HASH');
+    need(previous.sha256 === digest, 'E_COMPLETION_PREVIOUS_HASH');
     copyFileSync(old, join(out, 'previous.zip'));
     break;
   }
@@ -151,10 +148,12 @@ async function kit(out, c) {
     JSON.stringify(c),
   );
   writeFileSync(join(out, 'Observation.html'), html, { flag: 'wx' });
-  const native = resolve('.local/completion-native-' + Date.now());
-  fresh(native);
-  const compiled = compileProbe(native);
-  copyFileSync(compiled, join(out, 'Run-CleanWindows.exe'));
+  const native = createTempArea('completion-native');
+  try {
+    copyFileSync(compileProbe(native.path()), join(out, 'Run-CleanWindows.exe'));
+  } finally {
+    native.dispose();
+  }
   writeFileSync(
     join(out, 'Run-CleanWindows.cmd'),
     '@echo off\r\n"%~dp0Run-CleanWindows.exe" %*\r\n',
@@ -162,7 +161,15 @@ async function kit(out, c) {
   );
   for (const name of ['29-observation-protocol.md', '05-release-gates.md'])
     copyFileSync(join('docs/planning', name), join(out, name));
-  const instructions = `# 20개 잔여 작업 실행 키트\n\n후보 ${c.version}, SHA-256 ${c.sha256}\n\n1. Observation.html을 브라우저로 열면 익명 관찰 타이머·막힘·도움·7/14일 재관찰 JSON을 기록할 수 있습니다. 얼굴/음성·개인 이름·연락처를 받지 않고 네트워크 전송도 없습니다. 개발자 자동 시험은 초보자 관찰로 세지 않습니다.\n2. 새 Windows에서 PowerShell로 .\\Run-CleanWindows.cmd을 실행합니다. 관리자 권한·정책 해제·개발 도구 설치를 요구하지 않습니다. 정책이 실행을 막으면 환경 실패로 기록하며 Bypass를 사용하지 않습니다.\n3. candidate.zip과 previous.zip은 각각 새 폴더에 풉니다. 이전 프로젝트 사본을 새 버전에서 저장/재열기하고 이전 원본 해시를 비교합니다. 현재 빌드는 서명되지 않았으며 새 OS/업데이트 관찰 전에는 T-288 완료가 아닙니다.\n4. plan.json의 20개 작업·의존 관계와 templates/의 빈 양식에 직접 측정·관찰과 증거 경로/해시를 연결합니다. 모든 양식은 미측정 상태로 시작합니다. 각 kind의 measurement 필드는 저장소 tools/completion-controls.mjs와 docs/planning/26-31-completion.md를 따릅니다.\n5. 저장소로 결과를 가져온 뒤 tools\\complete.cmd review <결과 폴더>를 실행합니다. 다른 후보·가짜/합성 출처·누락/변조 파일·미경과 관찰창은 합격으로 올리지 않습니다. 정상 JSON만 evidence/ 안의 새 폴더에 보관하고 개인 경로나 원시 매체를 가져오지 마세요.\n\n이 키트는 검증 준비이며 실제 사용자/새 OS/6시간 경과/배포 후 사건을 만들지 않습니다. 공개 배포·서명·push 기능이 없습니다. 세 제작 경로·프리미엄 원화·로컬 실행/방송·독립 내보내기·필수 3D/자체 모델과 M0 HOLD는 유지합니다.\n`;
+  const instructions = `# 캐릭터 제작 검증 키트
+
+후보 ${c.version} · SHA-256 ${c.sha256}
+
+1. Observation.html에서 익명 참여자의 첫 경로, 첫 움직임, 저장·재열기, 저장한 캐릭터와의 첫 대화를 기록합니다. 막힘·도움·중단도 기록하고 7일·14일 관찰창을 지킵니다.
+2. 독립된 시험용 Windows에서 Run-CleanWindows.cmd를 실행합니다. 세 제작 경로와 내장 AI 대화, 이전 버전 프로젝트의 업데이트·복귀를 검사합니다. 로컬 원화 생성도 검사하려면 고정된 v1-5-pruned-emaonly.safetensors를 키트 폴더에 놓거나 --artwork-weights 옵션에 파일 경로를 지정합니다.
+3. OS를 새로 준비한 기록, OS 빌드와 그래픽 드라이버를 실행 결과와 연결합니다. probe 결과의 updateVerified는 실제 사본 편집·재열기와 원본 보존 결과입니다. 독립 OS 확인은 별도로 기록합니다.
+4. 26~31단계에서 남은 측정은 plan.json과 templates 폴더를 사용합니다. 개인 경로와 원시 영상·음성을 제외한 결과 파일을 evidence 아래에 보관하고 tools/complete.cmd review 명령에 결과 폴더를 전달합니다.
+`;
   writeFileSync(join(out, 'README.md'), instructions, { flag: 'wx' });
   const files = [];
   for (const name of readdirSync(out).filter((n) => statSync(join(out, n)).isFile()))
@@ -248,7 +255,7 @@ async function review(input, out, c) {
     study,
     invalid,
     sources,
-    allTwentyPassed: allPassed,
+    allCharacterTasksPassed: allPassed,
     operatorAttestationsRequireRealObservation: true,
     automaticTodoChanges: false,
     published: false,
@@ -256,7 +263,7 @@ async function review(input, out, c) {
   console.log(
     'Completion review: ' +
       tasks.filter((t) => t.status === 'PASS').length +
-      '/20 PASS; invalid records ' +
+      '/' + tasks.length + ' PASS; invalid records ' +
       invalid.length,
   );
   if (!allPassed) process.exitCode = 2;

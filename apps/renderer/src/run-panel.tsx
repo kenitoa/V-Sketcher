@@ -291,7 +291,8 @@ export function RunPanel({
           {r.active && (
             <>
               {r.lease?.mode === 'ai' && (
-                <CharacterChatPanel key={r.lease.project.projectId} chat={r.chat} name={r.lease.project.displayName} />
+                <CharacterChatPanel key={r.lease.project.projectId} chat={r.chat} name={r.lease.project.displayName}
+                  savePersona={window.studio.character.savePersona} />
               )}
               <p>
                 {r.hidden ? '캐릭터 숨김' : '캐릭터 표시'} ·{' '}

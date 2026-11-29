@@ -1,5 +1,7 @@
 export const CHAT_LIMITS = { message: 800, persona: 600, reply: 800, turns: 6 } as const;
 export const BUILTIN_CHAT_MODEL = 'Qwen2.5-0.5B-Instruct';
+// Render revisions may change while the same character is still speaking.
+export const dialogueSource = (ownerId: string, sessionId: string) => ownerId + '/' + sessionId;
 export const DEFAULT_PERSONA = '다정하고 호기심이 많아요. 상대의 이야기를 듣고 짧고 자연스럽게 대답해요.';
 export type ChatLine = { role: 'user' | 'assistant'; content: string };
 export type ChatProfile = { port: number; model: string; persona: string };
@@ -17,7 +19,7 @@ export interface CharacterMotion {
 }
 export type ChatResult<T> =
   | { ok: true; value: T }
-  | { ok: false; error: 'connection' | 'model' | 'response' | 'timeout' | 'cancelled' | 'port' | 'unavailable' };
+  | { ok: false; error: 'connection' | 'model' | 'context' | 'save' | 'response' | 'timeout' | 'cancelled' | 'port' | 'unavailable' };
 export interface CharacterChatAPI {
   models: (source: string, id: string, port: number) => Promise<ChatResult<string[]>>;
   reply: (
@@ -62,6 +64,7 @@ export function parseReply(value: unknown): CharacterReply | null {
   const tag = /^\[(nod|tilt|still)\]\s*/i.exec(content);
   const text = content
     .slice(tag?.[0].length ?? 0)
+    .replace(/(?:^|\s)\[(?:tilt|still|nod)\]\s*/gi, ' ')
     .trim()
     .slice(0, CHAT_LIMITS.reply);
   return text ? { text, gesture: tag?.[1]?.toLowerCase() === 'tilt' ? 'tilt' : 'still' } : null;

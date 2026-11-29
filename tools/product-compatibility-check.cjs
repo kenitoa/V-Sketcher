@@ -124,6 +124,7 @@ async function desktop(work) {
         const reopened = await invoke('open');
         assert.deepEqual(reopened.project, retry);
         const pngHash = p.texture.sha256;
+        await exec("window.studio.projects.command({type:'new',sourceType:'single-image',name:'원화 생성 검사'})");
         const generate = () =>
           exec(
             "window.studio.generation.action('start',{model:'sd14-portrait-r4-v1',prompt:'안경',seed:38011})",

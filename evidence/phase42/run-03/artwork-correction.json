@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "scope": "Separate developer-assisted correction on the previously blocked export. Rectangles selected by visual inspection of the generated PNG.",
+  "source": {
+    "id": "clip_09026",
+    "file": "clip_09026-370101.png",
+    "pngSha": "cfd4d6ae4b5f8841e2d5180ba1ecf5fe20f45c0994d318b0c821127b69a1da95",
+    "seed": 370101,
+    "status": "generated"
+  },
+  "editor": [
+    {
+      "id": "clip_09026",
+      "status": "generated",
+      "channels": {
+        "eye_left": {
+          "supported": true,
+          "cycles": 10
+        },
+        "eye_right": {
+          "supported": true,
+          "cycles": 10
+        },
+        "mouth": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_yaw": {
+          "supported": true,
+          "cycles": 10
+        },
+        "head_roll": {
+          "supported": true,
+          "cycles": 10
+        }
+      },
+      "prepared": true,
+      "savedAndReopened": true,
+      "structure": "partial",
+      "reviewedSourceRectangles": {
+        "eye_right": [
+          115,
+          85,
+          54,
+          37
+        ],
+        "eye_left": [
+          214,
+          84,
+          77,
+          40
+        ],
+        "mouth": [
+          145,
+          215,
+          84,
+          29
+        ]
+      },
+      "prepActions": 7,
+      "prepSeconds": 12.46769999998808,
+      "exportWarnings": [
+        "EXPRESSION_POLICY",
+        "SAMPLED_DEFORMATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "STATE_QUANTIZATION",
+        "TEXTURE_ENCODING"
+      ],
+      "inp": {
+        "sha256": "a2ba88dfceeae1666b9b1fe4d41fe56c56bba1c867f1198c2288b8841b919da9",
+        "bytes": 26985753
+      },
+      "actions": 10,
+      "wallSeconds": 19.67569999998808
+    }
+  ],
+  "native": {
+    "version": "0.8.7",
+    "exeSha": "5c905b9d9b38118b5699ed414fc1bc2848b87ad0e24858e45ad5759d4c64c17e",
+    "rows": [
+      {
+        "id": "clip_09026",
+        "matchedInliers": 74,
+        "opened": true,
+        "windowPixelsSha": "e9bb2f37a85b1beb6589744f8dc41f3fe97c177798b95ea1ae18ba9bf084ecb1"
+      }
+    ]
+  }
+}

@@ -10,11 +10,13 @@ export function ShellRunPanel({
   project,
   image,
   release2D,
+  savePersona,
 }: {
   run: ShellRun;
   project: DerivedProject;
   image: Blob;
   release2D: () => Promise<void>;
+  savePersona: (source: string, previous: string, value: string) => Promise<boolean>;
 }) {
   const [, refresh] = useState(0),
     host = useRef<HTMLDivElement>(null);
@@ -102,7 +104,7 @@ export function ShellRunPanel({
           <button onClick={() => void r.stop()}>3D 실행 종료</button>
           <div ref={host} className="shell-run-preview" />
           {!r.hidden && <DialogueCaption chat={r.chat} />}
-          <CharacterChatPanel chat={r.chat} name={live.name} />
+          <CharacterChatPanel key={live.projectId} chat={r.chat} name={live.name} savePersona={savePersona} derived />
           <div className="derived-tools">
             <label>
               실행 품질

@@ -34,6 +34,7 @@ export function installDerivedProjects(
   releaseGenerator: () => Promise<boolean>,
   end: (owner: string) => Promise<void>,
   testDestination?: string,
+  characterCheckFile?: string,
 ) {
   const store = new DerivedStore(join(app.getPath('userData'), 'derived-3d'), (png) => {
     if (
@@ -110,7 +111,7 @@ export function installDerivedProjects(
         character: {
           name: project.name,
           source: 'derived-3d',
-          ...(project.source?.character ?? {}),
+          ...(project.character ?? project.source?.character),
           motion: ['eye_left', 'eye_right', 'mouth', 'head_yaw', 'head_roll'],
         },
         source,
@@ -184,9 +185,15 @@ export function installDerivedProjects(
       return store.create(name, link && p ? sourceSnapshot(p) : null, png);
     },
   );
-  on('update', (id: string, rev: number, change: Change) => store.update(id, rev, change));
+  on('update', async (id: string, rev: number, change: Change) => {
+    const project = await store.update(id, rev, change);
+    const live = execution.current;
+    if (change.kind === 'character' && live?.projectId === id)
+      Object.assign(live.character, project.character);
+    return project;
+  });
   on('save', async (id: string, rev: number) => {
-    const result = await dialog.showSaveDialog(window, {
+    const result = characterCheckFile ? { canceled: false, filePath: characterCheckFile } : await dialog.showSaveDialog(window, {
       title: '3D 프로젝트 저장',
       defaultPath: '캐릭터.sketch3d',
       filters: [{ name: '3D 파생 프로젝트', extensions: ['sketch3d'] }],
@@ -196,7 +203,7 @@ export function installDerivedProjects(
     return true;
   });
   on('open', async () => {
-    const result = await dialog.showOpenDialog(window, {
+    const result = characterCheckFile ? { canceled: false, filePaths: [characterCheckFile] } : await dialog.showOpenDialog(window, {
       title: '3D 프로젝트 열기',
       properties: ['openFile'],
       filters: [{ name: '3D 파생 프로젝트', extensions: ['sketch3d'] }],

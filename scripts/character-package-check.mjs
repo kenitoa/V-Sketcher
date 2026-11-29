@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { createReadStream, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createTempArea } from '../tools/temp-area.cjs';
 import { extractNew } from '../tools/portable-lifecycle.mjs';
@@ -38,23 +39,40 @@ try {
     const extracted = await extractNew(resolve(zip), unpacked, '2DSketcher');
     executable = join(extracted.folder, '2DSketcher.exe');
   }
-  const result = spawnSync(executable, [
-    ...(development ? [root] : []),
-    '--profile-dir=' + profile,
-    '--character-check=' + check,
-    '--self-check-report=' + reportPath,
-  ], { cwd: area.path(), env, encoding: 'utf8', timeout: 600000, windowsHide: true });
-  if (result.error) throw result.error;
-  const report = JSON.parse(readFileSync(reportPath, 'utf8'));
+  function runProfile(folder, mode, extra = []) {
+    const result = spawnSync(executable, [
+      ...(development ? [root] : []),
+      '--profile-dir=' + folder,
+      '--character-check=' + mode,
+      '--self-check-report=' + reportPath,
+      ...extra,
+    ], { cwd: area.path(), env, encoding: 'utf8', timeout: 600000, windowsHide: true });
+    if (result.error) throw result.error;
+    const report = JSON.parse(readFileSync(reportPath, 'utf8'));
+    console.log(JSON.stringify(report.passed ? report.character : {
+      passed: false, stage: report.stage, code: report.code,
+      detail: String(report.detail).match(/E_[A-Z_]+/)?.[0],
+    }, null, 2));
+    assert.equal(result.status, 0);
+    assert.equal(report.passed, true);
+    assert.equal(report.packaged, !development);
+    if (!development) assert.equal(report.worker.frozen, true);
+    return report;
+  }
+  const report = runProfile(profile, check);
+  if (zip) {
+    const digest = createHash('sha256');
+    for await (const chunk of createReadStream(zip)) digest.update(chunk);
+    report.zip = { bytes: statSync(zip).size, sha256: digest.digest('hex') };
+  }
+  if (check !== 'generated') {
+    const moved = area.path('옮겨 온 캐릭터');
+    mkdirSync(moved);
+    renameSync(join(profile, 'reopened/parts.2dsketch'), join(moved, 'parts.2dsketch'));
+    renameSync(join(profile, '캐릭터.sketch3d'), join(moved, '캐릭터.sketch3d'));
+    report.reopened = runProfile(area.path('second-profile'), 'reopen', ['--character-reopen-dir=' + moved]).character;
+  }
   if (value('report')) writeFileSync(resolve(value('report')), JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
-  console.log(JSON.stringify(report.passed ? report.character : {
-    passed: false, stage: report.stage, code: report.code,
-    detail: String(report.detail).match(/E_[A-Z_]+/)?.[0],
-  }, null, 2));
-  assert.equal(result.status, 0);
-  assert.equal(report.passed, true);
-  assert.equal(report.packaged, !development);
-  if (!development) assert.equal(report.worker.frozen, true);
 } finally {
   area.dispose();
 }

@@ -1295,7 +1295,7 @@ export function ProjectDesk({ onView }: { onView: (view: SessionView) => void })
             <span>{routeNames[p.sourceType]} · 장치 없이 편집 가능</span>
           </div>
           {step === 'prepare' && p.sourceType === 'single-image' && (
-            <GenerationPanel key={p.projectId} project={p} locked={run.active || !!view?.input?.busy || !!view?.structure?.busy} />
+            <GenerationPanel key={view!.sessionId} sessionId={view!.sessionId!} project={p} locked={run.active || !!view?.input?.busy || !!view?.structure?.busy} />
           )}
           {step === 'prepare' && view?.input?.draft ? (
             <InputEditor

@@ -10,7 +10,7 @@ using System.Web.Script.Serialization;
 
 public sealed class ProbeCandidate { public string version; public string sha256; }
 public sealed class ProbeFile { public string name; public string sha256; }
-public sealed class ProbeManifest { public string format; public ProbeCandidate candidate; public ProbeFile[] files; }
+public sealed class ProbeManifest { public string format; public ProbeCandidate candidate; public ProbeCandidate previous; public ProbeFile[] files; }
 public static class CompletionProbe {
     static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = 8 * 1024 * 1024 };
     static string Hash(string file) { using (var stream = File.OpenRead(file)) using (var hash = SHA256.Create()) return BitConverter.ToString(hash.ComputeHash(stream)).Replace("-", "").ToLowerInvariant(); }
@@ -63,11 +63,55 @@ public static class CompletionProbe {
         }
         ZipFile.ExtractToDirectory(zip, target);
     }
-    static bool CheckReport(string file, string version) {
-        var d = ObjectValue(Json.DeserializeObject(File.ReadAllText(file)));
-        var worker = ObjectValue(d["worker"]); var p = ObjectValue(d["protections"]);
-        return Is(d,"passed",true) && Is(d,"appVersion",version) && Is(d,"packaged",true) && Is(d,"workerStopped",true) && Is(worker,"frozen",true) && Is(worker,"dependencyFilesInsideBundle",true)
-            && Is(p,"sandbox",true) && Is(p,"contextIsolation",true) && Is(p,"nodeIntegration",false) && Is(p,"externalNetworkBlocked",true);
+    static string FindApp(string folder) {
+        var exes = Directory.GetFiles(folder,"2DSketcher.exe",SearchOption.AllDirectories);
+        Need(exes.Length == 1,"E_CLEAN_EXE");
+        return exes[0];
+    }
+    static Dictionary<string,object> RunApp(string exe, string profile, string report, string mode, ProbeCandidate candidate, List<object> tests) {
+        var start = new ProcessStartInfo(exe, Arg("profile-dir",profile)+" "+Arg("self-check-report",report)+" "+mode) {
+            WorkingDirectory=Path.GetDirectoryName(exe), UseShellExecute=false, CreateNoWindow=true, RedirectStandardOutput=true, RedirectStandardError=true
+        };
+        foreach (var key in new [] {"ELECTRON_RUN_AS_NODE","NODE_OPTIONS","PYTHONPATH","PYTHONHOME"}) start.EnvironmentVariables.Remove(key);
+        start.EnvironmentVariables["PATH"]=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows),"System32");
+        using (var child=new Process {StartInfo=start}) {
+            child.OutputDataReceived += (sender,line)=>{};
+            child.ErrorDataReceived += (sender,line)=>{};
+            child.Start(); child.BeginOutputReadLine(); child.BeginErrorReadLine();
+            if (!child.WaitForExit(1200000)) { child.Kill(); child.WaitForExit(); throw new InvalidOperationException("E_CLEAN_TIMEOUT"); }
+            child.WaitForExit(); Need(File.Exists(report),"E_CLEAN_PROCESS");
+            if (child.ExitCode!=0) {
+                var failure=ObjectValue(Json.DeserializeObject(File.ReadAllText(report)));
+                foreach (var key in new [] {"detail","code"}) {
+                    object value;
+                    if (!failure.TryGetValue(key,out value) || !(value is string)) continue;
+                    var match=System.Text.RegularExpressions.Regex.Match((string)value,@"\bE_[A-Z_0-9]{2,64}\b");
+                    if (match.Success) throw new InvalidOperationException(match.Value);
+                }
+                throw new InvalidOperationException("E_CLEAN_PROCESS");
+            }
+        }
+        var product=ObjectValue(Json.DeserializeObject(File.ReadAllText(report)));
+        var worker=ObjectValue(product["worker"]);
+        Need(Is(product,"passed",true) && Is(product,"appVersion",candidate.version) && Is(product,"packaged",true) && Is(product,"channel","release") && Is(worker,"frozen",true) && Is(worker,"dependencyFilesInsideBundle",true),"E_CLEAN_PACKAGED_CHECK");
+        if (product.ContainsKey("character")) {
+            var character=ObjectValue(product["character"]);
+            Need(Is(character,"passed",true) && Is(character,"bundledModel",true) && Is(character,"deviceCalls",0),"E_CLEAN_CHARACTER");
+            var routes=new HashSet<string>();
+            foreach (var item in (object[])character["records"]) {
+                var row=ObjectValue(item);
+                Need(Is(row,"movedAndReopened",true) && Is(row,"nameInReply",true) && Is(row,"appearanceInReply",true),"E_CLEAN_CHARACTER");
+                routes.Add((string)row["route"]);
+            }
+            var expected=new HashSet<string>(new [] {"parts","single-image","split-image"});
+            if (mode=="--character-check=all") expected.Add("generated-image");
+            Need(routes.SetEquals(expected),"E_CLEAN_ROUTES");
+        } else {
+            var protection=ObjectValue(product["protections"]);
+            Need(Is(product,"workerStopped",true) && Is(protection,"sandbox",true) && Is(protection,"contextIsolation",true) && Is(protection,"nodeIntegration",false) && Is(protection,"externalNetworkBlocked",true),"E_CLEAN_PROTECTIONS");
+        }
+        tests.Add(new Dictionary<string,object>{{"stage",Path.GetFileNameWithoutExtension(report)},{"version",candidate.version},{"passed",true},{"reportSha256",Hash(report)}});
+        return product;
     }
     public static int Main(string[] args) {
         var root = Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location);
@@ -79,7 +123,10 @@ public static class CompletionProbe {
             {"securityBypasses",0},{"automaticUpload",false},{"powerShellInvoked",false},{"errorCode",null},{"stage","inventory"}
         };
         try {
-            Need(args.Length == 0 || args.Length == 1 && args[0] == "--inventory-only", "E_CLEAN_ARGUMENT");
+            bool inventory=args.Length==1 && args[0]=="--inventory-only";
+            const string weightsOption="--artwork-weights=";
+            bool specifiedWeights=args.Length==1 && args[0].StartsWith(weightsOption,StringComparison.Ordinal);
+            Need(args.Length==0 || inventory || specifiedWeights,"E_CLEAN_ARGUMENT");
             var manifest = Json.Deserialize<ProbeManifest>(File.ReadAllText(Path.Combine(root,"kit-manifest.json")));
             Need(manifest.format == "2dsketcher-completion-kit/1" && manifest.candidate != null, "E_CLEAN_MANIFEST");
             result["candidate"] = manifest.candidate;
@@ -97,7 +144,7 @@ public static class CompletionProbe {
                 }
             }
             result["developerToolsDetected"] = detected; result["developerToolsAbsent"] = detected.Count == 0;
-            if (args.Length == 0) {
+            if (!inventory) {
                 // Short, unique, test-owned TEMP root avoids .NET Framework legacy path limits.
                 var tempRoot=Path.GetFullPath(Path.GetTempPath());
                 var work = Path.GetFullPath(Path.Combine(tempRoot,"2DSC-"+Guid.NewGuid().ToString("N").Substring(0,12)));
@@ -107,46 +154,52 @@ public static class CompletionProbe {
                 ownedWork=work;
                 result["privateWorkId"]=Path.GetFileName(work); result["stage"]="extract";
                 var bundle = Path.Combine(work,"new version 한글 경로"); Extract(zip,bundle);
-                var exes = Directory.GetFiles(bundle,"2DSketcher.exe",SearchOption.AllDirectories); Need(exes.Length == 1,"E_CLEAN_EXE");
-                var exe = exes[0]; var folder = Path.GetDirectoryName(exe);
-                Need(File.Exists(Path.Combine(folder,"resources/worker/worker.exe")),"E_CLEAN_WORKER");
+                var exe=FindApp(bundle);
+                Need(File.Exists(Path.Combine(Path.GetDirectoryName(exe),"resources/worker/worker.exe")),"E_CLEAN_WORKER");
                 try { X509Certificate.CreateFromSignedFile(exe); result["signaturePresence"]="PresentUnverified"; } catch (CryptographicException) { result["signaturePresence"]="NotSigned"; }
-                var tests = new List<object>(); result["tests"]=tests;
-                for (int attempt=1; attempt<=2; attempt++) {
-                    result["stage"]="packaged-run-"+attempt;
-                    var report = Path.Combine(work,"report-"+attempt+".json"); var profile=Path.Combine(work,"profile-1");
-                    var start=new ProcessStartInfo(exe,Arg("profile-dir",profile)+" "+Arg("self-check-report",report)+(attempt==2?" --settings-only=true --compact-editor=true":"")) {
-                        WorkingDirectory=folder,UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true
-                    };
-                    foreach (var key in new [] {"ELECTRON_RUN_AS_NODE","NODE_OPTIONS","PYTHONPATH","PYTHONHOME"}) start.EnvironmentVariables.Remove(key);
-                    start.EnvironmentVariables["PATH"]=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows),"System32");
-                    using (var stdout=new StreamWriter(Path.Combine(work,"private-stdout-"+attempt+".log")))
-                    using (var stderr=new StreamWriter(Path.Combine(work,"private-stderr-"+attempt+".log")))
-                    using (var child=new Process { StartInfo=start }) {
-                        child.OutputDataReceived += (s,e) => { if(e.Data!=null)stdout.WriteLine(e.Data); };
-                        child.ErrorDataReceived += (s,e) => { if(e.Data!=null)stderr.WriteLine(e.Data); };
-                        child.Start(); child.BeginOutputReadLine(); child.BeginErrorReadLine();
-                        if(!child.WaitForExit(1200000)) { child.Kill(); child.WaitForExit(); throw new InvalidOperationException("E_CLEAN_TIMEOUT"); }
-                        child.WaitForExit();
-                        if(File.Exists(report)) {
-                            File.Copy(report,Path.Combine(root,"probe-"+id+"-run-"+attempt+".json"),false);
-                            var product=ObjectValue(Json.DeserializeObject(File.ReadAllText(report)));
-                            foreach(var key in new [] {"code","stage","detail"}) {
-                                object found;
-                                if(product.TryGetValue(key,out found) && found is string && System.Text.RegularExpressions.Regex.IsMatch((string)found,"^[A-Za-z0-9_-]{1,100}$")) result["productFailure"+key]=found;
-                            }
-                        }
-                        Need(child.ExitCode==0 && File.Exists(report),"E_CLEAN_PROCESS");
-                    }
-                    var passed=CheckReport(report,manifest.candidate.version);
-                    tests.Add(new Dictionary<string,object>{{"attempt",attempt},{"passed",passed},{"reportSha256",Hash(report)},{"protectionsIntact",passed},{"frozenWorker",passed}});
-                    Need(passed,"E_CLEAN_PACKAGED_CHECK");
+                var tests=new List<object>(); result["tests"]=tests;
+                result["stage"]="character-routes";
+                var firstUse=Path.Combine(work,"first-use");
+                var weights=specifiedWeights?Path.GetFullPath(args[0].Substring(weightsOption.Length)):Path.Combine(root,"v1-5-pruned-emaonly.safetensors");
+                bool withArtwork=File.Exists(weights);
+                Need(!specifiedWeights || withArtwork,"E_CLEAN_WEIGHTS_MISSING");
+                if (withArtwork) {
+                    var machine=Directory.CreateDirectory(Path.Combine(firstUse,"machine"));
+                    File.WriteAllText(Path.Combine(machine.FullName,"artwork-model.json"),Json.Serialize(weights));
+                }
+                RunApp(exe,firstUse,Path.Combine(work,"character-routes.json"),withArtwork?"--character-check=all":"--character-check=routes",manifest.candidate,tests);
+                result["artworkGenerationTested"]=withArtwork;
+                result["stage"]="settings";
+                var profile=Path.Combine(work,"settings-profile");
+                RunApp(exe,profile,Path.Combine(work,"settings.json"),"--settings-only=true --compact-editor=true",manifest.candidate,tests);
+                if (manifest.previous!=null) {
+                    result["stage"]="previous";
+                    var previousZip=Path.Combine(root,"previous.zip");
+                    Need(Hash(previousZip)==manifest.previous.sha256 && manifest.previous.version!=manifest.candidate.version,"E_CLEAN_PREVIOUS");
+                    var previousFolder=Path.Combine(work,"previous"); Extract(previousZip,previousFolder);
+                    var oldExe=FindApp(previousFolder);
+                    var upgrade=Path.Combine(work,"upgrade-profile");
+                    RunApp(oldExe,upgrade,Path.Combine(work,"before-update.json"),"--settings-only=true --compact-editor=true",manifest.previous,tests);
+                    var priorFiles=Directory.GetFiles(Path.Combine(upgrade,"default-saves"),"*.2dsketch");
+                    Need(priorFiles.Length>0,"E_CLEAN_PREVIOUS_SAVE"); Array.Sort(priorFiles,StringComparer.Ordinal);
+                    var original=Path.Combine(upgrade,"project-a.2dsketch"); File.Copy(priorFiles[0],original);
+                    var before=Hash(original);
+                    const string reopen="--guide-only=true --guide-reopen-existing=true";
+                    result["stage"]="update";
+                    var updated=RunApp(exe,upgrade,Path.Combine(work,"after-update.json"),reopen,manifest.candidate,tests);
+                    Need(Is(ObjectValue(updated["guide"]),"existingProjectEditedSavedAndReopened",true) && Hash(original)==before,"E_CLEAN_UPDATE");
+                    result["updateVerified"]=true;
+                    result["stage"]="rollback";
+                    var back=RunApp(oldExe,upgrade,Path.Combine(work,"after-rollback.json"),reopen,manifest.previous,tests);
+                    Need(Is(ObjectValue(back["guide"]),"existingProjectEditedSavedAndReopened",true) && Hash(original)==before,"E_CLEAN_ROLLBACK");
+                    result["previousVersionRestored"]=true;
+                    result["preservedProjectSha256"]=before;
                 }
                 result["passed"]=true;
                 result["stage"]="complete";
             }
         } catch(Exception error) {
-            var code=error.Message; result["errorCode"]=System.Text.RegularExpressions.Regex.IsMatch(code,"^E_[A-Z_]+$")?code:"E_CLEAN_PROBE";
+            var code=error.Message; result["errorCode"]=System.Text.RegularExpressions.Regex.IsMatch(code,"^E_[A-Z0-9_]{2,80}$")?code:"E_CLEAN_PROBE";
             result["errorClass"]=error.GetType().Name;
         } finally {
             if(ownedWork!=null) {

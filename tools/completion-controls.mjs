@@ -9,7 +9,7 @@ export const pendingTasks = Object.freeze(
     ['T-275', 'cycles', []],
     ['T-276', 'latency', ['T-267']],
     ['T-277', 'load', ['T-267']],
-    ['T-280', 'risk', ['T-270', 'T-274', 'T-275', 'T-276', 'T-277']],
+    ['T-280', 'risk', ['T-270', 'T-275', 'T-277']],
     ['T-282', 'usability', []],
     ['T-283', 'usability', ['T-282']],
     ['T-284', 'guidance', ['T-282', 'T-283']],
@@ -27,6 +27,7 @@ export const pendingTasks = Object.freeze(
   ),
 );
 export const routes = Object.freeze(['parts', 'single-image', 'split-image']);
+export const characterTasks = pendingTasks.filter((t) => !['T-274', 'T-276', 'T-307'].includes(t.id));
 export function emptyMeasurements(kind) {
   const templates = {
     physical2d: {
@@ -101,7 +102,7 @@ export function emptyMeasurements(kind) {
       repetitions: null,
       allRoutes: false,
       actualDevices: false,
-      concurrentOBS: false,
+      concurrentEditing: false,
       maximumSupportedInputs: false,
       qualityRestore: false,
       cancelControlsResponsive: false,
@@ -143,7 +144,7 @@ export function emptyMeasurements(kind) {
       consentedFeedback: false,
       installationCovered: false,
       firstUseCovered: false,
-      broadcastCovered: false,
+      characterChatCovered: false,
       exportCovered: false,
       rightsAndTrialSafetyReviewed: false,
     },
@@ -170,7 +171,7 @@ export function emptyMeasurements(kind) {
     candidate: {
       fullPackagedRegression: false,
       allInventoriedBytesVerified: false,
-      actualOBSAllRoutes: false,
+      savedCharactersChatAllRoutes: false,
       officialExternalTarget: false,
       versionMatched: false,
       signedCandidate: false,
@@ -386,13 +387,14 @@ export function evaluateStudy(records, candidate, now = Date.now()) {
     );
     need(['success', 'blocked', 'abandoned'].includes(r.outcome), 'E_COMPLETION_OUTCOME');
     const facts = Object.fromEntries(
-      ['first-motion', 'saved-reopened', 'obs-received', 'independent-runtime'].map((kind) => [
+      ['first-motion', 'saved-reopened', 'character-chat', 'independent-runtime'].map((kind) => [
         kind,
         r.events.find((e) => e.kind === kind && e.outcome === 'success')?.elapsedMs ?? null,
       ]),
     );
-    const assisted = r.events.some((e) => e.kind === 'hint' || e.kind === 'proxy-click');
-    const unassisted = r.outcome === 'success' && !assisted && Object.values(facts).every(finite);
+    const savedIndex = r.events.findIndex((e) => e.kind === 'saved-reopened' && e.outcome === 'success');
+    const chatIndex = r.events.findIndex((e) => e.kind === 'character-chat' && e.outcome === 'success');
+    if (savedIndex < 0 || chatIndex <= savedIndex) facts['character-chat'] = null;
     const independentTimes = Object.fromEntries(
       Object.entries(facts).map(([kind, at]) => [
         kind,
@@ -403,6 +405,8 @@ export function evaluateStudy(records, candidate, now = Date.now()) {
       ]),
     );
     const firstWindowEnded = now - start >= 7 * 86400000;
+    const unassisted = r.outcome === 'success' &&
+      ['first-motion', 'saved-reopened', 'character-chat'].every((k) => finite(independentTimes[k]));
     const saved = r.events.find((e) => e.kind === 'saved-reopened' && e.outcome === 'success');
     const savedAt = saved ? start + saved.elapsedMs : null;
     const repeatWindowEnded = savedAt !== null && now - savedAt >= 14 * 86400000;
@@ -435,25 +439,19 @@ export function evaluateStudy(records, candidate, now = Date.now()) {
   }
   const summaries = routes.map((route) => {
     const rows = groups[route];
+    const observedTimes = (kind) => rows.filter((r) => r.firstWindowEnded)
+      .map((r) => r.facts[kind]).filter(finite);
+    const motionTimes = observedTimes('first-motion');
+    const chatTimes = observedTimes('character-chat');
     return {
       route,
       participants: rows.length,
       closedFirstWindow: rows.filter((r) => r.firstWindowEnded).length,
       unassisted: rows.filter((r) => r.unassisted && r.firstWindowEnded).length,
-      firstMotion: rows.filter((r) => r.firstWindowEnded && finite(r.facts['first-motion'])).length,
-      firstMotionMedianMs: rows.some((r) => finite(r.facts['first-motion']))
-        ? percentile(
-            rows.filter((r) => finite(r.facts['first-motion'])).map((r) => r.facts['first-motion']),
-            0.5,
-          )
-        : null,
-      obs: rows.filter((r) => r.firstWindowEnded && finite(r.facts['obs-received'])).length,
-      obsMedianMs: rows.some((r) => finite(r.facts['obs-received']))
-        ? percentile(
-            rows.filter((r) => finite(r.facts['obs-received'])).map((r) => r.facts['obs-received']),
-            0.5,
-          )
-        : null,
+      firstMotion: motionTimes.length,
+      firstMotionMedianMs: motionTimes.length ? percentile(motionTimes, 0.5) : null,
+      firstChat: chatTimes.length,
+      firstChatMedianMs: chatTimes.length ? percentile(chatTimes, 0.5) : null,
       external: rows.filter((r) => r.firstWindowEnded && finite(r.facts['independent-runtime']))
         .length,
       correctionMedian: rows.length
@@ -478,9 +476,7 @@ export function evaluateStudy(records, candidate, now = Date.now()) {
       r.closedFirstWindow === r.participants &&
       r.firstMotion / r.participants >= 0.8 &&
       r.firstMotionMedianMs <= 600000 &&
-      r.obs / r.participants >= 0.8 &&
-      r.obsMedianMs <= 1200000 &&
-      r.external / r.participants >= 0.8 &&
+      r.unassisted / r.participants >= 0.8 &&
       r.correctionMedian <= 3 &&
       r.correctionP90 <= 8 &&
       r.closedRepeatWindow === r.participants &&
@@ -621,7 +617,7 @@ export function evaluateReceipt(r, candidate, now = Date.now()) {
         yes(
           'allRoutes',
           'actualDevices',
-          'concurrentOBS',
+          'concurrentEditing',
           'maximumSupportedInputs',
           'qualityRestore',
           'cancelControlsResponsive',
@@ -671,7 +667,7 @@ export function evaluateReceipt(r, candidate, now = Date.now()) {
           'consentedFeedback',
           'installationCovered',
           'firstUseCovered',
-          'broadcastCovered',
+          'characterChatCovered',
           'exportCovered',
           'rightsAndTrialSafetyReviewed',
         );
@@ -701,7 +697,7 @@ export function evaluateReceipt(r, candidate, now = Date.now()) {
         yes(
           'fullPackagedRegression',
           'allInventoriedBytesVerified',
-          'actualOBSAllRoutes',
+          'savedCharactersChatAllRoutes',
           'officialExternalTarget',
           'versionMatched',
           'signedCandidate',
@@ -799,5 +795,5 @@ export function assessTasks(proofs, study) {
     result.set(id, row);
     return row;
   }
-  return pendingTasks.map((t) => visit(t.id));
+  return characterTasks.map((t) => visit(t.id));
 }

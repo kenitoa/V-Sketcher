@@ -106,7 +106,7 @@ export class ShellRun {
         presets: p.expressions.state === 'prepared' ? p.expressions.presets : [],
       };
       surface = undefined;
-      this.chat.bind(reply.value, p.id, p.source?.character?.persona);
+      this.chat.bind(reply.value, p.id, (p.character ?? p.source?.character)?.persona);
       this.camera.owner = this.mic.owner = owner;
       this.host.replaceChildren(canvas);
       if (prior) dispose(prior.surface);

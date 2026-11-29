@@ -2,14 +2,14 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v0.43 — 캐릭터 제작·저장 완료 |
+| 문서 버전 | v0.45 — 캐릭터 제작·독립 사용 검수 |
 | 작성일 | 2026-11-16 |
 | 최종 갱신 | 2026-11-29 |
-| 기준 문서 | [PRD.md](./PRD.md) v0.42, [01 기획 기준](./planning/01-product-baseline.md), [02 검증 준비](./planning/02-readiness.md), [03 가능성 검증](./planning/03-feasibility.md), [04 실제 외부 사용 검증](./planning/04-tracking-broadcast-export.md), [05 결정](./planning/05-decisions.md), [06 제품 기반](./planning/06-foundation.md), [07 공통 모델](./planning/07-common-model.md), [08 작업/트랜잭션](./planning/08-async-workflow.md), [09 프로젝트 보존](./planning/09-project-lifecycle.md), [10 공통 화면](./planning/10-common-editor.md), [11 공통 움직임](./planning/11-common-motion.md), [12 그림 입력](./planning/12-image-input.md), [13 파츠 조합](./planning/13-parts-library.md), [14 한 장 자동 구조화](./planning/14-single-image.md), [15 쉬운 보정](./planning/15-corrections.md), [16 분리 그림](./planning/16-split-image.md), [17 세부 편집](./planning/17-detail-editor.md), [18 표정 제어](./planning/18-expressions.md), [19 카메라 구현/재검증](./planning/19-camera-tracking.md), [20 입력 복구](./planning/20-input-recovery.md), [21 실행 준비](./planning/21-execution.md), [22 실행 중 변경](./planning/22-runtime-changes.md), [23 방송 출력](./planning/23-broadcast.md), [24 이미지/호환 검사](./planning/24-file-output.md), [25 외부 아바타](./planning/25-external-avatar.md) |
+| 기준 문서 | [PRD.md](./PRD.md) v0.45, [01 기획 기준](./planning/01-product-baseline.md), [02 검증 준비](./planning/02-readiness.md), [03 가능성 검증](./planning/03-feasibility.md), [04 실제 외부 사용 검증](./planning/04-tracking-broadcast-export.md), [05 결정](./planning/05-decisions.md), [06 제품 기반](./planning/06-foundation.md), [07 공통 모델](./planning/07-common-model.md), [08 작업/트랜잭션](./planning/08-async-workflow.md), [09 프로젝트 보존](./planning/09-project-lifecycle.md), [10 공통 화면](./planning/10-common-editor.md), [11 공통 움직임](./planning/11-common-motion.md), [12 그림 입력](./planning/12-image-input.md), [13 파츠 조합](./planning/13-parts-library.md), [14 한 장 자동 구조화](./planning/14-single-image.md), [15 쉬운 보정](./planning/15-corrections.md), [16 분리 그림](./planning/16-split-image.md), [17 세부 편집](./planning/17-detail-editor.md), [18 표정 제어](./planning/18-expressions.md), [19 카메라 구현/재검증](./planning/19-camera-tracking.md), [20 입력 복구](./planning/20-input-recovery.md), [21 실행 준비](./planning/21-execution.md), [22 실행 중 변경](./planning/22-runtime-changes.md), [23 방송 출력](./planning/23-broadcast.md), [24 이미지/호환 검사](./planning/24-file-output.md), [25 외부 아바타](./planning/25-external-avatar.md) |
 | 목적 | PRD의 요구사항을 화면 행동, 처리 규칙, 상태, 데이터, 예외, 검증 가능한 완료 조건으로 구체화 |
 | 초기 범위 | 세 경로의 2D 제작, AI 캐릭터의 인사·대화·동작, 로컬 방송 연결, 외부 아바타용 내보내기 |
 | 장기 필수 범위 | 그림 기반 3D 제작 및 자체 모델을 제작·연결하는 글 기반 생성 |
-| 구현 상태 | 소스 0.26.0·일반 2D 모델 1.9·생성 이력 1.10. [41단계 통합 검토](./planning/41-product-closeout.md)에서 0.23.1 파생 파일 복구, 0.25.0 → 0.26.0 포터블 업데이트·복귀, 생성 원화의 보존과 3D 실행 중 생성 차단을 확인했다. 공개 지원 판정은 HOLD다. [40단계](./planning/40-generation-operations.md)에서 모델 교체·복귀, 생성 원화의 OBS 표정과 독립 INP 실행을 확인했다. 실제 사람 추적·초보자·생성 포함 출시는 보류다. [39단계 개발 앱](./planning/39-generation-inference.md)에서 한국어 설명을 두 후보로 생성하고 채택·보정·저장·재열기를 검증했다. [38단계 모델 실험](./planning/38-generation-training.md)에서 rank 4·8을 직접 학습하고 제품 채택을 보류했다. [36단계 생성 계획](./planning/36-generation-plan.md)에서 데이터 확보·학습·추론·평가 범위를 정했다. [35단계](./planning/35-three-d-export.md)에서 Blender 4.5.3용 GLB 2.0 저장·외부 구동·보정 후 재확인을 연결했다. [34단계](./planning/34-three-d-runtime.md)에서 저장된 3D 캐릭터의 앱 실행, 얼굴·음성 입력과 투명 OBS 출력을 연결했다. [33단계](./planning/33-derived-authoring.md)에서 다각도 보정·움직임·표정 편집과 파일 복원을 확인했다. 초보자 보정 과제(T-330)는 미완료다. [32단계 3D 파생 제작 실험](./planning/32-derived-project.md)에서 원본 보존·후보 선택·보정·파일 이동·복구를 검증했다. [26~31 검증](./planning/26-31-completion.md)은 41/60 완료다. T-307·M0·초기 2D/3D 출시는 HOLD다. |
+| 구현 상태 | 소스 0.27.3·일반 2D 모델 1.9·생성 이력 1.10·캐릭터 설정 1.11. [포터블 대화·이동 검증](../evidence/phase42/run-03/character.json)에서 저장한 이름·외형·성격, 긴 대화와 생성 세션 전환을 확인했다. [41단계 통합 검토](./planning/41-product-closeout.md)에서 0.23.1 파생 파일 복구, 0.25.0 → 0.26.0 포터블 업데이트·복귀, 생성 원화의 보존과 3D 실행 중 생성 차단을 확인했다. 공개 지원 판정은 HOLD다. [40단계](./planning/40-generation-operations.md)에서 모델 교체·복귀, 생성 원화의 OBS 표정과 독립 INP 실행을 확인했다. 실제 사람 추적·초보자·생성 포함 출시는 보류다. [39단계 개발 앱](./planning/39-generation-inference.md)에서 한국어 설명을 두 후보로 생성하고 채택·보정·저장·재열기를 검증했다. [38단계 모델 실험](./planning/38-generation-training.md)에서 rank 4·8을 직접 학습하고 제품 채택을 보류했다. [36단계 생성 계획](./planning/36-generation-plan.md)에서 데이터 확보·학습·추론·평가 범위를 정했다. [35단계](./planning/35-three-d-export.md)에서 Blender 4.5.3용 GLB 2.0 저장·외부 구동·보정 후 재확인을 연결했다. [34단계](./planning/34-three-d-runtime.md)에서 저장된 3D 캐릭터의 앱 실행, 얼굴·음성 입력과 투명 OBS 출력을 연결했다. [33단계](./planning/33-derived-authoring.md)에서 다각도 보정·움직임·표정 편집과 파일 복원을 확인했다. 초보자 보정 과제(T-330)는 미완료다. [32단계 3D 파생 제작 실험](./planning/32-derived-project.md)에서 원본 보존·후보 선택·보정·파일 이동·복구를 검증했다. [26~31 검증](./planning/26-31-completion.md)은 41/60 완료다. T-307·M0·초기 2D/3D 출시는 HOLD다. |
 
 ## 1. 문서 사용 규칙
 
@@ -629,8 +629,8 @@ PRD는 제품이 해결할 문제와 반드시 제공할 범위를 정의한다.
 
 1. 기본 실행은 카메라·마이크를 열거하거나 요청하지 않는다. 내장 모델이 기본으로 선택된다. 외부 로컬 서버를 선택하면 포트와 모델 ID를 지정할 수 있다.
 2. ‘연결하고 먼저 인사하기’를 누르면 실행 중인 캐릭터 이름과 설정으로 첫 대사를 요청한다. 답변을 받으면 대화 입력을 연다. 대기 중에는 한 요청만 진행하며 취소할 수 있다.
-3. 사용자 메시지와 최근 여섯 번의 대화를 모델에 전달한다. 모델의 대사를 자막으로 표시하고 지원하는 입·고개를 움직인다. 방송 출력에는 캐릭터의 대사만 표시한다.
-4. 실행 종료·캐릭터 교체·연결 해제 시 대화와 진행 중 요청을 정리한다. 실패한 메시지는 재시도할 수 있다. 대화는 메모리에서만 관리하며, 연결에 성공한 모델 설정과 말투는 이 PC에서 캐릭터별로 기억한다.
+3. 최근 여섯 번의 문답 중 모델 입력 용량에 맞는 최신 문답을 보낸다. 캐릭터 설정·현재 질문·답변 공간을 우선 확보한다. 모델의 대사를 자막으로 표시하고 지원하는 입·고개를 움직인다. 방송 출력에는 캐릭터의 대사만 표시한다.
+4. 실행 종료·캐릭터 교체·연결 해제 시 대화와 진행 중 요청을 정리한다. 실패한 메시지는 재시도할 수 있다. 대화 이력은 메모리에 두고 모델 ID와 포트는 이 PC에 기억한다. 실행 화면에서 성격을 바꾸면 2D 프로젝트 또는 3D 작업본에 저장한 뒤 인사를 시작한다. 3D 작업본을 파일로 저장하면 독립 PNG에서 시작한 캐릭터의 설정도 `.sketch3d`에 포함된다.
 
 실행 화면은 캐릭터 미리보기와 대화 조작을 나란히 배치한다. 추적과 장치 보정은 선택 기능이다.
 
@@ -934,6 +934,7 @@ T-201~208·T-210 검증과 **T-209 실제 전역 입력 확인 대기**를 구�
 
 - 결과 유형을 정적 이미지, 분리된 부위, 기타 구조화 결과 등 실제 제공 유형에 맞게 구분한다.
 - 첫 출력은 512×512 정적 PNG다. 채택 결과를 한 장 그림 제작으로 보내 대상·배경·눈·입·목을 검토한다. 선택한 자산과 생성 이력을 프로젝트 리비전에 연결한다.
+- 원화 생성 작업과 임시 후보는 시작한 편집 세션에 속한다. 프로젝트를 교체하거나 닫으면 진행 중인 생성을 취소하고 임시 후보와 미리보기를 정리한다.
 - 생성된 외형과 자동 움직임 준비의 완료 상태를 분리한다. 그림 생성 성공만으로 리깅·추적·방송 사용 완료를 표시하지 않는다.
 - 사용자는 생성 후에도 외형·표정·움직임을 수정하고 앱 실행·방송·외부 내보내기를 이용한다.
 - 생성 과정의 참조 정보는 보존하되 공통 프로젝트가 특정 추론 실행에 영구 의존하지 않도록 설계한다.
