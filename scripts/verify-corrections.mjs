@@ -91,8 +91,13 @@ for (const script of ['scripts/check.mjs', 'scripts/smoke.mjs']) {
   const chunk = (result.stdout ?? '') + (result.stderr ?? '');
   appendFileSync(log, chunk);
   combined += chunk;
-  if (result.error || result.status !== 0)
-    throw new Error('E_PROJECT_GATE: inspect .local/phase15-check.log');
+  if (result.error || result.status !== 0) {
+    if (process.env.GITHUB_ACTIONS === 'true' && chunk)
+      console.error(chunk.slice(-24000));
+    throw new Error(
+      `E_PROJECT_GATE: ${script} failed (${result.error?.message ?? result.signal ?? result.status}); inspect .local/phase15-check.log`,
+    );
+  }
 }
 const node = Number(combined.match(/\btests (\d+)/)?.[1]);
 const python = Number(combined.match(/Ran (\d+) tests/)?.[1]);
