@@ -80,6 +80,7 @@ for (const [digest, path] of Object.entries(partsCatalog.files)) {
     digest,
   );
 }
+console.log('Packaged files and embedded assets verified; checking isolated runtime.');
 const system = process.env.SystemRoot ?? 'C:\\Windows';
 const env = Object.fromEntries(
   Object.entries(process.env).filter(
@@ -158,6 +159,8 @@ for (const attempt of [1, 2]) {
       `--parts-contact=${join(evidence, 'release-parts-contact.png')}`,
       `--parts-extremes=${join(evidence, 'release-parts-extremes.png')}`,
     );
+  console.log(`Starting isolated packaged launch ${attempt}/2.`);
+  const launchStarted = Date.now();
   const result = spawnSync(join(bundle, '2DSketcher.exe'), args, {
     cwd: target,
     env,
@@ -169,6 +172,7 @@ for (const attempt of [1, 2]) {
     join(target, `launch-${attempt}.log`),
     (result.stdout ?? '') + (result.stderr ?? ''),
   );
+  console.log(`Isolated packaged launch ${attempt}/2 returned after ${Math.round((Date.now() - launchStarted) / 1000)}s.`);
   if (result.error) throw result.error;
   const report = JSON.parse(readFileSync(reportPath, 'utf8'));
   writeFileSync(

@@ -248,30 +248,27 @@ export async function checkTrackingUI(host: {
       await click('[data-camera-preview]');
       if (route === 'parts') {
         stage = 'camera-reconnect-and-stall';
-        const canvas = r.previewCanvas;
-        const toBlob = canvas.toBlob;
-        const pendingEncodes: BlobCallback[] = [];
-        canvas.toBlob = (callback) => {
-          pendingEncodes.push(callback);
+        const requestFrame = r.requestTrackingFrame;
+        const pendingReplies: (() => void)[] = [];
+        let holdReplies = true;
+        r.requestTrackingFrame = async (...args) => {
+          const reply = await requestFrame.call(r, ...args);
+          if (holdReplies) await new Promise<void>((resolve) => pendingReplies.push(resolve));
+          return reply;
         };
         try {
-          await until(() => pendingEncodes.length === 1);
+          await until(() => pendingReplies.length === 1);
           await r.start('tracking-fixture');
-          await until(() => pendingEncodes.length === 2 || r.state === 'failed');
+          await until(() => pendingReplies.length === 2 || r.state === 'failed');
           verify(r.state === 'open', 'E_TRACKING_UI_REPLACEMENT_OPEN');
-          let obsoleteRead = false;
-          const obsolete = new Blob();
-          obsolete.arrayBuffer = async () => {
-            obsoleteRead = true;
-            return new ArrayBuffer(0);
-          };
-          pendingEncodes.shift()!(obsolete);
+          pendingReplies.shift()!();
           await pause();
-          verify(!obsoleteRead, 'E_TRACKING_UI_OBSOLETE_ENCODING');
-          toBlob.call(canvas, pendingEncodes.shift()!, 'image/jpeg', 0.65);
+          verify(r.frames === 0 && r.result === null, 'E_TRACKING_UI_OBSOLETE_REPLY');
+          pendingReplies.shift()!();
         } finally {
-          canvas.toBlob = toBlob;
-          for (const complete of pendingEncodes) complete(null);
+          holdReplies = false;
+          r.requestTrackingFrame = requestFrame;
+          for (const release of pendingReplies) release();
         }
         await until(() => r.state === 'failed' || !!r.result?.faces.length);
         verify(r.state === 'open' && r.resources().liveTracks === 1, 'E_TRACKING_UI_REPLACEMENT_FRAME');
@@ -332,7 +329,7 @@ export async function checkTrackingUI(host: {
       devicesOpened: false,
       syntheticCanvasMedia: true,
       actualLocalInference: true,
-      obsoleteEncodingDiscardedOnReconnect: true,
+      obsoleteReplyDiscardedOnReconnect: true,
       stalledVideoReleased: true,
       realEnvironment: 'NOT_RUN',
       m0: 'HOLD',
