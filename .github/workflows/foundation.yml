@@ -11,7 +11,8 @@ concurrency:
 jobs:
   required:
     runs-on: windows-2025
-    timeout-minutes: 30
+    # The package gate can run two isolated launches of up to 30 minutes each.
+    timeout-minutes: 105
     env:
       POWERSHELL_TELEMETRY_OPTOUT: '1'
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
@@ -38,6 +39,7 @@ jobs:
       - name: Build Windows runtime package
         run: tools/dev.cmd run make
       - name: Isolated packaged startup and shutdown
+        timeout-minutes: 70
         run: tools/dev.cmd run package:check -- --evidence-dir=evidence/phase15
       - name: Retain verification evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
