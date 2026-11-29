@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync, readFileSync, existsSync, symlinkSync } from 'node:fs';
 import { createTempArea } from '../tools/temp-area.cjs';
 import fs from 'node:fs';
+import { realpath } from 'node:fs/promises';
 
-test('temporary roots reject escaping paths and cleanup is idempotent', () => {
+test('temporary roots are canonical, reject escaping paths, and clean up idempotently', async () => {
   const area = createTempArea('safety');
   const root = area.path();
   try {
+    assert.equal(root, await realpath(root));
     assert.throws(() => area.path('../outside'), /E_TEMP_PATH/);
     writeFileSync(area.path('generated.bin'), 'generated');
   } finally {

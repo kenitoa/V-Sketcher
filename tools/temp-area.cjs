@@ -5,7 +5,7 @@ const { tmpdir } = require('node:os');
 const { randomUUID } = require('node:crypto');
 
 function clearChildren(directory, keep) {
-  if (fs.lstatSync(directory).isSymbolicLink() || fs.realpathSync(directory) !== directory)
+  if (fs.lstatSync(directory).isSymbolicLink() || fs.realpathSync.native(directory) !== directory)
     throw Error('E_TEMP_ROOT');
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const child = path.join(directory, entry.name);
@@ -33,7 +33,8 @@ function clearChildren(directory, keep) {
 
 function createTempArea(label = 'test') {
   if (!/^[a-z][a-z0-9-]{0,40}$/.test(label)) throw Error('E_TEMP_LABEL');
-  const parent = fs.realpathSync(tmpdir());
+  // Resolve Windows short-name aliases the same way as fs.promises.realpath.
+  const parent = fs.realpathSync.native(tmpdir());
   const root = fs.mkdtempSync(path.join(parent, '2dsketcher-' + label + '-'));
   const marker = path.join(root, '.owned-area.json');
   const token = randomUUID();
@@ -52,7 +53,7 @@ function createTempArea(label = 'test') {
       if (!fs.existsSync(root)) throw Error('E_TEMP_MISSING');
       if (
         fs.lstatSync(root).isSymbolicLink() ||
-        fs.realpathSync(root) !== root ||
+        fs.realpathSync.native(root) !== root ||
         path.dirname(root) !== parent
       )
         throw Error('E_TEMP_ROOT');

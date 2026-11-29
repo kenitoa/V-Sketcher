@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
+import { resolve, dirname, delimiter } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { createTempArea } from '../tools/temp-area.cjs';
@@ -19,7 +19,13 @@ export function electronPath() {
 export function run(executable, args, options = {}) {
   const env = { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
-  env.PATH = dirname(process.execPath) + ';' + (env.PATH ?? '');
+  // A spread of process.env is case-sensitive, unlike Windows environment lookup.
+  // Keep the inherited spelling so spawning tools does not introduce two PATH entries.
+  const pathKey =
+    process.platform === 'win32'
+      ? Object.keys(env).find((key) => key.toUpperCase() === 'PATH') ?? 'Path'
+      : 'PATH';
+  env[pathKey] = [dirname(process.execPath), env[pathKey]].filter(Boolean).join(delimiter);
   const result = spawnSync(executable, args, {
     cwd: root,
     stdio: 'inherit',
