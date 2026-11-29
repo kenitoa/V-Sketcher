@@ -16,8 +16,9 @@ import { join } from 'node:path';
 import { DerivedStore } from '../../packages/derived-3d/storage';
 import { maxPngBytes, sourceSnapshot, type Change } from '../../packages/derived-3d/model';
 import type { Project } from '../../packages/project-model';
+import type { CharacterIdentity } from '../../packages/execution/character-chat';
 export class DerivedExecution {
-  current: { owner: string; projectId: string; name: string; source: ShellSource } | null = null;
+  current: { owner: string; projectId: string; character: CharacterIdentity; source: ShellSource } | null = null;
   preparing: string | null = null;
   generation = 0;
   source(id: string) {
@@ -103,7 +104,17 @@ export function installDerivedProjects(
         revision,
         id: randomUUID(),
       };
-      execution.current = { owner, projectId: id, name: project.name, source };
+      execution.current = {
+        owner,
+        projectId: id,
+        character: {
+          name: project.name,
+          source: 'derived-3d',
+          ...(project.source?.character ?? {}),
+          motion: ['eye_left', 'eye_right', 'mouth', 'head_yaw', 'head_roll'],
+        },
+        source,
+      };
       return source.id;
     } finally {
       if (execution.generation === generation && execution.preparing === owner)

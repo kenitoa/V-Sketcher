@@ -24,6 +24,8 @@ const support = {
     'Electron 45.3.3',
     'Python worker and locked dependencies',
     'local tracking models',
+    'llama.cpp b8200 and Qwen2.5-0.5B-Instruct Q4_K_M',
+    'stable-diffusion.cpp 3d0df00 Vulkan runtime',
   ],
   external: [
     {
@@ -46,13 +48,15 @@ const support = {
     },
   ],
   projects: {
-    ordinary2D: '1.9', withGenerationHistory: '1.10', derived: '2dsketcher-derived/1',
-    openAdoptedArtwork: true, generateInPortable: false,
+    ordinary2D: '1.9', withGenerationHistory: '1.10', withCharacterProfile: '1.11', derived: '2dsketcher-derived/1',
+    openAdoptedArtwork: true, generateInPortable: true,
+    artworkInference: 'Stable Diffusion 1.5; select the pinned local weight file once',
     researchInference: 'Installed local CUDA environment; development and test channels only',
   },
   requirements: {
     os: 'Windows x64; clean OS validation pending',
     graphics: 'WebGL2',
+    inferenceRuntime: 'Microsoft Visual C++ x64 runtime; Vulkan graphics driver for artwork generation',
     storage: 'Writable application and project folders; keep backup space',
     cpu: 'Minimum not yet validated',
     memory: 'Minimum not yet validated',
@@ -105,7 +109,7 @@ writeFileSync(
   join(out, 'RELEASE-NOTES.md'),
   '# ' +
     version +
-    ' 로컬 시험 안내\n\n- 세 제작 경로 설명, 검색 가능한 도움말 ' + guideTopics.length + '개 주제, 고급 파츠 예제 진입을 추가했습니다.\n- 프로젝트/PNG/독립 INP 결과의 차이와 방송·복구·장치 점검 절차를 제공합니다.\n- ZIP 포터블에 이 안내·자산 조건·지원 표·피드백 양식을 포함합니다.\n\n아직 승인되지 않은 범위: M0, 초보자 성공률, 깨끗한 Windows 설치, 2시간 성능, 실제 장치 추적 문제. 작업실의 3D 제작 실험에서 현재 2D 프로젝트 또는 투명 정면 PNG로 입체 후보를 만들고 보정·저장할 수 있습니다. 외형·움직임 편집에 다각도 보정, 기준점 자동 배치, 변형 검사와 표정 전환을 추가했습니다. 3D 실행에 얼굴·음성 입력과 OBS 브라우저 소스를 연결했습니다. Blender 4.5.3용 GLB 내보내기와 파일 대조를 추가했습니다. 생성 이력을 포함한 1.10 저장본을 열고 편집할 수 있습니다. 새 추론은 로컬 개발·시험 앱에 한정되며, 전신 VRM 호환과 공개 출시는 보류 중입니다. 이전 단계의 구현과 시험 이력은 보존합니다.\n\n문제 발생 시 프로젝트를 새 이름으로 저장하고 복구본을 비교하세요. 이전 버전 폴더와 원본 백업을 보관하세요. 이전 앱에서 새 형식 파일을 읽을 수 있다고 보장하지 않습니다.\n',
+    ' 로컬 시험 안내\n\n- 캐릭터의 이름·외형·성격을 확인한 뒤 프로젝트 저장과 AI 실행을 이어서 할 수 있습니다.\n- 내장 Qwen 대화 모델이 기본입니다. Microsoft Visual C++ x64 런타임이 설치된 PC에서 별도 대화 서버를 설정할 필요 없이 사용합니다.\n- 설명으로 원화를 만들려면 한 장 그림에서 Stable Diffusion 1.5 가중치 파일을 선택하세요. Vulkan 드라이버를 사용합니다.\n- ZIP 포터블에 검색 가능한 도움말 ' + guideTopics.length + '개 주제와 자산 조건·지원 표·피드백 양식을 포함합니다.\n\n현재 M0와 공개 출시는 보류 중입니다. 깨끗한 Windows, 실제 초보자, 실제 장치 추적과 성능은 별도 검증이 필요합니다. 저장한 프로젝트는 OBS 브라우저 소스와 독립 INP 내보내기에 활용할 수 있습니다. 3D 작업실에서는 입체 보정과 Blender 4.5.3용 GLB 내보내기를 제공합니다.\n\n문제가 생기면 새 이름으로 저장하고 복구본을 비교하세요. 업데이트 전 버전 폴더와 원본 백업을 보관하세요.\n',
 );
 copyFileSync('assets/product/parts/USAGE.md', join(out, 'EXAMPLE-USAGE.md'));
 copyFileSync('assets/product/parts/catalog.json', join(out, 'catalog.json'));

@@ -63,12 +63,13 @@ const digest = { type: 'string', pattern: '^[a-f0-9]{64}$' };
 const generation = object({
   candidateId: id, requestId: id, previousRequestId: nullable(id), seed: integer(4294967295),
   prompt: string(200), conditioning: string(600), model: string(64), baseRevision: {...string(40), pattern:'^[a-f0-9]{40}$'},
-  adapterSha: digest, pngSha: digest, createdAt: string(32), adoptedRevision: integer(), edits: array(object({revision: integer(), action:string(120)}), 64),
+  adapterSha: nullable(digest), pngSha: digest, createdAt: string(32), adoptedRevision: integer(), edits: array(object({revision: integer(), action:string(120)}), 64),
 });
+(generation.properties as Record<string, Schema>).weightsSha = digest;
 // Earlier 1.10 receipts identify this fixed recipe by model version alone.
 (generation.properties as Record<string, Schema>).recipe = object({
   promptVersion: choice('ko-appearance-v1'),
-  sampler: choice('DDIM'),
+  sampler: choice('DDIM', 'Euler'),
   steps: { const: 20 },
   guidance: { const: 7.5 },
   resolution: { const: 512 },
@@ -183,10 +184,10 @@ const motion = object({
 });
 export const PROJECT_SCHEMA = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
-  $id: 'https://2dsketcher.local/schema/project-1.10',
+  $id: 'https://2dsketcher.local/schema/project-1.11',
   ...object({
     projectId: id,
-    schemaVersion: object({ major: { const: 1 }, minor: { enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] } }),
+    schemaVersion: object({ major: { const: 1 }, minor: { enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] } }),
     displayName: string(),
     sourceType: choice('parts', 'single-image', 'split-image'),
     createdAt: { ...string(24), pattern: '^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$' },
@@ -293,6 +294,10 @@ export const PROJECT_SCHEMA = {
 // The optional motion extension is written only with minor 1; legacy 1.0 remains readable.
 ((PROJECT_SCHEMA as Record<string, unknown>).properties as Record<string, Schema>).motion = motion;
 const projectProperties = (PROJECT_SCHEMA as Schema).properties as Record<string, Schema>;
+projectProperties.character = object({
+  appearance: { type: 'string', maxLength: 600 },
+  persona: { type: 'string', maxLength: 600 },
+});
 projectProperties.detail = object({
   version: { const: 1 },
   partOrder: { ...array(id, 64), uniqueItems: true },

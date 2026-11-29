@@ -3,7 +3,13 @@ module.exports = {
     asar: true,
     executableName: '2DSketcher',
     prune: true,
-    extraResource: ['.local/build/worker', 'dist/notices', 'dist/release'],
+    extraResource: [
+      '.local/build/worker',
+      '.local/build/character-ai',
+      '.local/build/artwork-ai',
+      'dist/notices',
+      'dist/release',
+    ],
     ignore: (path) =>
       /(?:^|\/)node_modules\/\.bin(?:\/|$)/.test(path) ||
       (path !== '' &&

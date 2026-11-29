@@ -39,6 +39,7 @@ import { randomUUID } from 'node:crypto';
 import { Workflow } from '../workflow';
 import { createProject, type Project, type SourceType } from '../project-model';
 import { projectToPreview } from '../project-model/preview';
+import { capabilities } from '../motion';
 import { authorRig } from '../motion';
 import { originalScene } from '../editor-view';
 import type { PreviewScene } from '../scene-core';
@@ -421,9 +422,18 @@ export class ProjectSession {
   activeRuntime(requestId: string): boolean {
     return this.runtimeLease?.requestId === requestId;
   }
-  aiCharacterName(requestId: string): string | null {
+  aiCharacter(requestId: string): import('../execution/character-chat').CharacterIdentity | null {
     const lease = this.runtimeLease;
-    return lease?.requestId === requestId && lease.mode === 'ai' ? lease.project.displayName : null;
+    if (lease?.requestId !== requestId || lease.mode !== 'ai') return null;
+    const project = lease.project;
+    const generated = project.assets.find((asset) => asset.id === project.inputAssetIds[0])?.generation;
+    return {
+      name: project.displayName,
+      source: generated ? 'generated-image' : project.sourceType,
+      appearance: project.character?.appearance || generated?.prompt || '',
+      persona: project.character?.persona || '',
+      motion: capabilities(project).flatMap((item) => item.supported ? [item.key] : []),
+    };
   }
   async broadcastSnapshot(requestId: string): Promise<import('../broadcast').OutputSource> {
     const lease = this.runtimeLease;
@@ -1159,6 +1169,14 @@ export class ProjectSession {
         if (command.target === 'project-name') {
           if (typeof command.value !== 'string') throw new Error('E_EDIT_VALUE');
           p.displayName = command.value.trim() || '새 프로젝트';
+          return;
+        }
+        if (command.target === 'character-appearance' || command.target === 'character-persona') {
+          if (typeof command.value !== 'string') throw new Error('E_EDIT_VALUE');
+          p.character ??= { appearance: '', persona: '' };
+          p.character[command.target === 'character-persona' ? 'persona' : 'appearance'] =
+            command.value.trim();
+          p.schemaVersion.minor = Math.max(p.schemaVersion.minor, 11);
           return;
         }
         if (command.target === 'expression-value') {

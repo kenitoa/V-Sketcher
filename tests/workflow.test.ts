@@ -20,6 +20,17 @@ const project = (): Project => {
   if (p.mode !== 'read-write') throw new Error('fixture version');
   return p.project;
 };
+test('saved character metadata records subsequent persona edits without a schema change', () => {
+  const before = editProject(project(), (draft) => {
+    draft.schemaVersion.minor = 11;
+    draft.character = { appearance: '검은 머리', persona: '' };
+  });
+  const after = editProject(before, (draft) => {
+    draft.character!.persona = '친절한 안내자';
+  });
+  const change = transaction(before, after, '성격 편집');
+  assert.deepEqual(change.changes.map((item) => item.key), ['project/character']);
+});
 function deferred<T = void>() {
   let resolve!: (value: T) => void;
   let reject!: (error: Error) => void;

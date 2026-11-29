@@ -3,10 +3,14 @@ import { createHash, randomInt, randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
-import { ipcMain, nativeImage, type BrowserWindow, type IpcMainInvokeEvent } from 'electron';
+import { dialog, ipcMain, nativeImage, shell, type BrowserWindow, type IpcMainInvokeEvent } from 'electron';
 import type { ProjectSession } from '../../packages/project-session';
 import {
   ADAPTER,
+  ARTWORK_MODEL,
+  ARTWORK_RECIPE,
+  ARTWORK_REVISION,
+  ARTWORK_WEIGHTS_SHA,
   COMPARISON_ADAPTER,
   COMPARISON_MODEL,
   BASE,
@@ -17,13 +21,15 @@ import {
   type GenerationReceipt,
   type GenerationView,
 } from '../../packages/generation';
+import type { ProductArtwork } from './product-artwork';
 
 type Saved = { png: Buffer; thumbnail: Buffer; card: Candidate; receipt: GenerationReceipt };
 export function installGeneration(
   win: BrowserWindow,
   session: ProjectSession,
   root: string,
-  available: boolean,
+  research: boolean,
+  artwork: ProductArtwork,
   shellBusy: () => boolean,
   trusted: (event: IpcMainInvokeEvent) => void,
 ) {
@@ -36,9 +42,14 @@ export function installGeneration(
     step = 0,
     filtered = 0,
     child: ChildProcessWithoutNullStreams | null = null;
+  let product: { controller: AbortController; done: Promise<void> } | null = null;
+  let choosing = false;
+  const available = research || artwork.available;
   const view = (): GenerationView => ({
     available,
-    running: !!child,
+    research,
+    ...(artwork.available ? { artwork: { ready: artwork.ready } } : {}),
+    running: !!(child || product),
     phase,
     error,
     index,
@@ -49,6 +60,10 @@ export function installGeneration(
     candidates: [...store.values()].map((s) => s.card),
   });
   function stop(reason = 'cancelled') {
+    if (product && !product.controller.signal.aborted) {
+      phase = reason;
+      product.controller.abort();
+    }
     if (!child || child.killed || phase === 'cancelled') return;
     phase = reason;
     const stopping = child;
@@ -63,15 +78,48 @@ export function installGeneration(
     } else stopping.kill();
   }
   const unsubscribe = session.subscribe(() => {
-    if (child && session.runtimeBusy()) stop();
+    if ((child || product) && session.runtimeBusy()) stop();
   });
+  function retain(png: Buffer, details: Omit<GenerationReceipt, 'candidateId' | 'pngSha' | 'adoptedRevision'>) {
+    const image = nativeImage.createFromBuffer(png);
+    const size = image.getSize();
+    if (size.width !== 512 || size.height !== 512) throw Error('E_GEN_FAILED');
+    const candidateId = randomUUID();
+    const receipt: GenerationReceipt = {
+      ...details,
+      candidateId,
+      pngSha: createHash('sha256').update(png).digest('hex'),
+      adoptedRevision: 0,
+    };
+    for (const [key, old] of store)
+      if (old.card.requestId !== receipt.requestId && key !== selected) store.delete(key);
+    store.set(candidateId, {
+      png,
+      thumbnail: image.resize({ width: 192 }).toPNG(),
+      receipt,
+      card: {
+        model: receipt.model,
+        id: candidateId,
+        requestId: receipt.requestId,
+        prompt: receipt.prompt,
+        seed: receipt.seed,
+        thumbnail: 'assets/generation/' + candidateId + '/thumb.png',
+      },
+    });
+  }
   function start(prompt: unknown, model: unknown, requestedSeed: unknown) {
-    if (child) throw Error('E_GEN_BUSY');
+    if (child || product || choosing) throw Error('E_GEN_BUSY');
     if (session.runtimeBusy() || shellBusy()) throw Error('E_GEN_RUNNING');
-    if (model !== MODEL && model !== COMPARISON_MODEL) throw Error('E_GEN_VERSION');
+    if (model !== ARTWORK_MODEL && model !== MODEL && model !== COMPARISON_MODEL)
+      throw Error('E_GEN_VERSION');
+    if (
+      !(artwork.available && model === ARTWORK_MODEL) &&
+      !(research && (model === MODEL || model === COMPARISON_MODEL))
+    ) throw Error('E_GEN_VERSION');
     const conditioning = describe(prompt);
     const python = join(process.env.LOCALAPPDATA ?? '', '2DSketcher/ml38/env/Scripts/python.exe');
-    if (!existsSync(python)) throw Error('E_GEN_ENV');
+    if (model === ARTWORK_MODEL ? !artwork.ready : !existsSync(python))
+      throw Error(model === ARTWORK_MODEL ? 'E_GEN_FILES' : 'E_GEN_ENV');
     if (
       requestedSeed !== undefined &&
       (typeof requestedSeed !== 'number' ||
@@ -87,13 +135,6 @@ export function installGeneration(
           ? [requestedSeed, (requestedSeed + 1) >>> 0]
           : [randomInt(0x100000000), randomInt(0x100000000)];
     if (seeds[1] === seeds[0]) seeds[1] = (seeds[0]! + 1) >>> 0;
-    const proc = spawn(python, ['-I', '-u', join(root, 'worker/generation.py')], {
-      cwd: root,
-      windowsHide: true,
-      stdio: 'pipe',
-      env: { ...process.env, PYTHONUTF8: '1' },
-    });
-    child = proc;
     requestId = id;
     phase = 'queued';
     error = null;
@@ -101,6 +142,44 @@ export function installGeneration(
     index = 0;
     filtered = 0;
     const createdAt = new Date().toISOString();
+    if (model === ARTWORK_MODEL) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => {
+        error = 'E_GEN_TIMEOUT';
+        stop('failed');
+      }, 300000);
+      phase = 'verify';
+      const done = artwork.render(conditioning, seeds, controller.signal, (png, position) => {
+        retain(png, {
+          requestId: id, previousRequestId, prompt: prompt as string, conditioning,
+          model, recipe: ARTWORK_RECIPE, baseRevision: ARTWORK_REVISION, adapterSha: null,
+          weightsSha: ARTWORK_WEIGHTS_SHA, seed: seeds[position]!, createdAt,
+        });
+      }, (position) => {
+        phase = 'render';
+        index = position;
+      }).then(() => {
+        phase = 'ready';
+      }).catch((failure: unknown) => {
+        if (controller.signal.aborted) return;
+        const code = failure instanceof Error ? failure.message : '';
+        error = /^E_GEN_(FILES|INTEGRITY)$/.test(code) ? code : 'E_GEN_FAILED';
+        phase = 'failed';
+      }).finally(() => {
+        clearTimeout(timer);
+        product = null;
+        if (!requestId) phase = 'idle';
+      });
+      product = { controller, done };
+      return;
+    }
+    const proc = spawn(python, ['-I', '-u', join(root, 'worker/generation.py')], {
+      cwd: root,
+      windowsHide: true,
+      stdio: 'pipe',
+      env: { ...process.env, PYTHONUTF8: '1' },
+    });
+    child = proc;
     const done = new Set<number>();
     const lines = createInterface({ input: proc.stdout });
     proc.stderr.resume(); // Library messages may contain local paths.
@@ -140,16 +219,9 @@ export function installGeneration(
           return;
         }
         if (m.phase !== 'image' || typeof m.png !== 'string') throw Error();
-        const png = Buffer.from(m.png, 'base64');
-        const image = nativeImage.createFromBuffer(png),
-          size = image.getSize();
-        if (size.width !== 512 || size.height !== 512) throw Error();
-        const candidateId = randomUUID(),
-          pngSha = createHash('sha256').update(png).digest('hex');
-        const receipt = {
+        retain(Buffer.from(m.png, 'base64'), {
           requestId: id,
           previousRequestId,
-          candidateId,
           prompt: prompt as string,
           conditioning,
           model,
@@ -157,24 +229,7 @@ export function installGeneration(
           baseRevision: BASE,
           adapterSha: model === MODEL ? ADAPTER : COMPARISON_ADAPTER,
           seed: seeds[index]!,
-          pngSha,
           createdAt,
-          adoptedRevision: 0,
-        };
-        for (const [key, old] of store)
-          if (old.card.requestId !== id && key !== selected) store.delete(key);
-        store.set(candidateId, {
-          png,
-          thumbnail: image.resize({ width: 192 }).toPNG(),
-          receipt,
-          card: {
-            model,
-            id: candidateId,
-            requestId: id,
-            prompt: receipt.prompt,
-            seed: receipt.seed,
-            thumbnail: 'assets/generation/' + candidateId + '/thumb.png',
-          },
         });
         done.add(index);
       } catch {
@@ -208,11 +263,30 @@ export function installGeneration(
   }
   ipcMain.handle(
     'generation:local',
-    (event, action: string, args: Record<string, unknown> = {}) => {
+    async (event, action: string, args: Record<string, unknown> = {}) => {
       trusted(event);
       try {
         if (action !== 'view' && !available) throw Error('E_GEN_UNAVAILABLE');
-        if (action === 'start') start(args.prompt, args.model, args.seed);
+        if (action === 'weights-info') {
+          await shell.openExternal(
+            'https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/blob/' +
+            ARTWORK_REVISION + '/v1-5-pruned-emaonly.safetensors',
+          );
+        } else if (action === 'weights') {
+          if (!artwork.available) throw Error('E_GEN_UNAVAILABLE');
+          if (choosing || product || child) throw Error('E_GEN_BUSY');
+          choosing = true;
+          try {
+            const chosen = await dialog.showOpenDialog(win, {
+              title: 'Stable Diffusion 1.5 가중치 선택',
+              properties: ['openFile'],
+              filters: [{ name: 'Stable Diffusion 1.5', extensions: ['safetensors'] }],
+            });
+            if (!chosen.canceled && chosen.filePaths[0]) await artwork.select(chosen.filePaths[0]);
+          } finally {
+            choosing = false;
+          }
+        } else if (action === 'start') start(args.prompt, args.model, args.seed);
         else if (action === 'cancel') stop();
         else if (action === 'discard') {
           stop();
@@ -220,7 +294,7 @@ export function installGeneration(
           selected = null;
           requestId = null;
           error = null;
-          if (!child) phase = 'idle';
+          if (!child && !product) phase = 'idle';
         } else if (action === 'select' || action === 'adopt') {
           const found = typeof args.id === 'string' ? store.get(args.id) : undefined;
           if (!found) throw Error('E_GEN_STALE');
@@ -243,6 +317,17 @@ export function installGeneration(
     ipcMain.removeHandler('generation:local');
   });
   async function releaseForRuntime(): Promise<boolean> {
+    if (product) {
+      const current = product;
+      stop();
+      return new Promise((resolve) => {
+        const timer = setTimeout(() => resolve(false), 8000);
+        void current.done.then(() => {
+          clearTimeout(timer);
+          resolve(true);
+        });
+      });
+    }
     const worker = child;
     if (!worker) return true;
     return new Promise((resolve) => {

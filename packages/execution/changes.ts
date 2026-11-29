@@ -36,7 +36,7 @@ export function classifyChange(active: Project, working: Project): RunChange {
       reason: active.revision === working.revision ? 'unchanged' : 'controls',
     };
   const strip = (p: Record<string, unknown>) => {
-    for (const k of ['expressions', 'expressionSettings', 'tracking', 'displayName']) delete p[k];
+    for (const k of ['expressions', 'expressionSettings', 'tracking', 'displayName', 'character']) delete p[k];
     const m = p.motion as { settings?: Record<string, unknown> } | undefined;
     if (m?.settings) {
       delete m.settings.strength;

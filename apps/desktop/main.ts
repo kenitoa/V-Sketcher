@@ -1,7 +1,10 @@
 import { installGenerationRights } from './generation-rights';
 import { LocalCharacterModel } from './character-chat';
+import { BundledCharacterRuntime } from './bundled-character-runtime';
+import { checkCharacterCompletion } from './character-completion-check';
 import { SettingsStore } from '../../packages/settings/store';
 import { installGeneration } from './generation';
+import { ProductArtwork } from './product-artwork';
 import { DerivedExecution,installDerivedProjects } from './derived-projects';
 import { installEnvironment } from './environment';
 import { encodeBundle, sha256 } from '../../packages/project-storage/archive';
@@ -72,6 +75,7 @@ let log: DiagnosticLog;
 let quitting = false;
 let projectSession: ProjectSession | undefined;
 let fileOutputs: FileOutputs | undefined;
+let bundledCharacterRuntime: BundledCharacterRuntime | undefined;
 let exitPending = false;
 async function requestExit(): Promise<void> {
   if (exitPending || quitting) return;
@@ -79,6 +83,7 @@ async function requestExit(): Promise<void> {
   try {
     runShortcuts?.modal(true);
     if (projectSession && !(await projectSession.requestClose())) return;
+    bundledCharacterRuntime?.close();
     fileOutputs?.close();
     await broadcast?.close();
     await projectSession?.shutdown();
@@ -488,10 +493,13 @@ app
     };
     installGenerationRights(window, projectSession, root, !app.isPackaged && build.channel !== 'release', trusted);
     const shellRun = new DerivedExecution();
+    bundledCharacterRuntime = new BundledCharacterRuntime(
+      app.isPackaged ? join(process.resourcesPath, 'character-ai') : join(root, '.local/build/character-ai'),
+    );
     const chat = new LocalCharacterModel((id) => {
       const shell = shellRun.current;
-      return shell && shell.source.id === id ? shell.name : projectSession!.aiCharacterName(id);
-    });
+      return shell?.source.id === id ? shell.character : projectSession!.aiCharacter(id);
+    }, bundledCharacterRuntime);
     ipcMain.handle('character:models', (event, source, id, port) => {
       trusted(event);
       return chat.models(source, id, port);
@@ -504,10 +512,20 @@ app
       try { trusted(event); } catch { return; }
       if (typeof id === 'string') chat.cancel(id);
     });
-    window.webContents.on('render-process-gone', () => chat.cancel());
-    window.on('closed', () => chat.cancel());
+    const closeChat = () => {
+      chat.cancel();
+      bundledCharacterRuntime?.close();
+    };
+    window.webContents.on('render-process-gone', closeChat);
+    window.on('closed', closeChat);
+    const artwork = new ProductArtwork(
+      app.isPackaged ? join(process.resourcesPath, 'artwork-ai') : join(root, '.local/build/artwork-ai'),
+      join(app.getPath('userData'), 'machine', 'artwork-model.json'),
+    );
+    await artwork.load();
     const generation = installGeneration(window, projectSession, root,
-      !app.isPackaged && build.channel !== 'release', () => !!(shellRun.preparing || shellRun.current), trusted);
+      !app.isPackaged && build.channel !== 'release', artwork,
+      () => !!(shellRun.preparing || shellRun.current), trusted);
     generationController = generation;
     broadcast = await installBroadcast(
       window,
@@ -937,6 +955,27 @@ app
           `new Promise((resolve,reject)=>{const start=Date.now();const timer=setInterval(()=>{if(typeof window.foundationSelfCheck==='function'){clearInterval(timer);resolve(true)}else if(Date.now()-start>30000){clearInterval(timer);reject(new Error('E_RENDER_TIMEOUT'))}},50)})`,
         );
         stage = 'renderer-check';
+        const characterCheck = argument('character-check');
+        if (characterCheck === 'routes' || characterCheck === 'all' || characterCheck === 'generated') {
+          stage = 'character-completion';
+          testLeave = 'discard';
+          const routes = characterCheck === 'generated' ? ['generated-image'] : ['parts', 'single-image', 'split-image'];
+          if (characterCheck === 'all') routes.push('generated-image');
+          const directory = app.getPath('userData');
+          testSaves.splice(0, testSaves.length, ...routes.map((route) => join(directory, route + '.2dsketch')));
+          const character = await checkCharacterCompletion(window, projectSession, directory, routes);
+          closeChat();
+          await projectSession.shutdown();
+          await worker.stop();
+          worker = undefined;
+          runShortcuts.close();
+          await writeFile(reportPath, JSON.stringify({
+            passed: true, character, packaged: app.isPackaged, appVersion: build.version, channel: build.channel, worker: health,
+          }, null, 2) + '\n');
+          quitting = true;
+          app.exit(0);
+          return;
+        }
         const renderer = (await window.webContents.executeJavaScript(
           'window.foundationSelfCheck()',
         )) as Record<string, unknown>;
@@ -2554,6 +2593,7 @@ app
         await writeFile(reportPath, JSON.stringify(report, null, 2) + '\n');
       } catch (error) {
         const failureCapture = argument('editor-screenshot');
+        closeChat();
         if (failureCapture && !window.isDestroyed()) {
           await mkdir(resolve(failureCapture, '..'), { recursive: true });
           await writeFile(failureCapture, (await window.webContents.capturePage()).toPNG());

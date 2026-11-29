@@ -47,6 +47,7 @@ export function validateProject(value: unknown): ValidationIssue[] {
     return map;
   };
   ids.add(p.projectId);
+  if (p.character && p.schemaVersion.minor < 11) issue('E_CHARACTER_VERSION', '/character');
   if (p.tracking) {
     try {
       assertTracking(p.tracking);
@@ -59,6 +60,8 @@ export function validateProject(value: unknown): ValidationIssue[] {
   for (const asset of p.assets) {
     const g = asset.generation;
     if (g && (p.schemaVersion.minor < 10 || asset.origin !== 'generated' || asset.kind !== 'original-image'
+        || (g.adapterSha === null && (p.schemaVersion.minor < 11 || !g.weightsSha))
+        || (g.weightsSha && p.schemaVersion.minor < 11)
         || g.pngSha !== asset.fingerprint.sha256 || !Number.isFinite(Date.parse(g.createdAt))))
       issue('E_GENERATION_SOURCE', '/assets/generation');
   }

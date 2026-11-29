@@ -34,7 +34,7 @@ export function Modal({
       panel
     ).focus();
     const key = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && !event.isComposing && event.keyCode !== 229) {
         event.preventDefault();
         event.stopImmediatePropagation();
         close.current();

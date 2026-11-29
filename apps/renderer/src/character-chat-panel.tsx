@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
-import { CHAT_LIMITS, validProfile } from '../../../packages/execution/character-chat';
+import { BUILTIN_CHAT_MODEL, CHAT_LIMITS, validChatPort, validProfile } from '../../../packages/execution/character-chat';
 import type { CharacterDialogue } from './character-dialogue';
 
 const errors: Record<string, string> = {
@@ -9,6 +9,8 @@ const errors: Record<string, string> = {
   response: '모델이 읽을 수 있는 대사를 반환하지 않았습니다. 다시 시도하거나 모델을 변경하세요.',
   timeout: '모델 응답 시간이 초과됐습니다. 서버 상태를 확인하고 다시 시도하세요.',
   cancelled: '연결 상태가 바뀌었습니다. 다시 시도하세요.',
+  port: '서버 포트는 1~65535 사이의 정수로 입력하세요.',
+  unavailable: '내장 대화 모델 파일을 찾지 못했습니다. 포터블 ZIP을 전체 압축 해제하거나 외부 서버를 선택하세요.',
 };
 export function DialogueCaption({ chat }: { chat: CharacterDialogue }) {
   const [text, setText] = useState('');
@@ -32,10 +34,16 @@ export function DialogueCaption({ chat }: { chat: CharacterDialogue }) {
 export function CharacterChatPanel({ chat, name }: { chat: CharacterDialogue; name: string }) {
   const [, refresh] = useReducer((n) => n + 1, 0);
   const log = useRef<HTMLOListElement>(null);
+  const message = useRef<HTMLInputElement>(null);
+  const [external, setExternal] = useState(chat.profile.port !== 0);
   useEffect(() => chat.subscribe(refresh), [chat]);
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, [chat.history]);
+  useEffect(() => {
+    if (chat.connected && !chat.pending && document.activeElement === document.body)
+      message.current?.focus();
+  }, [chat.connected, chat.pending]);
   const p = chat.profile;
   return (
     <section className="character-chat" aria-label="AI 캐릭터 대화">
@@ -44,38 +52,49 @@ export function CharacterChatPanel({ chat, name }: { chat: CharacterDialogue; na
         <fieldset disabled={!!chat.pending}>
           <legend>로컬 대화 모델</legend>
           <label>
-            서버 포트{' '}
-            <input
-              type="number"
-              min={1}
-              max={65535}
-              value={p.port || ''}
-              onChange={(e) => {
-                p.port = Number(e.target.value);
-                chat.models = [];
-                chat.notify();
-              }}
-            />
+            연결 방식
+            <select value={external ? 'external' : 'bundled'} onChange={(event) => {
+              const useExternal = event.target.value === 'external';
+              setExternal(useExternal);
+              p.port = useExternal ? 11434 : 0;
+              p.model = useExternal ? '' : BUILTIN_CHAT_MODEL;
+              chat.error = '';
+              chat.models = [];
+              chat.notify();
+            }}>
+              <option value="bundled">내장 모델 · {BUILTIN_CHAT_MODEL}</option>
+              <option value="external">외부 로컬 서버</option>
+            </select>
           </label>
-          <small>Ollama 기본 포트는 11434, LM Studio는 1234입니다.</small>
-          <button onClick={() => void chat.findModels()}>모델 목록 조회</button>
-          <label>
-            모델 ID{' '}
-            <input
-              list="character-models"
-              maxLength={160}
-              value={p.model}
-              onChange={(e) => {
-                p.model = e.target.value;
-                chat.notify();
-              }}
-            />
-          </label>
-          <datalist id="character-models">
-            {chat.models.map((v) => (
-              <option key={v} value={v} />
-            ))}
-          </datalist>
+          {external && (
+            <>
+              <label>
+                서버 포트
+                <input type="number" min={1} max={65535} value={p.port || ''}
+                  onChange={(e) => {
+                    p.port = Number(e.target.value);
+                    chat.models = [];
+                    chat.error = '';
+                    chat.notify();
+                  }}
+                />
+              </label>
+              {!validChatPort(p.port) && <small>{errors.port}</small>}
+              <button disabled={!validChatPort(p.port)} onClick={() => void chat.findModels()}>모델 목록 조회</button>
+              <label>
+                모델 ID
+                <input list="character-models" maxLength={160} value={p.model}
+                  onChange={(e) => {
+                    p.model = e.target.value;
+                    chat.notify();
+                  }}
+                />
+              </label>
+              <datalist id="character-models">
+                {chat.models.map((v) => <option key={v} value={v} />)}
+              </datalist>
+            </>
+          )}
           <label>
             성격과 말투{' '}
             <textarea
@@ -87,7 +106,7 @@ export function CharacterChatPanel({ chat, name }: { chat: CharacterDialogue; na
               }}
             />
           </label>
-          <button className="primary" disabled={!validProfile(p)} onClick={() => void chat.say()}>
+          <button className="primary" disabled={!validProfile(p) || (external && !validChatPort(p.port))} onClick={() => void chat.say()}>
             연결하고 먼저 인사하기
           </button>
         </fieldset>
@@ -111,9 +130,10 @@ export function CharacterChatPanel({ chat, name }: { chat: CharacterDialogue; na
           <label>
             메시지{' '}
             <input
+              ref={message}
               value={chat.draft}
               maxLength={CHAT_LIMITS.message}
-              disabled={!!chat.pending}
+              readOnly={!!chat.pending}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && e.nativeEvent.isComposing) e.preventDefault();
               }}

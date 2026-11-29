@@ -89,6 +89,8 @@ export interface SessionView {
 }
 export type EditTarget =
   | 'project-name'
+  | 'character-appearance'
+  | 'character-persona'
   | 'part-name'
   | 'part-role'
   | 'part-opacity'
@@ -457,6 +459,8 @@ export function parseSessionCommand(value: unknown): SessionCommand {
     type === 'edit' &&
     (![
       'project-name',
+      'character-appearance',
+      'character-persona',
       'part-name',
       'part-role',
       'part-opacity',
@@ -469,7 +473,8 @@ export function parseSessionCommand(value: unknown): SessionCommand {
       !Number.isSafeInteger(v.expectedRevision) ||
       Number(v.expectedRevision) < 0 ||
       !(
-        (typeof v.value === 'string' && v.value.length <= 120) ||
+        (typeof v.value === 'string' &&
+          v.value.length <= (v.target === 'character-appearance' || v.target === 'character-persona' ? 600 : 120)) ||
         (typeof v.value === 'number' && Number.isFinite(v.value))
       ))
   )

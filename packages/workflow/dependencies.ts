@@ -148,6 +148,8 @@ export function impactedKeys(before: Project, after: Project, tx: Transaction): 
       if (field === 'displayName') {
         add('export-names');
         add('export');
+      } else if (field === 'character') {
+        add('runtime');
       } else if (field === 'runtimeProfile') {
         add('runtime');
         add('input');

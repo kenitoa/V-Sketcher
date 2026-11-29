@@ -290,7 +290,9 @@ export function RunPanel({
           )}
           {r.active && (
             <>
-              {r.lease?.mode === 'ai' && <CharacterChatPanel chat={r.chat} name={r.lease.project.displayName} />}
+              {r.lease?.mode === 'ai' && (
+                <CharacterChatPanel key={r.lease.project.projectId} chat={r.chat} name={r.lease.project.displayName} />
+              )}
               <p>
                 {r.hidden ? '캐릭터 숨김' : '캐릭터 표시'} ·{' '}
                 {r.player.neutralHold ? '기본 자세 고정' : '동작 입력 적용'} ·{' '}

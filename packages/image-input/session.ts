@@ -289,11 +289,12 @@ export class InputSession {
               delete p.structure;
               delete p.split;
               if (d.receipt) {
-                p.schemaVersion.minor = 10;
+                p.schemaVersion.minor = Math.max(p.schemaVersion.minor, d.receipt.weightsSha ? 11 : 10);
                 original.origin = 'generated';
                 original.producer = {name: d.receipt.model, version: '1.0.0'};
                 original.attribution = {creator: 'Local generation', source: d.receipt.model,
-                  usage: 'CreativeML Open RAIL-M base and locally trained adapter', status: 'unverified'};
+                  usage: d.receipt.weightsSha ? 'CreativeML Open RAIL-M base' : 'CreativeML Open RAIL-M base and locally trained adapter',
+                  status: 'unverified'};
                 original.generation = {...d.receipt, edits: [], adoptedRevision: p.revision + 1};
               }
               p.assets.push(original, normalized, target, reduced);

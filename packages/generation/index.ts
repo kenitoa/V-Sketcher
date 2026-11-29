@@ -3,6 +3,10 @@ export const BASE = '133a221b8aa7292a167afc5127cb63fb5005638b';
 export const ADAPTER = 'd1b3253c419b929890c10fa656d7ee521cfe60e2d2cc37730e1d5e5ad22f2a25';
 export const COMPARISON_MODEL = 'sd14-portrait-r8-v1';
 export const COMPARISON_ADAPTER = '9974292a83fdfa3ba0df7c56fe67c512e62af071a69c7ee72e83100de0b14e4e';
+export const ARTWORK_MODEL = 'stable-diffusion-v1-5';
+export const ARTWORK_REVISION = '451f4fe16113bff5a5d2269ed5ad43b0592e9a14';
+export const ARTWORK_WEIGHTS_SHA = '6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa';
+export const ARTWORK_WEIGHTS_BYTES = 4265146304;
 export const EXAMPLE = '짧은 검은 머리, 갈색 눈, 파란 재킷, 안경';
 export const RECIPE = {
   promptVersion: 'ko-appearance-v1',
@@ -11,8 +15,9 @@ export const RECIPE = {
   guidance: 7.5,
   resolution: 512,
 } as const;
+export const ARTWORK_RECIPE = { ...RECIPE, sampler: 'Euler' } as const;
 export interface GenerationReceipt {
-  recipe?: typeof RECIPE;
+  recipe?: typeof RECIPE | typeof ARTWORK_RECIPE;
   requestId: string;
   previousRequestId: string | null;
   candidateId: string;
@@ -21,7 +26,8 @@ export interface GenerationReceipt {
   conditioning: string;
   model: string;
   baseRevision: string;
-  adapterSha: string;
+  adapterSha: string | null;
+  weightsSha?: string;
   pngSha: string;
   createdAt: string;
   adoptedRevision: number;
@@ -36,6 +42,8 @@ export interface Candidate {
 }
 export interface GenerationView {
   available: boolean;
+  artwork?: { ready: boolean };
+  research?: boolean;
   running: boolean;
   phase: string;
   error: string | null;

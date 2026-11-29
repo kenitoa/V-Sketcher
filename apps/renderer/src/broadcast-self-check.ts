@@ -7,6 +7,7 @@ import type { RunRuntime } from './run-runtime';
 import { defaultRunPreferences } from '../../../packages/execution';
 import { settings } from '../../../packages/expression-control';
 import { clickCommittedControl } from './ui-check-control';
+import { ARTWORK_MODEL, EXAMPLE } from '../../../packages/generation';
 export function broadcastCheck(host: {
   current: () => SessionView | null;
   command: (c: SessionCommand) => Promise<SessionReply>;
@@ -29,16 +30,37 @@ export function broadcastCheck(host: {
     await pause();
   };
   return async (action: string, value?: unknown): Promise<Record<string, unknown>> => {
-    if (action === 'prepare') {
+    if (action === 'prepare' || action === 'prepare-character' || action === 'prepare-generated') {
       await r.stop();
       if (document.querySelector('[data-run-close]')) await click('[data-run-close]');
-      const route = value as 'parts' | 'single-image' | 'split-image';
-      await host.command({ type: 'new', name: '방송 출력 · ' + route, sourceType: route });
+      const generated = action === 'prepare-generated';
+      const route = generated ? 'single-image' : value as 'parts' | 'single-image' | 'split-image';
+      await host.command({
+        type: 'new',
+        name: action === 'prepare' ? '방송 출력 · ' + route : '라온',
+        sourceType: route,
+      });
       await click('[data-step="prepare"]');
       if (route === 'parts')
         await host.command({ type: 'parts-start', expectedRevision: current().revision });
       else if (route === 'single-image') {
-        await host.command({ type: 'import-image' });
+        if (generated) {
+          const generations = window.studio.generation;
+          const reply = await generations.action('start', { prompt: EXAMPLE, model: ARTWORK_MODEL, seed: 3 });
+          if (reply.error) throw Error(reply.error);
+          let result = reply.view;
+          const deadline = Date.now() + 180000;
+          while (result.running && Date.now() < deadline) {
+            await pause(500);
+            result = await generations.view();
+          }
+          if (result.running || result.error || result.candidates.length !== 2)
+            throw Error(result.error ?? 'E_CHARACTER_GENERATION');
+          const accepted = await generations.action('adopt', {
+            id: result.candidates[0]!.id, projectId: current().projectId, revision: current().revision,
+          });
+          if (accepted.error) throw Error(accepted.error);
+        } else await host.command({ type: 'import-image' });
         await until(() => !host.current()!.input!.busy);
         const d = host.current()!.input!.draft!;
         await host.command({
@@ -92,6 +114,23 @@ export function broadcastCheck(host: {
           value: { ...settings(current()), shortcuts: [expression.id, null, null] },
         },
       });
+      if (action !== 'prepare') {
+        for (const [target, text] of [
+          ['character-appearance', '짧은 검은 머리와 파란 재킷'],
+          ['character-persona', '친절한 안내자이며 짧은 한국어로 이야기해요.'],
+        ] as const) {
+          const edited = await host.command({
+            type: 'edit', target, id: null, parameterId: null, groupId: null,
+            value: text, expectedRevision: current().revision,
+          });
+          if (edited.view.errorCode) throw Error(edited.view.errorCode);
+        }
+        await host.command({ type: 'save' });
+        return {
+          saved: host.current()!.savedRevision === current().revision,
+          generated: current().assets.some((asset) => asset.generation?.model === ARTWORK_MODEL),
+        };
+      }
       await host.command({ type: 'save' });
       await r.configure(defaultRunPreferences());
       await click('[data-run-open]');

@@ -167,7 +167,7 @@ test('T082: newer minor is preserved read-only; unsupported major and corrupt ZI
   await assert.rejects(h.s.openFile(bad));
   assert.equal(h.s.view().project!.projectId, id);
   const future = await custom(h.f.p, h.f.bytes, (_e, _m, p) => {
-    p.schemaVersion = { major: 1, minor: 11 };
+    p.schemaVersion = { major: 1, minor: 12 };
     p.futureField = { preserve: true };
   });
   const f = await decodeBundle(future);

@@ -1,6 +1,7 @@
 import { GenerationRights } from './generation-rights';
 import { useEffect, useState } from 'react';
 import {
+  ARTWORK_MODEL,
   describe,
   EXAMPLE,
   MODEL,
@@ -17,7 +18,7 @@ const messages: Record<string, string> = {
   E_GEN_UNSUPPORTED: '등록되지 않은 표현이 있습니다. 예시처럼 머리·눈·옷·액세서리를 적어 주세요.',
   E_GEN_CONFLICT: '같은 부위에 서로 다른 조건이 있습니다. 하나를 선택해 주세요.',
   E_GEN_ENV: '로컬 추론 환경이 없습니다. 38단계 설치 절차로 Python 환경을 준비하세요.',
-  E_GEN_FILES: '필수 모델 파일이 없습니다. 38단계 설치 명령으로 복구하세요.',
+  E_GEN_FILES: '필수 모델 파일이 없습니다. 로컬 모델의 가중치를 준비하세요.',
   E_GEN_INTEGRITY: '가중치나 설정의 해시가 다릅니다. 고정 버전 파일을 복원하세요.',
   E_GEN_VERSION: '지원하는 모델 버전을 선택하세요.',
   E_GEN_BUSY: '진행 중인 작업이 끝난 뒤 다시 시도하세요.',
@@ -52,7 +53,10 @@ export function GenerationPanel({ project, locked }: { project: Project; locked:
   useEffect(() => {
     let alive = true;
     void window.studio.generation.view().then((v) => {
-      if (alive) setState(v);
+      if (alive) {
+        setState(v);
+        if (v.artwork) setModel(ARTWORK_MODEL);
+      }
     });
     return () => {
       alive = false;
@@ -104,7 +108,7 @@ export function GenerationPanel({ project, locked }: { project: Project; locked:
   const code = localError || state?.error;
   return (
     <details className="generation-panel">
-      <summary>설명으로 한 장 생성{state?.available ? ' · 로컬 연구 모델' : ''}</summary>
+      <summary>설명으로 원화 생성</summary>
       {receipt && (
         <section>
           <h4>채택한 원화</h4>
@@ -138,8 +142,7 @@ export function GenerationPanel({ project, locked }: { project: Project; locked:
       {state?.available && (
         <>
           <p>
-            RTX 4050 6 GiB에서 시험한 연구 모델입니다. 고정 가중치 설치 후 이 PC에서 실행하며 한
-            번에 두 장을 순서대로 만듭니다.
+            선택한 로컬 모델이 원화 두 장을 순서대로 만듭니다.
           </p>
           <label>
             모델{' '}
@@ -149,12 +152,23 @@ export function GenerationPanel({ project, locked }: { project: Project; locked:
               disabled={state.running || pending}
               onChange={(e) => setModel(e.target.value)}
             >
-              <option value={MODEL}>SD 1.4 · 자체 rank 4 v1 (기본)</option>
-              <option value={COMPARISON_MODEL}>
-                SD 1.4 · 자체 rank 8 v1 (별도 설치한 비교 모델)
-              </option>
+              {state.artwork && <option value={ARTWORK_MODEL}>Stable Diffusion 1.5</option>}
+              {state.research && (
+                <>
+                  <option value={MODEL}>SD 1.4 · 연구용 rank 4 v1</option>
+                  <option value={COMPARISON_MODEL}>SD 1.4 · 연구용 rank 8 v1</option>
+                </>
+              )}
             </select>
           </label>
+          {model === ARTWORK_MODEL && (
+            <div className="edit-actions">
+              {!state.artwork?.ready && <button disabled={pending} onClick={() => void act('weights-info')}>공식 가중치 받기</button>}
+              <button disabled={pending || state.running} onClick={() => void act('weights')}>
+                {state.artwork?.ready ? '가중치 다시 선택' : '다운로드한 가중치 선택'}
+              </button>
+            </div>
+          )}
           <label>
             캐릭터 외형{' '}
             <textarea
@@ -197,7 +211,7 @@ export function GenerationPanel({ project, locked }: { project: Project; locked:
           </details>
           <button
             data-generation-start
-            disabled={locked || pending || state.running || !!invalid}
+            disabled={locked || pending || state.running || !!invalid || (model === ARTWORK_MODEL && !state.artwork?.ready)}
             onClick={() =>
               void act('start', {
                 model,
@@ -220,7 +234,8 @@ export function GenerationPanel({ project, locked }: { project: Project; locked:
           )}
           <p role="status">
             {phases[state.phase]}{' '}
-            {state.phase === 'render' ? `· 후보 ${state.index + 1}/2 · ${state.step}/20` : ''}{' '}
+            {state.phase === 'render' && `· 후보 ${state.index + 1}/2`}
+            {state.phase === 'render' && state.step > 0 && ` · ${state.step}/20`}{' '}
             {state.filtered > 0 ? `· 안전 검사 제외 ${state.filtered}장` : ''}
           </p>
           {(invalid || code) && (

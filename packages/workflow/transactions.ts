@@ -48,6 +48,7 @@ const collections: Collection[] = [
 ];
 const projectFields = new Set([
   'displayName',
+  'character',
   'canvas',
   'inputAssetIds',
   'runtimeProfile',

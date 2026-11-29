@@ -21,6 +21,7 @@ export function sourceSnapshot(p: Project) {
     revision: p.revision,
     name: p.displayName,
     route: p.sourceType,
+    ...(p.character ? { character: { ...p.character } } : {}),
     artwork: p.assets
       .filter((a) => originals.has(a.id) || used.has(a.id))
       .map((a) => ({
@@ -225,6 +226,12 @@ export function validate(p: DerivedProject) {
           (a) => a && id(a.id) && title(a.name) && title(a.role) && typeof a.visible === 'boolean',
         ),
     );
+    if (s.character !== undefined)
+      requireValue(
+        s.character &&
+        typeof s.character.appearance === 'string' && s.character.appearance.length <= 600 &&
+        typeof s.character.persona === 'string' && s.character.persona.length <= 600,
+      );
   }
   if (p.applied !== null) checkVolume(p.applied, p.texture);
   if (p.appearance !== undefined) {

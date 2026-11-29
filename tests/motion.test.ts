@@ -290,7 +290,7 @@ test('T110: legacy 1.0 stays readable; motion 1.1 is self-contained; newer minor
   const p = await load();
   const future = readProject({
     ...p,
-    schemaVersion: { major: 1, minor: 11 },
+    schemaVersion: { major: 1, minor: 12 },
     futureMotion: { keep: true },
   });
   assert.equal(future.mode, 'read-only');

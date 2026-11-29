@@ -1,14 +1,23 @@
 export const CHAT_LIMITS = { message: 800, persona: 600, reply: 800, turns: 6 } as const;
+export const BUILTIN_CHAT_MODEL = 'Qwen2.5-0.5B-Instruct';
+export const DEFAULT_PERSONA = '다정하고 호기심이 많아요. 상대의 이야기를 듣고 짧고 자연스럽게 대답해요.';
 export type ChatLine = { role: 'user' | 'assistant'; content: string };
 export type ChatProfile = { port: number; model: string; persona: string };
-export type Gesture = 'nod' | 'tilt' | 'still';
+export type CharacterIdentity = {
+  name: string;
+  source: string;
+  appearance?: string;
+  persona?: string;
+  motion: readonly string[];
+};
+export type Gesture = 'tilt' | 'still';
 export type CharacterReply = { text: string; gesture: Gesture };
 export interface CharacterMotion {
   motion(now: number, key: 'mouth' | 'head_roll'): number | undefined;
 }
 export type ChatResult<T> =
   | { ok: true; value: T }
-  | { ok: false; error: 'connection' | 'model' | 'response' | 'timeout' | 'cancelled' };
+  | { ok: false; error: 'connection' | 'model' | 'response' | 'timeout' | 'cancelled' | 'port' | 'unavailable' };
 export interface CharacterChatAPI {
   models: (source: string, id: string, port: number) => Promise<ChatResult<string[]>>;
   reply: (
@@ -21,10 +30,13 @@ export interface CharacterChatAPI {
   cancel: (id: string) => void;
 }
 export const defaultChatProfile = (): ChatProfile => ({
-  port: 11434,
-  model: '',
-  persona: '다정하고 호기심이 많아요. 상대의 이야기를 듣고 짧고 자연스럽게 대답해요.',
+  port: 0,
+  model: BUILTIN_CHAT_MODEL,
+  persona: DEFAULT_PERSONA,
 });
+export function validChatPort(port: number): boolean {
+  return Number.isInteger(port) && port >= 1 && port <= 65535;
+}
 export function validModel(value: unknown): value is string {
   return (
     typeof value === 'string' &&
@@ -38,9 +50,7 @@ export function validProfile(value: unknown): value is ChatProfile {
   const p = value as ChatProfile | null;
   return (
     !!p &&
-    Number.isInteger(p.port) &&
-    p.port >= 1 &&
-    p.port <= 65535 &&
+    (p.port === 0 ? p.model === BUILTIN_CHAT_MODEL : validChatPort(p.port)) &&
     validModel(p.model) &&
     typeof p.persona === 'string' &&
     p.persona.length <= CHAT_LIMITS.persona
@@ -54,7 +64,7 @@ export function parseReply(value: unknown): CharacterReply | null {
     .slice(tag?.[0].length ?? 0)
     .trim()
     .slice(0, CHAT_LIMITS.reply);
-  return text ? { text, gesture: (tag?.[1]?.toLowerCase() ?? 'still') as Gesture } : null;
+  return text ? { text, gesture: tag?.[1]?.toLowerCase() === 'tilt' ? 'tilt' : 'still' } : null;
 }
 export function speakingDuration(text: string): number {
   return Math.max(2200, text.length * 115);
@@ -66,6 +76,5 @@ export function speakingMotion(
 ): number {
   if (elapsed < 0 || elapsed >= speakingDuration(reply.text)) return 0;
   if (key === 'mouth') return 0.18 + 0.62 * Math.abs(Math.sin(elapsed / 96));
-  if (reply.gesture === 'tilt') return 0.3 * Math.sin(Math.min(elapsed / 450, Math.PI / 2));
-  return reply.gesture === 'nod' ? 0.22 * Math.sin(elapsed / 200) : 0;
+  return reply.gesture === 'tilt' ? 0.3 * Math.sin(Math.min(elapsed / 450, Math.PI / 2)) : 0;
 }

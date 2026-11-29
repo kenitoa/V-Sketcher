@@ -35,10 +35,11 @@ export class CharacterDialogue {
   notify() {
     for (const fn of this.listeners) fn();
   }
-  bind(source: string, project: string) {
+  bind(source: string, project: string, persona?: string) {
     if (source === this.source) return;
     this.source = source;
     if (project === this.project) {
+      if (persona !== undefined) this.profile.persona = persona || defaultChatProfile().persona;
       this.cancel();
       return;
     }
@@ -55,6 +56,7 @@ export class CharacterDialogue {
         /* Storage is optional in a temporary studio session. */
       }
     }
+    if (persona) this.profile.persona = persona;
     this.disconnect();
   }
   private abortRequest() {

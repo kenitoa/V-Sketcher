@@ -715,7 +715,7 @@ test('T170: detailed baseline schema rejects invalid asset/parameter references 
     assert.ok(validateProject(q).length);
   }
   assert.equal(
-    readProject({ ...p, schemaVersion: { major: 1, minor: 11 }, future: 'preserved' }).mode,
+    readProject({ ...p, schemaVersion: { major: 1, minor: 12 }, future: 'preserved' }).mode,
     'read-only',
   );
   assertProject(p);

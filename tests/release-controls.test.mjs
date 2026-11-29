@@ -150,7 +150,7 @@ test('an incident cannot skip verification, docs, actual distribution or closure
   assert.equal(r.state, 'CLOSED');
 });
 test('actual project reader preserves current, future minor and rejected future major inputs', () => {
-  const { createProject, readProject } = createRequire(import.meta.url)(
+  const { createProject, readProject, SCHEMA_VERSION } = createRequire(import.meta.url)(
     '../.local/test-js/packages/project-model/index.js',
   );
   const p = createProject('Compatibility fixture', 'parts');
@@ -158,7 +158,7 @@ test('actual project reader preserves current, future minor and rejected future 
   assert.equal(readProject(p).mode, 'read-write');
   assert.equal(JSON.stringify(p), original);
   const minor = structuredClone(p);
-  minor.schemaVersion.minor = 11;
+  minor.schemaVersion.minor = SCHEMA_VERSION.minor + 1;
   const savedMinor = JSON.stringify(minor);
   assert.equal(readProject(minor).mode, 'read-only');
   assert.equal(JSON.stringify(minor), savedMinor);

@@ -1003,6 +1003,12 @@ export function ProjectDesk({ onView }: { onView: (view: SessionView) => void })
     setQuickRun(quick && !run.active);
     setRunOpen(true);
   };
+  const saveAndRun = async (): Promise<void> => {
+    end();
+    const { view: saved } = await command({ type: 'save' });
+    if (!saved.errorCode && !saved.dirty && saved.project?.revision === saved.savedRevision)
+      await openRun(true);
+  };
   const runFix = (target: FixTarget, id: string | null): void => {
     void run.stop().then(() => {
       setRunOpen(false);
@@ -1622,9 +1628,34 @@ export function ProjectDesk({ onView }: { onView: (view: SessionView) => void })
                 {step === 'review' && (
                   <>
                     <p>
-                      그림 파일을 읽을 수 있는지 확인하고 프로젝트를 저장하세요. 이 검사는
-                      리깅·추적·방송 호환성 검사를 포함하지 않아요.
+                      저장한 캐릭터의 이름과 설정은 다시 열었을 때 AI 대화에 사용됩니다.
                     </p>
+                    <label>
+                      캐릭터 이름
+                      <input key={p.displayName} defaultValue={p.displayName} maxLength={120}
+                        onBlur={(e) => edit('project-name', null, e.currentTarget.value.trim())}
+                      />
+                    </label>
+                    <label>
+                      외형 설명
+                      <textarea key={p.character?.appearance ?? 'appearance'} maxLength={600}
+                        defaultValue={p.character?.appearance ?? p.assets.find((asset) => asset.id === p.inputAssetIds[0])?.generation?.prompt ?? ''}
+                        onBlur={(e) => {
+                          if (e.currentTarget.value !== e.currentTarget.defaultValue)
+                            edit('character-appearance', null, e.currentTarget.value);
+                        }}
+                      />
+                    </label>
+                    <label>
+                      성격과 말투
+                      <textarea key={p.character?.persona ?? 'persona'} defaultValue={p.character?.persona ?? ''}
+                        maxLength={600} placeholder="예: 호기심이 많고 짧은 존댓말을 써요."
+                        onBlur={(e) => {
+                          if (e.currentTarget.value !== e.currentTarget.defaultValue)
+                            edit('character-persona', null, e.currentTarget.value);
+                        }}
+                      />
+                    </label>
                     <ul className="review-summary">
                       <li>
                         {p.parts.length ? '✓' : '○'} 부위 {p.parts.length}개
@@ -1648,6 +1679,12 @@ export function ProjectDesk({ onView }: { onView: (view: SessionView) => void })
                         ),
                     )}
                     {action('save', '프로젝트 저장', !!view?.saving)}
+                    <button className="primary" data-save-and-run
+                      disabled={!!view?.saving || run.active || !p.parts.length}
+                      onClick={() => void saveAndRun()}
+                    >
+                      저장하고 AI 실행
+                    </button>
                     <button onClick={() => navigate('appearance')}>← 외형 편집으로</button>
                   </>
                 )}

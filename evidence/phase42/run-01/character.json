@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "character": {
+    "passed": true,
+    "records": [
+      {
+        "route": "parts",
+        "movedAndReopened": true,
+        "identity": true,
+        "greetingMs": 3008,
+        "followup": true
+      },
+      {
+        "route": "single-image",
+        "movedAndReopened": true,
+        "identity": true,
+        "greetingMs": 1298,
+        "followup": true
+      },
+      {
+        "route": "split-image",
+        "movedAndReopened": true,
+        "identity": true,
+        "greetingMs": 1144,
+        "followup": true
+      },
+      {
+        "route": "generated-image",
+        "movedAndReopened": true,
+        "identity": true,
+        "greetingMs": 1251,
+        "followup": true
+      }
+    ],
+    "deviceCalls": 0,
+    "bundledModel": true
+  },
+  "packaged": true,
+  "appVersion": "0.27.1",
+  "channel": "release",
+  "worker": {
+    "workerVersion": "0.1.0",
+    "python": "3.14.10",
+    "frozen": true,
+    "dependencyFilesInsideBundle": true,
+    "modelSha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+    "modelLoaded": true,
+    "cameraOpened": false,
+    "microphoneOpened": false,
+    "dependencies": {
+      "numpy": "2.5.5",
+      "opencv": "5.0.0",
+      "mediapipe": "1.2.3",
+      "sounddevice": "0.5.6",
+      "pillow": "13.0.0"
+    }
+  }
+}

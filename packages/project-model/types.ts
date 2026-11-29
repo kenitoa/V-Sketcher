@@ -186,6 +186,7 @@ export interface MotionRig {
   secondary: 'disabled';
 }
 export interface Project {
+  character?: { appearance: string; persona: string };
   tracking?: import('../tracking').TrackingSettings;
   expressionSettings?: ExpressionSettings;
   detail?: import('../detail-editor/types').DetailRecord;

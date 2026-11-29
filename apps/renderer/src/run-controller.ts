@@ -249,7 +249,7 @@ export class RunRuntime {
       );
       this.player.automaticBlink = mode === 'automatic' || mode === 'ai';
       if (mode === 'ai') {
-        this.chat.bind(id, this.lease.project.projectId);
+        this.chat.bind(id, this.lease.project.projectId, this.lease.project.character?.persona);
         this.player.character = this.chat;
       }
       this.camera.owner = this.microphone.owner = id;
@@ -496,7 +496,8 @@ export class RunRuntime {
         else this.surface.draw(this.player.frame(performance.now()).parameters, this.hidden);
         this.surface.retag(c.lease);
         this.lease = c.lease;
-        if (c.lease.mode === 'ai') this.chat.bind(c.lease.requestId, c.lease.project.projectId);
+        if (c.lease.mode === 'ai')
+          this.chat.bind(c.lease.requestId, c.lease.project.projectId, c.lease.project.character?.persona);
       } catch (e) {
         this.playerGeneration = oldPlayerGeneration;
         this.player.setProject(

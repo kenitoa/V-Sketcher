@@ -35,6 +35,7 @@ function restore(flow: Workflow, snapshot: Project, label: string): void {
     if (!snapshot.detail) delete draft.detail;
     if (!snapshot.tracking) delete draft.tracking;
     if (!snapshot.expressionSettings) delete draft.expressionSettings;
+    if (!snapshot.character) delete draft.character;
     for (const [key, value] of Object.entries(snapshot))
       if (!protectedFields.has(key))
         (draft as unknown as Record<string, unknown>)[key] = structuredClone(value);
