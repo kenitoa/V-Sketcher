@@ -12,6 +12,7 @@ import {
   type Owner,
 } from '../../../packages/expression-control';
 const ownerNames: Record<Owner, string> = {
+  ai: 'AI 캐릭터',
   test: '편집 시험',
   'expression-locked': '표정 고정',
   camera: '카메라 입력',

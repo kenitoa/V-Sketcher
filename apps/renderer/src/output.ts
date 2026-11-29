@@ -15,6 +15,8 @@ import {
 import './output.css';
 const host = document.body,
   clientId = crypto.randomUUID();
+const caption = document.createElement('p');
+caption.className = 'dialogue-caption';
 let current: {
   renderer: OutputRenderer;
   canvas: HTMLCanvasElement;
@@ -35,6 +37,7 @@ let frame: OutputFrame | null = null;
 let continuity: string | null = null;
 const continuing = () => continuity !== null && continuity === current?.continuity;
 function clear(): void {
+  if (caption.textContent) caption.textContent = '';
   if (current) {
     const gl = current.renderer.gl;
     gl.disable(gl.SCISSOR_TEST);
@@ -134,7 +137,7 @@ async function prepare(
     const prior = current;
     current = { renderer, canvas, sourceId, version, settings, continuity: group };
     candidate = null;
-    host.replaceChildren(canvas);
+    host.replaceChildren(canvas, caption);
     if (prior) dispose(prior.renderer);
     failed = '';
     lastSeq = -1;
@@ -214,6 +217,8 @@ function paint(now: number): void {
         clear();
       else {
         current.renderer.draw(frame.parameters, current.settings);
+        const text = frame.caption ?? '';
+        if (text !== caption.textContent) caption.textContent = text;
         if (current.renderer.gl.isContextLost() || current.renderer.gl.getError() !== 0)
           throw new Error();
         document.documentElement.dataset.output = 'rendering';

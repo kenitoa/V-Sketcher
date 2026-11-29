@@ -236,7 +236,8 @@ export class BroadcastServer {
       return;
     try {
       if (
-        Object.keys(value).sort().join(',') !== 'hidden,parameters,seq,sourceId' ||
+        Object.keys(value).some(k => !['caption', 'hidden', 'parameters', 'seq', 'sourceId'].includes(k)) ||
+        (value.caption !== undefined && (typeof value.caption !== 'string' || value.caption.length > 92 || value.hidden)) ||
         Object.keys(value.parameters).sort().join(',') !== Object.keys(NEUTRAL).sort().join(',')
       )
         return;

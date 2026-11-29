@@ -154,7 +154,7 @@ export class ShellSignals {
     this.preset = next;
     this.fade = duration ? { from, start: time, duration } : null;
   }
-  frame(time: number): Pose {
+  frame(time: number, character?: import('../execution/character-chat').CharacterMotion): Pose {
     if (this.hold) return neutralPose;
     const input: Partial<Pose> = {};
     const fresh = (source: Input) => {
@@ -170,7 +170,9 @@ export class ShellSignals {
             ? (mic?.get(k) ?? camera?.get(k))
             : (camera?.get(k) ?? mic?.get(k))
           : camera?.get(k);
-      if (value !== undefined && Number.isFinite(value))
+      const ai = k === 'mouth' || k === 'head_roll' ? character?.motion(time, k) : undefined;
+      if (ai !== undefined) input[k] = ai;
+      else if (value !== undefined && Number.isFinite(value))
         input[k] = Math.min(1, Math.max(ranges[k].min, value));
       else if (this.blink && k.startsWith('eye'))
         input[k] = Math.min(1, Math.abs((time % 3400) - 1700) / 100);

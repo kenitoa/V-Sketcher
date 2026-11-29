@@ -9,3 +9,20 @@ canvas {
   width: 100vw;
   height: 100vh;
 }
+.dialogue-caption {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 82%;
+  padding: .3em .7em;
+  border-radius: .35em;
+  color: white;
+  background: rgb(20 16 30 / 86%);
+  font: 600 clamp(16px, 2.6vw, 52px)/1.4 system-ui, sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.dialogue-caption:empty { display: none; }

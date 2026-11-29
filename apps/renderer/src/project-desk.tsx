@@ -167,6 +167,7 @@ export function ProjectDesk({ onView }: { onView: (view: SessionView) => void })
   );
   const exampleNavigation = useRef<string | null>(null);
   useEffect(() => {
+    if (runOpen) return;
     let frame = 0;
     const tick = () => {
       // Audio/video callbacks may arrive after the browser's paint timestamp.
@@ -175,7 +176,7 @@ export function ProjectDesk({ onView }: { onView: (view: SessionView) => void })
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [player]);
+  }, [player, runOpen]);
   const [camera] = useState(() => new CameraRuntime(player));
   camera.setProject(view?.project ?? null, view?.sessionId ?? '');
   const [microphone] = useState(() => new MicrophoneRuntime(player));
@@ -1203,7 +1204,7 @@ export function ProjectDesk({ onView }: { onView: (view: SessionView) => void })
           </nav>
           <div className="editor-actions">
             <button className="primary" data-run-open onClick={() => void openRun()}>
-              실행 준비
+              AI 캐릭터 실행
             </button>
             {action('save', '저장', !!view?.saving)}
             {action('save-as', '다른 이름으로', !!view?.saving)}
@@ -1211,56 +1212,59 @@ export function ProjectDesk({ onView }: { onView: (view: SessionView) => void })
             {action('undo', '되돌리기', !view?.canUndo)}
             {action('redo', '다시 실행', !view?.canRedo)}
             {action('close', '프로젝트 닫기')}
-            <button
-              data-input-open
-              disabled={run.active}
-              onClick={() => {
-                end();
-                setInputOpen(true);
-              }}
-            >
-              마이크·입력 복구
-            </button>
-            <span data-mic-main-state>
-              {microphone.state === 'open'
-                ? '마이크 입력 사용 중'
-                : microphone.state === 'failed'
-                  ? '마이크 입력 중단'
-                  : '마이크 중지'}
-            </span>
-            <button
-              data-mic-main-stop
-              disabled={!player.microphoneLive}
-              onClick={() => void microphone.stop()}
-            >
-              마이크 중지
-            </button>
-            <button
-              data-camera-open
-              disabled={run.active}
-              onClick={() => {
-                end();
-                setCameraOpen(true);
-              }}
-            >
-              카메라·추적 보정
-            </button>
-            <span data-camera-main-state>
-              {camera.state === 'open'
-                ? '카메라 입력 사용 중'
-                : camera.state === 'connecting'
-                  ? '카메라 연결 중'
-                  : camera.state === 'failed'
-                    ? '카메라 입력 중단 · 상태 확인 필요'
-                    : '카메라 중지'}
-            </span>
-            <button
-              data-camera-main-stop
-              disabled={!player.cameraLive}
-              onClick={() => camera.stop()}
-            >
-              카메라 중지
-            </button>
+            <details>
+              <summary>선택 장치 설정</summary>
+              <button
+                data-input-open
+                disabled={run.active}
+                onClick={() => {
+                  end();
+                  setInputOpen(true);
+                }}
+              >
+                마이크·입력 복구
+              </button>
+              <span data-mic-main-state>
+                {microphone.state === 'open'
+                  ? '마이크 입력 사용 중'
+                  : microphone.state === 'failed'
+                    ? '마이크 입력 중단'
+                    : '마이크 중지'}
+              </span>
+              <button
+                data-mic-main-stop
+                disabled={!player.microphoneLive}
+                onClick={() => void microphone.stop()}
+              >
+                마이크 중지
+              </button>
+              <button
+                data-camera-open
+                disabled={run.active}
+                onClick={() => {
+                  end();
+                  setCameraOpen(true);
+                }}
+              >
+                카메라·추적 보정
+              </button>
+              <span data-camera-main-state>
+                {camera.state === 'open'
+                  ? '카메라 입력 사용 중'
+                  : camera.state === 'connecting'
+                    ? '카메라 연결 중'
+                    : camera.state === 'failed'
+                      ? '카메라 입력 중단 · 상태 확인 필요'
+                      : '카메라 중지'}
+              </span>
+              <button
+                data-camera-main-stop
+                disabled={!player.cameraLive}
+                onClick={() => camera.stop()}
+              >
+                카메라 중지
+              </button>
+            </details>
             <button
               data-expression-open
               onClick={() => {
@@ -1351,6 +1355,7 @@ export function ProjectDesk({ onView }: { onView: (view: SessionView) => void })
               </aside>
               <EditorPreview
                 key={p.projectId}
+                paused={runOpen}
                 motion={player}
                 scene={view!.scene}
                 original={view!.originalScene}
@@ -1701,7 +1706,7 @@ export function ProjectDesk({ onView }: { onView: (view: SessionView) => void })
           <>
             <section className="start-section">
               <div className="section-heading">
-                <h2>어디에서 시작할까요?</h2>
+                <h2>어떤 그림으로 AI 캐릭터를 만들까요?</h2>
               </div>
               <div className="routes">
                 {routes.map((r, index) => (
@@ -1728,8 +1733,8 @@ export function ProjectDesk({ onView }: { onView: (view: SessionView) => void })
             </section>
             <section className="first-use-card" aria-label="첫 사용 안내">
               <div>
-                <h3>움직이는 캐릭터가 처음인가요?</h3>
-                <p>예제로 눈·입·고개 움직임을 익히고, 내 그림으로 시작해 보세요.</p>
+                <h3>첫 AI 캐릭터 만들기</h3>
+                <p>예제로 움직임을 확인한 뒤, 대화 모델을 연결해 첫 인사를 받아 보세요.</p>
               </div>
               <div className="guide-actions">
                 <button data-first-guide onClick={() => setHelp(true)}>

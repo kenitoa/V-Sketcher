@@ -129,6 +129,12 @@ test('loopback output state and URL capability are separate, monotonic and hidde
     assert.equal(state.frame.seq, 2);
     server.publish({ ...frame(s.id, 3), parameters: { ...NEUTRAL, mouth: NaN } });
     assert.equal((await (await fetch(server.url() + 'state')).json()).frame.seq, 2);
+    server.publish({ ...frame(s.id, 4), caption: '캐릭터 인사' });
+    assert.equal((await (await fetch(server.url() + 'state')).json()).frame.caption, '캐릭터 인사');
+    server.publish({ ...frame(s.id, 5), caption: 'x'.repeat(93) });
+    assert.equal((await (await fetch(server.url() + 'state')).json()).frame.seq, 4);
+    server.publish(frame(s.id, 6, true));
+    assert.equal((await (await fetch(server.url() + 'state')).json()).frame.caption, undefined);
   } finally {
     await server.close();
   }

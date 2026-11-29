@@ -421,6 +421,10 @@ export class ProjectSession {
   activeRuntime(requestId: string): boolean {
     return this.runtimeLease?.requestId === requestId;
   }
+  aiCharacterName(requestId: string): string | null {
+    const lease = this.runtimeLease;
+    return lease?.requestId === requestId && lease.mode === 'ai' ? lease.project.displayName : null;
+  }
   async broadcastSnapshot(requestId: string): Promise<import('../broadcast').OutputSource> {
     const lease = this.runtimeLease;
     if (!lease || lease.requestId !== requestId || this.retiredRuntime.size)

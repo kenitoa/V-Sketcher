@@ -41,6 +41,7 @@ export function assertOutputSettings(value: unknown): asserts value is OutputSet
     throw new Error('E_OUTPUT_SETTINGS');
 }
 export interface OutputFrame {
+  caption?: string;
   sourceId: string;
   seq: number;
   parameters: Parameters;

@@ -1,4 +1,5 @@
 import { MotionPlayer } from '../../../packages/motion';
+import { CharacterDialogue } from './character-dialogue';
 import {
   availableRunActions,
   checkReadiness,
@@ -30,6 +31,7 @@ export interface RunDevices {
   microphoneAvailable: boolean | null;
 }
 export class RunRuntime {
+  readonly chat = new CharacterDialogue(window.studio.character, localStorage);
   readonly player = new MotionPlayer();
   readonly camera = new CameraRuntime(this.player);
   readonly microphone = new MicrophoneRuntime(this.player);
@@ -56,11 +58,13 @@ export class RunRuntime {
   ): void {
     if (!this.lease || !this.active || (!force && now - this.outputAt < 1000 / 30)) return;
     this.outputAt = now;
+    const caption = this.chat.caption(now);
     window.studio.broadcast.frame({
       sourceId: this.lease.requestId,
       seq: ++this.outputSeq,
       parameters,
       hidden: this.hidden,
+      ...(!this.hidden && caption ? { caption } : {}),
     });
   }
   private generation = 0;
@@ -243,7 +247,11 @@ export class RunRuntime {
         new Set(this.lease.scene.layers.map((l) => l.id)),
         id,
       );
-      this.player.automaticBlink = mode === 'automatic';
+      this.player.automaticBlink = mode === 'automatic' || mode === 'ai';
+      if (mode === 'ai') {
+        this.chat.bind(id, this.lease.project.projectId);
+        this.player.character = this.chat;
+      }
       this.camera.owner = this.microphone.owner = id;
       this.camera.setProject(this.lease.project, id);
       this.microphone.setProject(this.lease.project, id);
@@ -403,7 +411,7 @@ export class RunRuntime {
       if (kind !== 'immediate') {
         const warm = new MotionPlayer();
         warm.setProject(lease.project, new Set(lease.scene.layers.map((l) => l.id)), id);
-        warm.automaticBlink = lease.mode === 'automatic';
+        warm.automaticBlink = lease.mode === 'automatic' || lease.mode === 'ai';
         surface = await this.surface.prepare(lease, warm);
       }
       if (generation !== this.changeGeneration) {
@@ -488,6 +496,7 @@ export class RunRuntime {
         else this.surface.draw(this.player.frame(performance.now()).parameters, this.hidden);
         this.surface.retag(c.lease);
         this.lease = c.lease;
+        if (c.lease.mode === 'ai') this.chat.bind(c.lease.requestId, c.lease.project.projectId);
       } catch (e) {
         this.playerGeneration = oldPlayerGeneration;
         this.player.setProject(
@@ -605,6 +614,8 @@ export class RunRuntime {
     if (id === this.requestId) this.updateState(performance.now());
   }
   async stop(): Promise<void> {
+    this.chat.bind('', '');
+    this.player.character = null;
     const generation = ++this.generation;
     ++this.changeGeneration;
     if (this.autoTimer) clearTimeout(this.autoTimer);

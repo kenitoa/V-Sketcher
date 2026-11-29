@@ -17,7 +17,7 @@ import { DerivedStore } from '../../packages/derived-3d/storage';
 import { maxPngBytes, sourceSnapshot, type Change } from '../../packages/derived-3d/model';
 import type { Project } from '../../packages/project-model';
 export class DerivedExecution {
-  current: { owner: string; projectId: string; source: ShellSource } | null = null;
+  current: { owner: string; projectId: string; name: string; source: ShellSource } | null = null;
   preparing: string | null = null;
   generation = 0;
   source(id: string) {
@@ -103,7 +103,7 @@ export function installDerivedProjects(
         revision,
         id: randomUUID(),
       };
-      execution.current = { owner, projectId: id, source };
+      execution.current = { owner, projectId: id, name: project.name, source };
       return source.id;
     } finally {
       if (execution.generation === generation && execution.preparing === owner)

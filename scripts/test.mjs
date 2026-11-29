@@ -30,6 +30,7 @@ run(process.execPath, [
   '.local/test-js/tests/tracking.test.js',
   '.local/test-js/tests/input-control.test.js',
   '.local/test-js/tests/execution.test.js',
+  '.local/test-js/tests/character-chat.test.js',
   '.local/test-js/tests/runtime-changes.test.js',
   '.local/test-js/tests/broadcast.test.js',
   '.local/test-js/tests/file-output.test.js',

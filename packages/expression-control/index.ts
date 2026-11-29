@@ -198,6 +198,7 @@ export function editExpressions(p: Project, op: ExpressionOperation, newId: () =
   }
 }
 export type Owner =
+  | 'ai'
   | 'test'
   | 'expression-locked'
   | 'camera'
@@ -389,6 +390,7 @@ export class ExpressionController {
     now: number,
     test: ReadonlyMap<string, number> = new Map(),
     automaticBlink = false,
+    character?: ReadonlyMap<string, number>,
   ): ControlFrame {
     now = this.time(now);
     const p = this.project;
@@ -454,6 +456,8 @@ export class ExpressionController {
         );
       else if (live !== undefined) value = live;
       if (live !== undefined) owner = liveOwner;
+      const ai = character?.get(param.id);
+      if (ai !== undefined) { value = ai; owner = 'ai'; }
       if (this.hold.has(param.id)) {
         value = param.neutral;
         owner = 'neutral-hold';

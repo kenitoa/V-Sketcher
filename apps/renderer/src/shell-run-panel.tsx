@@ -4,6 +4,7 @@ import { readiness } from '../../../packages/derived-3d/runtime';
 import type { DerivedProject } from '../../../packages/derived-3d/model';
 import type { ShellRun } from './shell-run';
 import { BroadcastPanel } from './broadcast-panel';
+import { CharacterChatPanel, DialogueCaption } from './character-chat-panel';
 export function ShellRunPanel({
   run: r,
   project,
@@ -21,6 +22,7 @@ export function ShellRunPanel({
     [mic, setMic] = useState(''),
     [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
   const checks = useMemo(() => readiness(project), [project]);
+  const [deviceOptions, setDeviceOptions] = useState(false);
   useEffect(() => {
     let alive = true;
     const list = () =>
@@ -30,17 +32,19 @@ export function ShellRunPanel({
           if (alive) setDevices(v);
         })
         .catch(() => {});
-    list();
-    navigator.mediaDevices.addEventListener('devicechange', list);
-    const timer = setInterval(() => refresh((n) => n + 1), 400),
-      off = r.subscribe(() => refresh((n) => n + 1));
+    if (deviceOptions) {
+      list();
+      navigator.mediaDevices?.addEventListener('devicechange', list);
+    }
+    const timer = deviceOptions ? setInterval(() => refresh((n) => n + 1), 400) : undefined;
+    const off = r.subscribe(() => refresh((n) => n + 1));
     return () => {
       alive = false;
       clearInterval(timer);
       off();
-      navigator.mediaDevices.removeEventListener('devicechange', list);
+      if (deviceOptions) navigator.mediaDevices?.removeEventListener('devicechange', list);
     };
-  }, [r]);
+  }, [r, deviceOptions]);
   useEffect(() => {
     const h = host.current;
     if (h) h.appendChild(r.host);
@@ -97,6 +101,8 @@ export function ShellRunPanel({
         <>
           <button onClick={() => void r.stop()}>3D 실행 종료</button>
           <div ref={host} className="shell-run-preview" />
+          {!r.hidden && <DialogueCaption chat={r.chat} />}
+          <CharacterChatPanel chat={r.chat} name={live.name} />
           <div className="derived-tools">
             <label>
               실행 품질
@@ -138,20 +144,6 @@ export function ShellRunPanel({
               />
               자동 깜빡임
             </label>
-            <label>
-              입 입력 우선
-              <select
-                aria-label="입 입력 우선"
-                value={r.signals.mouth}
-                onChange={(e) => {
-                  r.signals.mouth = e.target.value as 'camera' | 'microphone';
-                  r.notify();
-                }}
-              >
-                <option value="microphone">마이크</option>
-                <option value="camera">카메라</option>
-              </select>
-            </label>
             <button
               aria-pressed={r.signals.hold}
               onClick={() => {
@@ -177,96 +169,113 @@ export function ShellRunPanel({
               해제할 수 있습니다.
             </p>
           )}
-          <p>
-            잠근 표정 값이 입력보다 우선합니다. 입은 선택한 장치의 입력이 끊기면 다른 장치를
-            사용합니다. 얼굴 입력이 300ms 이상 없으면 기본 자세 또는 적용 중인 표정으로 돌아갑니다.
-          </p>
-          <div className="derived-tools">
-            {(['camera', 'microphone'] as const).map((kind) => {
-              const camera = kind === 'camera',
-                d = camera ? r.camera : r.mic,
-                label = camera ? '카메라' : '마이크',
-                id = camera ? cam : mic;
-              return (
-                <div key={kind}>
-                  <label>
-                    {label}
-                    <select value={id} onChange={(e) => (camera ? setCam : setMic)(e.target.value)}>
-                      <option value="">기본 장치</option>
-                      {devices
-                        .filter(
-                          (v) => v.kind === (camera ? 'videoinput' : 'audioinput') && v.deviceId,
-                        )
-                        .map((v, i) => (
-                          <option key={v.deviceId} value={v.deviceId}>
-                            {v.label || label + ' ' + (i + 1)}
-                          </option>
-                        ))}
-                    </select>
-                  </label>
-                  <button
-                    disabled={d.state === 'connecting' || d.state === 'open'}
-                    onClick={() => void d.start(id)}
-                  >
-                    {label} 연결
-                  </button>
-                  <button disabled={d.state === 'idle'} onClick={() => void d.stop()}>
-                    {label} 중지
-                  </button>
-                  <span>
-                    {d.state === 'failed'
-                      ? '연결 실패 · 장치와 권한 확인 후 재연결'
-                      : d.state === 'open'
-                        ? '연결됨'
-                        : d.state === 'connecting'
-                          ? '연결 중'
-                          : '꺼짐'}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-          <p data-shell-input>
-            얼굴 {r.camera.selected ? '검출' : '대기'} · 카메라 {r.camera.frames}프레임 · 음성{' '}
-            {r.mic.blocks}블록 · 입 반응 {r.mic.mouth.toFixed(2)}
-          </p>
-          <button disabled={!r.camera.selected} onClick={() => r.camera.beginCalibration()}>
-            정면 중립 측정
-          </button>
-          <button
-            disabled={!r.camera.calibration.candidate}
-            onClick={() => void r.camera.applyCalibration()}
-          >
-            중립 보정 적용
-          </button>
-          {r.camera.calibration.state === 'collecting' && (
-            <p>{r.camera.calibration.reason || '정면을 보고 입을 다문 채 잠시 기다리세요.'}</p>
-          )}
-          {r.camera.calibration.state === 'failed' && (
-            <p role="alert">{r.camera.calibration.reason}</p>
-          )}
-          {r.camera.state === 'open' && r.camera.profile && <p>이 카메라의 중립 보정 적용됨</p>}
-          {r.camera.result && r.camera.result.faces.length > 1 && (
+          <details onToggle={e => setDeviceOptions(e.currentTarget.open)}>
+            <summary>선택 장치 · 얼굴과 음성 입력</summary>
             <label>
-              추적할 얼굴
+              입 입력 우선
               <select
-                defaultValue=""
+                aria-label="입 입력 우선"
+                value={r.signals.mouth}
                 onChange={(e) => {
-                  const face = r.camera.result?.faces[Number(e.target.value)];
-                  if (face) r.camera.select(face.box);
+                  r.signals.mouth = e.target.value as 'camera' | 'microphone';
+                  r.notify();
                 }}
               >
-                <option value="" disabled>
-                  얼굴 선택
-                </option>
-                {r.camera.result.faces.map((f, i) => (
-                  <option key={i} value={i}>
-                    {i + 1} · 화면 가로 위치 {Math.round(f.box.x * 100)}%
-                  </option>
-                ))}
+                <option value="microphone">마이크</option>
+                <option value="camera">카메라</option>
               </select>
             </label>
-          )}
+            <p>
+              잠근 표정 값이 입력보다 우선합니다. 입은 선택한 장치의 입력이 끊기면 다른 장치를
+              사용합니다. 얼굴 입력이 300ms 이상 없으면 기본 자세 또는 적용 중인 표정으로 돌아갑니다.
+            </p>
+            <div className="derived-tools">
+              {(['camera', 'microphone'] as const).map((kind) => {
+                const camera = kind === 'camera',
+                  d = camera ? r.camera : r.mic,
+                  label = camera ? '카메라' : '마이크',
+                  id = camera ? cam : mic;
+                return (
+                  <div key={kind}>
+                    <label>
+                      {label}
+                      <select value={id} onChange={(e) => (camera ? setCam : setMic)(e.target.value)}>
+                        <option value="">기본 장치</option>
+                        {devices
+                          .filter(
+                            (v) => v.kind === (camera ? 'videoinput' : 'audioinput') && v.deviceId,
+                          )
+                          .map((v, i) => (
+                            <option key={v.deviceId} value={v.deviceId}>
+                              {v.label || label + ' ' + (i + 1)}
+                            </option>
+                          ))}
+                      </select>
+                    </label>
+                    <button
+                      disabled={d.state === 'connecting' || d.state === 'open'}
+                      onClick={() => void d.start(id)}
+                    >
+                      {label} 연결
+                    </button>
+                    <button disabled={d.state === 'idle'} onClick={() => void d.stop()}>
+                      {label} 중지
+                    </button>
+                    <span>
+                      {d.state === 'failed'
+                        ? '연결 실패 · 장치와 권한 확인 후 재연결'
+                        : d.state === 'open'
+                          ? '연결됨'
+                          : d.state === 'connecting'
+                            ? '연결 중'
+                            : '꺼짐'}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+            <p data-shell-input>
+              얼굴 {r.camera.selected ? '검출' : '대기'} · 카메라 {r.camera.frames}프레임 · 음성{' '}
+              {r.mic.blocks}블록 · 입 반응 {r.mic.mouth.toFixed(2)}
+            </p>
+            <button disabled={!r.camera.selected} onClick={() => r.camera.beginCalibration()}>
+              정면 중립 측정
+            </button>
+            <button
+              disabled={!r.camera.calibration.candidate}
+              onClick={() => void r.camera.applyCalibration()}
+            >
+              중립 보정 적용
+            </button>
+            {r.camera.calibration.state === 'collecting' && (
+              <p>{r.camera.calibration.reason || '정면을 보고 입을 다문 채 잠시 기다리세요.'}</p>
+            )}
+            {r.camera.calibration.state === 'failed' && (
+              <p role="alert">{r.camera.calibration.reason}</p>
+            )}
+            {r.camera.state === 'open' && r.camera.profile && <p>이 카메라의 중립 보정 적용됨</p>}
+            {r.camera.result && r.camera.result.faces.length > 1 && (
+              <label>
+                추적할 얼굴
+                <select
+                  defaultValue=""
+                  onChange={(e) => {
+                    const face = r.camera.result?.faces[Number(e.target.value)];
+                    if (face) r.camera.select(face.box);
+                  }}
+                >
+                  <option value="" disabled>
+                    얼굴 선택
+                  </option>
+                  {r.camera.result.faces.map((f, i) => (
+                    <option key={i} value={i}>
+                      {i + 1} · 화면 가로 위치 {Math.round(f.box.x * 100)}%
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </details>
           <BroadcastPanel runtime={{ active: true, lease: { requestId: live.id } }} />
         </>
       )}

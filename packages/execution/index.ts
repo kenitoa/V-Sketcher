@@ -4,6 +4,7 @@ import { capabilities } from '../motion';
 import { referenceIssue } from '../expression-control';
 import type { PreviewScene } from '../scene-core';
 export const RUN_MODES = [
+  'ai',
   'manual',
   'automatic',
   'camera',
@@ -129,7 +130,7 @@ export interface RunPreferences {
 const keys = ['F8', 'F10', 'F9', 'F7', '1', '2', '3', 'F6'];
 export const defaultRunPreferences = (): RunPreferences => ({
   version: 1,
-  mode: 'manual',
+  mode: 'ai',
   allowGlobal: false,
   bindings: RUN_ACTIONS.map((action, i) => ({
     action,

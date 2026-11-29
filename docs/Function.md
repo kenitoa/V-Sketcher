@@ -2,12 +2,12 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v0.41 — 통합 호환·지원 범위·운영 검토 |
+| 문서 버전 | v0.42 — AI 캐릭터 대화 실행 |
 | 작성일 | 2026-11-16 |
-| 최종 갱신 | 2026-11-20 |
-| 기준 문서 | [PRD.md](./PRD.md) v0.41, [01 기획 기준](./planning/01-product-baseline.md), [02 검증 준비](./planning/02-readiness.md), [03 가능성 검증](./planning/03-feasibility.md), [04 실제 외부 사용 검증](./planning/04-tracking-broadcast-export.md), [05 결정](./planning/05-decisions.md), [06 제품 기반](./planning/06-foundation.md), [07 공통 모델](./planning/07-common-model.md), [08 작업/트랜잭션](./planning/08-async-workflow.md), [09 프로젝트 보존](./planning/09-project-lifecycle.md), [10 공통 화면](./planning/10-common-editor.md), [11 공통 움직임](./planning/11-common-motion.md), [12 그림 입력](./planning/12-image-input.md), [13 파츠 조합](./planning/13-parts-library.md), [14 한 장 자동 구조화](./planning/14-single-image.md), [15 쉬운 보정](./planning/15-corrections.md), [16 분리 그림](./planning/16-split-image.md), [17 세부 편집](./planning/17-detail-editor.md), [18 표정 제어](./planning/18-expressions.md), [19 카메라 구현/재검증](./planning/19-camera-tracking.md), [20 입력 복구](./planning/20-input-recovery.md), [21 실행 준비](./planning/21-execution.md), [22 실행 중 변경](./planning/22-runtime-changes.md), [23 방송 출력](./planning/23-broadcast.md), [24 이미지/호환 검사](./planning/24-file-output.md), [25 외부 아바타](./planning/25-external-avatar.md) |
+| 최종 갱신 | 2026-11-27 |
+| 기준 문서 | [PRD.md](./PRD.md) v0.42, [01 기획 기준](./planning/01-product-baseline.md), [02 검증 준비](./planning/02-readiness.md), [03 가능성 검증](./planning/03-feasibility.md), [04 실제 외부 사용 검증](./planning/04-tracking-broadcast-export.md), [05 결정](./planning/05-decisions.md), [06 제품 기반](./planning/06-foundation.md), [07 공통 모델](./planning/07-common-model.md), [08 작업/트랜잭션](./planning/08-async-workflow.md), [09 프로젝트 보존](./planning/09-project-lifecycle.md), [10 공통 화면](./planning/10-common-editor.md), [11 공통 움직임](./planning/11-common-motion.md), [12 그림 입력](./planning/12-image-input.md), [13 파츠 조합](./planning/13-parts-library.md), [14 한 장 자동 구조화](./planning/14-single-image.md), [15 쉬운 보정](./planning/15-corrections.md), [16 분리 그림](./planning/16-split-image.md), [17 세부 편집](./planning/17-detail-editor.md), [18 표정 제어](./planning/18-expressions.md), [19 카메라 구현/재검증](./planning/19-camera-tracking.md), [20 입력 복구](./planning/20-input-recovery.md), [21 실행 준비](./planning/21-execution.md), [22 실행 중 변경](./planning/22-runtime-changes.md), [23 방송 출력](./planning/23-broadcast.md), [24 이미지/호환 검사](./planning/24-file-output.md), [25 외부 아바타](./planning/25-external-avatar.md) |
 | 목적 | PRD의 요구사항을 화면 행동, 처리 규칙, 상태, 데이터, 예외, 검증 가능한 완료 조건으로 구체화 |
-| 초기 범위 | 파츠·한 장 그림·분리 그림 기반 2D 제작, 반응·추적, 앱 내 실행, 실제 방송 연결, 외부 아바타용 내보내기 |
+| 초기 범위 | 세 경로의 2D 제작, AI 캐릭터의 인사·대화·동작, 로컬 방송 연결, 외부 아바타용 내보내기 |
 | 장기 필수 범위 | 그림 기반 3D 제작 및 자체 모델을 제작·연결하는 글 기반 생성 |
 | 구현 상태 | 소스 0.26.0·일반 2D 모델 1.9·생성 이력 1.10. [41단계 통합 검토](./planning/41-product-closeout.md)에서 0.23.1 파생 파일 복구, 0.25.0 → 0.26.0 포터블 업데이트·복귀, 생성 원화의 보존과 3D 실행 중 생성 차단을 확인했다. 공개 지원 판정은 HOLD다. [40단계](./planning/40-generation-operations.md)에서 모델 교체·복귀, 생성 원화의 OBS 표정과 독립 INP 실행을 확인했다. 실제 사람 추적·초보자·생성 포함 출시는 보류다. [39단계 개발 앱](./planning/39-generation-inference.md)에서 한국어 설명을 두 후보로 생성하고 채택·보정·저장·재열기를 검증했다. [38단계 모델 실험](./planning/38-generation-training.md)에서 rank 4·8을 직접 학습하고 제품 채택을 보류했다. [36단계 생성 계획](./planning/36-generation-plan.md)에서 데이터 확보·학습·추론·평가 범위를 정했다. [35단계](./planning/35-three-d-export.md)에서 Blender 4.5.3용 GLB 2.0 저장·외부 구동·보정 후 재확인을 연결했다. [34단계](./planning/34-three-d-runtime.md)에서 저장된 3D 캐릭터의 앱 실행, 얼굴·음성 입력과 투명 OBS 출력을 연결했다. [33단계](./planning/33-derived-authoring.md)에서 다각도 보정·움직임·표정 편집과 파일 복원을 확인했다. 초보자 보정 과제(T-330)는 미완료다. [32단계 3D 파생 제작 실험](./planning/32-derived-project.md)에서 원본 보존·후보 선택·보정·파일 이동·복구를 검증했다. [26~31 검증](./planning/26-31-completion.md)은 41/60 완료다. T-307·M0·초기 2D/3D 출시는 HOLD다. |
 
@@ -53,7 +53,8 @@ PRD는 제품이 해결할 문제와 반드시 제공할 범위를 정의한다.
 | 분리 그림 | F-LYR-001~003 | 구조 가져오기, 역할 연결, 구조 검사 |
 | 공통 편집 | F-EDT-001~002 | 화면 조작, 세부 부위·변형 편집 |
 | 표정·반응 | F-MOT-001~005 | 매개변수, 동작 미리보기, 표정, 제어 충돌, 음성 반응 |
-| 추적 | F-TRK-001~004 | 카메라, 보정, 입력 매핑, 추적 손실·복구 |
+| AI 대화 | F-AI-001 | 모델 선택, 캐릭터 설정, 첫 인사, 대화와 동작 출력 |
+| 선택 장치 | F-TRK-001~004 | 카메라, 보정, 입력 매핑, 추적 손실·복구 |
 | 앱 실행 | F-RUN-001~004 | 준비 검사, 시작·종료, 변경 반영, 단축키 |
 | 방송 연결 | F-BRD-001~003 | 출력, 외부 연결 안내, 운영·진단 |
 | 결과물 | F-EXP-001~005 | 이미지, 외부 대상 선택, 검사, 파일 변환, 외부 확인·재내보내기 |
@@ -71,7 +72,7 @@ PRD는 제품이 해결할 문제와 반드시 제공할 범위를 정의한다.
 | S-EDIT | 캐릭터 편집 | 입력 적용, 프로젝트 열기 | 간단 보정, 세부 편집, 움직임, 이미지 저장 |
 | S-FIX | 간단 보정 | 불확실한 분석 결과, 사용자의 수정 | 결과 적용, 다음 항목, 편집 복귀 |
 | S-DETAIL | 세부 편집 | 세부 설정 열기 | 미리보기, 편집 복귀, 실행 준비 검사 |
-| S-MOTION | 표정·반응 | 움직임 준비, 표정 편집 | 장치 연결, 실행, 내보내기 |
+| S-MOTION | 표정·반응 | 움직임 준비, 표정 편집 | AI 캐릭터 실행, 선택 장치 보정, 내보내기 |
 | S-DEVICE | 장치·중립 보정 | 입력 연결, 장치 변경 | 실행, 움직임 편집, 장치 없는 미리보기 |
 | S-RUN | 실행 | 바로 실행, 실행 시작 | 방송 연결, 표정 조작, 편집 복귀, 중지 |
 | S-BROADCAST | 방송 설정·안내 | 방송에 사용하기 | 출력 시작·중지, 외부 확인, 문제 해결 |
@@ -90,7 +91,7 @@ PRD는 제품이 해결할 문제와 반드시 제공할 범위를 정의한다.
       움직임·표정 준비
             ├─────────────────────→ 외부 대상 검사 → 아바타 내보내기
             ↓
-     장치 연결·보정 / 자동 반응
+     AI 모델 선택 → 캐릭터 말투 설정 → 첫 인사·사용자 대화
             ↓
         앱 내 실행 → 방송 출력 설정 → 외부 방송 화면 확인
 ```
@@ -619,6 +620,25 @@ PRD는 제품이 해결할 문제와 반드시 제공할 범위를 정의한다.
 **20단계 기능 계약:** 카메라 300ms·마이크 150ms의 유효 시간, 대체가 없을 때 500ms 기본 동작 복귀, 새 입력의 250ms 완화 복귀를 공통 표시 시계에서 처리한다. 입 단일 소유자/표정 우선순위와 장치별 독립 수명을 유지한다. 자동 재연결은 하지 않고 사용자 재선택·연결/중지·카메라 중립 보정 경로를 제공한다. 합성 가림·track ended·수신 오디오 정지·표정 전환의 복합 검증은 실제 사람 가림/USB 분리 호환성 승인을 대신하지 않는다. T-190·M0 HOLD는 유지한다. [시간/수명 계약](./architecture/input-recovery.md).
 
 ## 13. 앱 내 실행과 방송 중 변경
+
+### F-AI-001. AI 캐릭터 대화
+
+1. 기본 실행은 카메라·마이크를 열거하거나 요청하지 않는다. 실행 화면에서 로컬 서버의 포트와 모델 ID, 캐릭터의 성격·말투를 설정한다.
+2. ‘연결하고 먼저 인사하기’를 누르면 실행 중인 캐릭터 이름과 설정으로 첫 대사를 요청한다. 답변을 받으면 대화 입력을 연다. 대기 중에는 한 요청만 진행하며 취소할 수 있다.
+3. 사용자 메시지와 최근 여섯 번의 대화를 모델에 전달한다. 모델의 대사를 자막으로 표시하고 지원하는 입·고개를 움직인다. 방송 출력에는 캐릭터의 대사만 표시한다.
+4. 실행 종료·캐릭터 교체·연결 해제 시 대화와 진행 중 요청을 정리한다. 실패한 메시지는 재시도할 수 있다. 대화는 메모리에서만 관리하며, 연결에 성공한 모델 설정과 말투는 이 PC에서 캐릭터별로 기억한다.
+
+실행 화면은 캐릭터 미리보기와 대화 조작을 나란히 배치한다. 추적과 장치 보정은 선택 기능이다.
+
+```text
+AI 캐릭터 실행
+┌─────────────────┬─────────────────────────────┐
+│ 캐릭터 미리보기 │ 연결 전  포트 · 모델 · 성격과 말투 │
+│                 │          [연결하고 먼저 인사하기] │
+│ 대사 자막       │ 연결 후  최근 대화 · 메시지 [보내기] │
+└─────────────────┴─────────────────────────────┘
+방송 출력   [출력 준비]  [OBS 연결 주소 복사]
+```
 
 ### F-RUN-001. 실행 준비 검사
 

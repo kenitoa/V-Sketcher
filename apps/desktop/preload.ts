@@ -8,6 +8,12 @@ import type {
 contextBridge.exposeInMainWorld(
   'studio',
   Object.freeze({
+    character: Object.freeze({
+      models: (source: string, id: string, port: number) => ipcRenderer.invoke('character:models', source, id, port),
+      reply: (source: string, id: string, profile: unknown, history: unknown, message: string | null) =>
+        ipcRenderer.invoke('character:reply', source, id, profile, history, message),
+      cancel: (id: string) => ipcRenderer.send('character:cancel', id),
+    }),
     generation: Object.freeze({
       rights: (action:string,args?:unknown)=>ipcRenderer.invoke('generation:rights',action,args),
       view: () => ipcRenderer.invoke('generation:local','view').then(r=>r.view),

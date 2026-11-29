@@ -138,7 +138,7 @@ export function RunDock({
           </small>
         )}
         {blocked && <p>저장·연속 조절·작업이 끝난 뒤 검사할 수 있습니다.</p>}
-        {view.project && (
+        {view.project && r.lease.mode !== 'ai' && (
           <label>
             작업본 고개 추적 세기
             <input

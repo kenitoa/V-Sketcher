@@ -1,4 +1,5 @@
 import { installGenerationRights } from './generation-rights';
+import { LocalCharacterModel } from './character-chat';
 import { SettingsStore } from '../../packages/settings/store';
 import { installGeneration } from './generation';
 import { DerivedExecution,installDerivedProjects } from './derived-projects';
@@ -487,6 +488,24 @@ app
     };
     installGenerationRights(window, projectSession, root, !app.isPackaged && build.channel !== 'release', trusted);
     const shellRun = new DerivedExecution();
+    const chat = new LocalCharacterModel((id) => {
+      const shell = shellRun.current;
+      return shell && shell.source.id === id ? shell.name : projectSession!.aiCharacterName(id);
+    });
+    ipcMain.handle('character:models', (event, source, id, port) => {
+      trusted(event);
+      return chat.models(source, id, port);
+    });
+    ipcMain.handle('character:reply', (event, source, id, profile, history, message) => {
+      trusted(event);
+      return chat.reply(source, id, profile, history, message);
+    });
+    ipcMain.on('character:cancel', (event, id) => {
+      try { trusted(event); } catch { return; }
+      if (typeof id === 'string') chat.cancel(id);
+    });
+    window.webContents.on('render-process-gone', () => chat.cancel());
+    window.on('closed', () => chat.cancel());
     const generation = installGeneration(window, projectSession, root,
       !app.isPackaged && build.channel !== 'release', () => !!(shellRun.preparing || shellRun.current), trusted);
     generationController = generation;

@@ -1631,6 +1631,50 @@ button:disabled {
 .run-controls select {
   width: 100%;
 }
+.character-chat,
+.character-chat fieldset,
+.character-chat form,
+.character-chat label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.character-chat fieldset {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #c6bed2;
+  border-radius: 10px;
+}
+.character-chat input,
+.character-chat textarea {
+  font: inherit;
+  min-width: 0;
+  padding: 6px 8px;
+}
+.character-chat-history {
+  margin: 0;
+  padding: 8px 12px;
+  list-style: none;
+  max-height: 16em;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+.character-chat-history li { padding: 4px 0; }
+.run-preview .dialogue-caption,
+.shell-run-preview + .dialogue-caption {
+  padding: .35em .7em;
+  color: white;
+  background: #302b3d;
+  border-radius: .4em;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.run-preview .dialogue-caption {
+  position: absolute;
+  bottom: 4%;
+  max-width: 85%;
+  margin: 0;
+}
 .run-issues {
   padding-left: 20px;
   font-size: 13px;

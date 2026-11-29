@@ -9,6 +9,7 @@ import { partWorldTransform, partIsVisible } from '../project-model/geometry';
 import { inverse, transform, multiply, type Point } from '../coordinates';
 import { NEUTRAL, type Parameters } from '../scene-core';
 import { ExpressionController } from '../expression-control';
+import type { CharacterMotion } from '../execution/character-chat';
 export const KEYS = Object.keys(NEUTRAL) as PreviewKey[];
 export const motionNames: Record<PreviewKey, string> = {
   eye_left: '왼쪽 눈',
@@ -220,6 +221,8 @@ export interface MotionFrame {
 }
 /** Device-free test input. No project mutation, wall clock, timers, secondary dynamics or file writes. */
 export class MotionPlayer {
+  character: CharacterMotion | null = null;
+  private readonly characterValues = new Map<string, number>();
   cameraLive = false;
   microphoneLive = false;
   neutralHold = false;
@@ -381,12 +384,18 @@ export class MotionPlayer {
     const settings = p.motion?.settings ?? { strength: 1, smoothingMs: 120, pose: [] };
     const t = this.elapsed % 4;
     const wave = t < 1 ? -t : t < 2 ? t - 2 : t < 3 ? t - 2 : 4 - t;
+    this.characterValues.clear();
     for (const c of this.supported) {
       const param = c.parameter;
       if (!param || !c.supported) continue;
       const baseline =
         settings.pose.find((v) => v.parameterId === param.id)?.value ?? param.neutral;
       let target = this.goals.get(param.id) ?? baseline;
+      const ai = c.key === 'mouth' || c.key === 'head_roll' ? this.character?.motion(now, c.key) : undefined;
+      if (ai !== undefined) {
+        const amount = c.key === 'mouth' && c.limited ? Math.min(0.65, ai) : ai;
+        target = baseline + amount * (amount < 0 ? baseline - param.min : param.max - baseline);
+      }
       if (this.mode === 'all' || this.mode === c.key) {
         const q =
           this.mode === 'all'
@@ -408,6 +417,7 @@ export class MotionPlayer {
           ? target
           : previous + (target - previous) * (1 - Math.exp(-dt / (settings.smoothingMs / 1000)));
       this.filtered.set(param.id, value);
+      if (ai !== undefined) this.characterValues.set(param.id, value);
       parameters[c.key] = normalize(param, value);
     }
 
@@ -451,7 +461,7 @@ export class MotionPlayer {
           param.id,
           settings.pose.find((v) => v.parameterId === param.id)?.value ?? param.neutral,
         );
-    const composed = this.controls.frame(Math.max(0, now), test, this.automaticBlink);
+    const composed = this.controls.frame(Math.max(0, now), test, this.automaticBlink, this.characterValues);
     for (const c of this.supported)
       if (c.parameter && c.supported)
         parameters[c.key] = normalize(

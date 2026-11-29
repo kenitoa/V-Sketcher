@@ -90,6 +90,10 @@ function Studio() {
           flow.publishAtFrameBoundary();
           published = true;
         }
+        if (canvas.current?.hidden) {
+          frame = requestAnimationFrame(animate);
+          return;
+        }
         const t = now / 1000;
         const blink = Math.abs((t % 6) - 5.4) < 0.11 ? 0 : 1;
         render.draw({
@@ -272,7 +276,7 @@ function Studio() {
             <span className={previewReady ? 'status-dot ready' : 'status-dot'} />
             {previewReady ? '아트 미리보기' : '샘플을 준비하고 있어요'}
             <span className="status-separator" />
-            입력 장치 연결 전
+            AI 캐릭터 작업실
           </div>
         </div>
       </aside>

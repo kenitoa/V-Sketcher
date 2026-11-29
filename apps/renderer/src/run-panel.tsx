@@ -1,5 +1,6 @@
 import { environmentValue } from './environment-state';
 import { BroadcastPanel } from './broadcast-panel';
+import { CharacterChatPanel, DialogueCaption } from './character-chat-panel';
 import { useEffect, useRef, useState } from 'react';
 
 import {
@@ -18,6 +19,7 @@ import type { SessionView } from '../../../packages/project-session/contracts';
 import type { RunRuntime } from './run-runtime';
 import { Modal } from './ui-foundations';
 const modes: Record<RunMode, string> = {
+  ai: 'AI 캐릭터 대화',
   manual: '수동 · 장치 없이',
   automatic: '자동 눈 깜빡임 · 장치 없이',
   camera: '카메라',
@@ -74,6 +76,7 @@ export function RunCanvas({ runtime: r }: { runtime: RunRuntime }) {
   return (
     <div className="run-preview">
       <div ref={host} />
+      {r.lease?.mode === 'ai' && !r.hidden && <DialogueCaption chat={r.chat} />}
       {!r.lease && <span>실행</span>}
     </div>
   );
@@ -92,13 +95,14 @@ export function RunPanel({
   fix: (target: FixTarget, id: string | null) => void;
 }) {
   const [, refresh] = useState(0),
-    [mode, setMode] = useState<RunMode>(r.preferences.mode),
+    [mode, setMode] = useState<RunMode>(r.lease?.mode ?? 'ai'),
     [devices, setDevices] = useState<MediaDeviceInfo[] | null>(null),
     [camera, setCamera] = useState(environmentValue().cameraId),
     [microphone, setMicrophone] = useState(environmentValue().microphoneId),
     [settings, setSettings] = useState<RunPreferences | null>(null),
     [settingsError, setSettingsError] = useState<string | null>(null);
   const quickDone = useRef(false);
+  const usesDevices = needsCamera(mode) || needsMicrophone(mode);
   const list = async () => {
     try {
       const values = await navigator.mediaDevices.enumerateDevices();
@@ -109,18 +113,18 @@ export function RunPanel({
       setDevices(null);
     }
   };
+  useEffect(() => r.subscribe(() => refresh((v) => v + 1)), [r]);
   useEffect(() => {
-    const unsub = r.subscribe(() => refresh((v) => v + 1));
-    void list();
+    if (!usesDevices) return;
     const tick = setInterval(() => refresh((v) => v + 1), 100);
+    void list();
     const changed = () => void list();
-    navigator.mediaDevices.addEventListener('devicechange', changed);
+    navigator.mediaDevices?.addEventListener('devicechange', changed);
     return () => {
-      unsub();
       clearInterval(tick);
-      navigator.mediaDevices.removeEventListener('devicechange', changed);
+      navigator.mediaDevices?.removeEventListener('devicechange', changed);
     };
-  }, []);
+  }, [usesDevices]);
   const selected = {
     camera,
     microphone,
@@ -147,11 +151,11 @@ export function RunPanel({
     await r.start(view, mode, selected, limited);
   };
   useEffect(() => {
-    if (quick && !quickDone.current && devices !== null) {
+    if (quick && !quickDone.current && (!usesDevices || devices !== null)) {
       quickDone.current = true;
       if (!r.active && ['idle', 'failed'].includes(r.state) && readiness.canStart) void start();
     }
-  }, [devices, quick]);
+  }, [devices, quick, usesDevices]);
   const idle = ['idle', 'failed'].includes(r.state),
     busy = r.state === 'starting' || r.state === 'stopping';
   const availableActions = r.lease ? availableRunActions(r.lease.project, r.lease.mode) : [];
@@ -166,7 +170,7 @@ export function RunPanel({
         } else void r.stop().then(close);
       }}
     >
-      <h2 id="run-title">캐릭터 실행</h2>
+      <h2 id="run-title">{mode === 'ai' ? 'AI 캐릭터 실행' : '캐릭터 실행'}</h2>
       <div className="run-layout" data-run-panel data-run-state={r.state}>
         <RunCanvas runtime={r} />
         <div className="run-controls">
@@ -201,6 +205,7 @@ export function RunPanel({
                   ))}
                 </select>
               </label>
+              {mode === 'ai' && <p>실행을 시작하고 모델을 연결하면 캐릭터가 먼저 인사합니다.</p>}
               {(needsCamera(mode) || needsMicrophone(mode)) && (
                 <>
                   <button data-run-refresh onClick={() => void list()}>
@@ -285,6 +290,7 @@ export function RunPanel({
           )}
           {r.active && (
             <>
+              {r.lease?.mode === 'ai' && <CharacterChatPanel chat={r.chat} name={r.lease.project.displayName} />}
               <p>
                 {r.hidden ? '캐릭터 숨김' : '캐릭터 표시'} ·{' '}
                 {r.player.neutralHold ? '기본 자세 고정' : '동작 입력 적용'} ·{' '}
@@ -306,7 +312,7 @@ export function RunPanel({
                 </p>
               )}
               <div className="run-actions">
-                {RUN_ACTIONS.filter((a) => a !== 'stop').map((a) => (
+                {RUN_ACTIONS.filter((a) => a !== 'stop' && (r.lease?.mode !== 'ai' || a !== 'recalibrate')).map((a) => (
                   <button
                     key={a}
                     data-run-action={a}

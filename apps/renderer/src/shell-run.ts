@@ -1,4 +1,5 @@
 import { CameraRuntime } from './camera-runtime';
+import { CharacterDialogue } from './character-dialogue';
 import { MicrophoneRuntime } from './microphone-runtime';
 import { ShellSurface } from './shell-surface';
 import {
@@ -13,6 +14,7 @@ import type { DerivedProject } from '../../../packages/derived-3d/model';
 
 type Live = {
   id: string;
+  name: string;
   projectId: string;
   revision: number;
   scene: ShellScene;
@@ -24,6 +26,7 @@ function dispose(s: ShellSurface) {
   s.gl.getExtension('WEBGL_lose_context')?.loseContext();
 }
 export class ShellRun {
+  readonly chat = new CharacterDialogue(window.studio.character, localStorage);
   readonly signals = new ShellSignals();
   readonly tracking = defaultTracking();
   readonly camera = new CameraRuntime(this.signals, (mapper, face, profile, time) =>
@@ -95,6 +98,7 @@ export class ShellRun {
       }
       this.live = {
         id: reply.value,
+        name: p.name,
         projectId: p.id,
         revision: p.revision,
         scene,
@@ -102,6 +106,7 @@ export class ShellRun {
         presets: p.expressions.state === 'prepared' ? p.expressions.presets : [],
       };
       surface = undefined;
+      this.chat.bind(reply.value, p.id);
       this.camera.owner = this.mic.owner = owner;
       this.host.replaceChildren(canvas);
       if (prior) dispose(prior.surface);
@@ -137,7 +142,7 @@ export class ShellRun {
     if (time + 1 >= this.nextPaint) {
       const step = 1000 / this.fps;
       this.nextPaint = this.nextPaint > time - step ? this.nextPaint + step : time + step;
-      const pose = this.signals.frame(time),
+      const pose = this.signals.frame(time, this.chat),
         gl = live.surface.gl;
       try {
         if (this.hidden) {
@@ -149,16 +154,19 @@ export class ShellRun {
         void this.stop();
         return;
       }
+      const caption = this.chat.caption(time);
       window.studio.broadcast.frame({
         sourceId: live.id,
         seq: ++this.frames,
         parameters: pose,
         hidden: this.hidden,
+        ...(!this.hidden && caption ? { caption } : {}),
       });
     }
     this.animation = requestAnimationFrame(this.tick);
   };
   async stop() {
+    this.chat.bind('', '');
     ++this.epoch;
     const owner = this.owner;
     this.owner = '';

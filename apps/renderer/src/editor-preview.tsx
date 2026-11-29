@@ -16,6 +16,7 @@ export function EditorPreview({
   selected,
   onSelect,
   motion,
+  paused = false,
   probe = true,
 }: {
   scene: PreviewScene | null;
@@ -23,6 +24,7 @@ export function EditorPreview({
   selected: string | null;
   onSelect: (id: string | null) => void;
   motion?: MotionPlayer;
+  paused?: boolean;
   probe?: boolean;
 }) {
   const outline = useRef<SVGRectElement>(null);
@@ -50,6 +52,7 @@ export function EditorPreview({
   const dimensions: [number, number] = stable?.canvas ?? [1000, 1000];
   const matrix = viewMatrix(dimensions, size, view);
   const current = useRef({
+    paused,
     matrix,
     view,
     size,
@@ -60,6 +63,7 @@ export function EditorPreview({
     key: sceneKey,
   });
   current.current = {
+    paused,
     matrix,
     view,
     size,
@@ -102,6 +106,8 @@ export function EditorPreview({
           setReady(true);
           const animate = (): void => {
             if (disposed) return;
+            animation = requestAnimationFrame(animate);
+            if (current.current.paused) return;
             renderer.draw(motion?.snapshot().parameters);
             const rect = outline.current;
             if (rect && current.current.selected) {
@@ -109,7 +115,6 @@ export function EditorPreview({
               if (b)
                 for (const [key, value] of Object.entries(b)) rect.setAttribute(key, String(value));
             }
-            animation = requestAnimationFrame(animate);
           };
           if (motion && !compare) animation = requestAnimationFrame(animate);
         }
