@@ -306,6 +306,9 @@ export class CameraRuntime<T extends CameraSink = MotionPlayer> {
     });
     this.watchForFrame(generation, 3000, true);
   }
+  requestTrackingFrame(sequence: number, jpeg: Uint8Array, owner: string | null) {
+    return window.studio.tracking.frame(sequence, jpeg, owner);
+  }
   private async capture(
     generation: number,
     captured: number,
@@ -327,7 +330,7 @@ export class CameraRuntime<T extends CameraSink = MotionPlayer> {
       const bytes = encodeTrackingFrame(canvas);
       if (generation !== this.generation) return;
       const ipcSince = encodingSince === null ? null : performance.now();
-      const reply = await window.studio.tracking.frame(++this.sequence, bytes, this.owner);
+      const reply = await this.requestTrackingFrame(++this.sequence, bytes, this.owner);
       if (generation !== this.generation) return;
       const completed = ipcSince === null ? null : performance.now();
       if (captured < this.mappingSince) {

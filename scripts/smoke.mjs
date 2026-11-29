@@ -64,7 +64,22 @@ try {
             },
           })),
         }
-      : undefined;
+      : diagnostic && {
+          route: safe(diagnostic.route),
+          step: safe(
+            typeof diagnostic.trackingStage === 'string'
+              ? diagnostic.trackingStage.match(/^\[(data-camera-[a-z-]+)/)?.[1] ??
+                  diagnostic.trackingStage
+              : undefined,
+          ),
+          state: safe(diagnostic.state),
+          error: safe(diagnostic.error),
+          target: safe(diagnostic.target),
+          calibration: safe(diagnostic.calibration),
+          faces: count(diagnostic.faces),
+          frames: count(diagnostic.frames),
+          samples: count(diagnostic.samples),
+        };
     console.error(
       'Electron self-check result:',
       JSON.stringify({ passed: passed === true, stage: safe(stage), code: safe(code), detail: safe(detail), tracking }),
