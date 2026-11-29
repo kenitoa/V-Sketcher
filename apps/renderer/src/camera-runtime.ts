@@ -14,6 +14,12 @@ import {
 type CameraSink = Pick<MotionPlayer, 'cameraLive' | 'synthetic' | 'feedCamera'> & {
   controls: Pick<MotionPlayer['controls'], 'clearInput' | 'recoveryEnabled'>;
 };
+export type FrameTiming = {
+  frameWaitMs: number;
+  jpegMs: number;
+  ipcMs: number;
+  inferenceMs: number;
+};
 export class CameraRuntime<T extends CameraSink = MotionPlayer> {
   owner: string | null = null;
   private closing: Promise<unknown> = Promise.resolve();
@@ -55,6 +61,7 @@ export class CameraRuntime<T extends CameraSink = MotionPlayer> {
   private frameCallback: number | null = null;
   private readTimer: ReturnType<typeof setTimeout> | null = null;
   private sequence = 0;
+  frameTimingObserver: ((timing: FrameTiming) => void) | null = null;
   private project: Project | null = null;
   private settingsKey = '';
   constructor(
@@ -275,15 +282,22 @@ export class CameraRuntime<T extends CameraSink = MotionPlayer> {
   }
   private waitForFrame(generation: number): void {
     if (generation !== this.generation || this.state !== 'open') return;
+    const waitingSince = this.frameTimingObserver ? performance.now() : null;
     this.frameCallback = this.video.requestVideoFrameCallback((now) => {
       if (generation !== this.generation) return;
       this.frameCallback = null;
       this.clearReadTimer();
-      void this.capture(generation, now);
+      const encodingSince = waitingSince === null ? null : performance.now();
+      void this.capture(generation, now, waitingSince, encodingSince);
     });
     this.watchForFrame(generation, 3000, true);
   }
-  private async capture(generation: number, captured: number): Promise<void> {
+  private async capture(
+    generation: number,
+    captured: number,
+    waitingSince: number | null,
+    encodingSince: number | null,
+  ): Promise<void> {
     try {
       const { videoWidth, videoHeight } = this.video;
       if (videoWidth === 0 || videoHeight === 0) return;
@@ -301,14 +315,29 @@ export class CameraRuntime<T extends CameraSink = MotionPlayer> {
       if (!blob) throw new Error('E_TRACKING_RESULT');
       const bytes = new Uint8Array(await blob.arrayBuffer());
       if (generation !== this.generation) return;
+      const ipcSince = encodingSince === null ? null : performance.now();
       const reply = await window.studio.tracking.frame(++this.sequence, bytes, this.owner);
       if (generation !== this.generation) return;
+      const completed = ipcSince === null ? null : performance.now();
       if (captured < this.mappingSince) {
         this.stale++;
         return;
       }
       if (!reply.ok || !reply.result) throw new Error('E_TRACKING_RESULT');
       assertDetection(reply.result);
+      if (
+        waitingSince !== null &&
+        encodingSince !== null &&
+        ipcSince !== null &&
+        completed !== null
+      ) {
+        this.frameTimingObserver?.({
+          frameWaitMs: encodingSince - waitingSince,
+          jpegMs: ipcSince - encodingSince,
+          ipcMs: completed - ipcSince,
+          inferenceMs: reply.result.inferenceMs,
+        });
+      }
       this.result = reply.result;
       this.frames++;
       this.lastFrame = performance.now();

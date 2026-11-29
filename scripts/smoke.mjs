@@ -55,6 +55,13 @@ try {
             maxSamples: count(attempt?.maxSamples),
             exit: safe(attempt?.exit),
             reason: safe(attempt?.reason),
+            timing: {
+              count: count(attempt?.timing?.count),
+              frameWaitMs: count(attempt?.timing?.frameWaitMs),
+              jpegMs: count(attempt?.timing?.jpegMs),
+              ipcMs: count(attempt?.timing?.ipcMs),
+              inferenceMs: count(attempt?.timing?.inferenceMs),
+            },
           })),
         }
       : undefined;
