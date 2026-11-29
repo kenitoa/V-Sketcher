@@ -29,7 +29,8 @@ class CacheArchiveTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix='2dsketcher-cache-case-')
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        # The hosted runner's TEMP may use a Windows short-name alias.
+        self.root = Path(self.temp.name).resolve(strict=True)
         self.source = self.root / '.local/fixture'
         self.source.mkdir(parents=True)
         (self.root / 'evidence/cleanup/run-01').mkdir(parents=True)
